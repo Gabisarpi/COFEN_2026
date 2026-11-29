@@ -38,6 +38,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **Nomes (28/11):** um "nome do dia" igual em todas as pastas (`AAAA-MM-DD_tema_tema`); folha e gabarito em `revisao/<dia>/folha-de-estudo.*` e `gabarito-do-teste-se.*`; flashcards `<dia>_anki.tsv` e `<dia>_notebooklm.md`. Guia em `pessoal/gaby/README.md`.
 
+- **29/11:** material de Regimento (Res. 726/2023) + organograma (Res. 751/2024) + RAID; caderno https://claude.ai/artifact/V23X3FoiV9LKjoY3YAP3Mb.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

@@ -1,0 +1,16 @@
+{
+ "title": "29/11 · Regimento do Cofen (Res. 726/2023) + organograma (Res. 751/2024) + RAID",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 29/11",
+ "h1": "Regimento Interno do Cofen e organograma e, no P3 do dia, RAID 0, 1, 5, 6 e 10",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Conhecimentos complementares do Cargo 407: Res. Cofen nº 726/2023 (Regimento Interno do Cofen) e Res. Cofen nº 751/2024 (organograma institucional). No P3, infraestrutura (armazenamento: RAID).</p>\n<p><b>Tamanho.</b> Caderno do dia (cronograma de 29/11: 2 h): 18 itens das resoluções + 7 do P3 do dia.</p>\n<p><b>Calibração (perfil).</b> O acervo não tem itens Quadrix sobre o Regimento do Cofen nem sobre o organograma; os 18 itens dessas normas são inéditos, montados sobre os artigos. No RAID, há 1 item real (CRMV-GO 2025) e 6 inéditos.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Código Eleitoral dos conselhos e o Caderno de Atribuições das unidades (citados, mas não listados no edital); alterações da 751 pelas Res. 780/2025 e 794/2025.</p>\n<p><b>Literalidade.</b> Regimento conferido no PDF oficial do Cofen; organograma, na página oficial da Res. 751/2024 (redação de 2024). Ambos lidos por resumo estruturado; confira o artigo antes de citar números na discursiva.</p>",
+ "key": "cofen-gaby-2026-11-29-res726-res751-raid-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-11-29_res-726-regimento_res-751-organograma_raid/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "comp.leg.enfermagem",
+ "peso": 1,
+ "ancoragem_acervo": "crmv_go_2025 #106",
+ "respostas": "pessoal/gaby/respostas/2026-11-29_res-726-regimento_res-751-organograma_raid.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

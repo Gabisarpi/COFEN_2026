@@ -1,0 +1,31 @@
+#separator:tab
+#html:false
+#tags column:3
+Res. Cofen 726/2023 aprova…	…o Regimento Interno do Cofen (revogou a Res. 421/2012).	COFEN_tic regimento 2026-11-29
+Os 5 órgãos do Sistema Cofen/Corens	Plenário do Cofen, Plenários dos Corens, Assembleia de Delegados Regionais, Assembleia de Presidentes, Assembleia Geral dos Corens.	COFEN_tic regimento 2026-11-29
+Natureza: Plenário do Cofen × Diretoria × Assembleia de Presidentes	Plenário: deliberativo e soberano. Diretoria: executiva. Assembleia de Presidentes: consultiva e propositiva.	COFEN_tic regimento 2026-11-29
+Corens têm personalidade jurídica?	Sim: cada conselho tem personalidade de direito público e autonomia; o Cofen supervisiona a legalidade.	COFEN_tic regimento 2026-11-29
+Quem elege o Plenário do Cofen?	A Assembleia de Delegados Regionais.	COFEN_tic regimento 2026-11-29
+Diretoria do Cofen: composição e eleição	6 membros (P, VP, 1º e 2º secretários, 1º e 2º tesoureiros), eleitos pelo Plenário entre os efetivos.	COFEN_tic regimento 2026-11-29
+Reunião da Diretoria do Cofen	Mensal, com quórum de maioria absoluta.	COFEN_tic regimento 2026-11-29
+Mandato no Cofen e num Coren ao mesmo tempo	Vedado, salvo designação do Plenário do Cofen.	COFEN_tic regimento 2026-11-29
+Causas de extinção do mandato	Inscrição cancelada/suspensa; condenação definitiva com perda do cargo; 5 faltas sem justificativa no ano civil; renúncia.	COFEN_tic regimento 2026-11-29
+Tribunal Superior de Ética	O Plenário do Cofen.	COFEN_tic regimento 2026-11-29
+Quem cria cargos e fixa salários no Cofen?	O Plenário.	COFEN_tic regimento 2026-11-29
+Ad referendum	O presidente decide na urgência, sujeito à homologação posterior do Plenário ou da Diretoria.	COFEN_tic regimento 2026-11-29
+Resolução × Decisão × Acórdão	Resolução: exclusiva do Plenário. Decisão: demais deliberações. Acórdão: decisões éticas do Cofen.	COFEN_tic regimento 2026-11-29
+Quórum de instalação × de deliberação do Plenário	Instala com maioria absoluta; delibera por maioria simples; presidente desempata.	COFEN_tic regimento 2026-11-29
+Quando se exigem 2/3 dos membros do Cofen?	Alterar o Regimento, decidir intervenção em Coren, pedir reunião extraordinária.	COFEN_tic regimento 2026-11-29
+Suplentes nas reuniões do Plenário	Têm voz, mas não votam.	COFEN_tic regimento 2026-11-29
+Recurso contra decisão de Coren / reconsideração	15 dias; em regra sem efeito suspensivo.	COFEN_tic regimento 2026-11-29
+Prazo para os Corens adequarem seus regimentos	240 dias.	COFEN_tic regimento 2026-11-29
+Res. 751/2024: o que fica sob o Plenário?	Só a Controladoria-Geral (Controle Interno + Auditoria Interna) e a Assessoria das Câmaras Técnicas.	COFEN_tic organograma 2026-11-29
+Ouvidoria, Corregedoria e Procuradoria do Cofen respondem a…	…Diretoria.	COFEN_tic organograma 2026-11-29
+Estrutura da TI do Cofen (Res. 751/2024)	DTIC (sob a Diretoria) → Divisão de Modernização Tecnológica → setores de Sistemas Corporativos, Contratações e Soluções de TIC, Infraestrutura Tecnológica, Tecnologia para Atividades Finalísticas.	COFEN_tic organograma 2026-11-29
+RAID 0	Distribuição sem redundância; 100% da capacidade; um disco falha, perde tudo.	COFEN_tic raid 2026-11-29
+RAID 1	Espelhamento; tolera 1 falha; capacidade de 1 disco.	COFEN_tic raid 2026-11-29
+RAID 5	Paridade simples distribuída; mínimo 3 discos; tolera 1; capacidade (n − 1).	COFEN_tic raid 2026-11-29
+RAID 6	Paridade dupla; mínimo 4 discos; tolera 2; capacidade (n − 2).	COFEN_tic raid 2026-11-29
+RAID 10	Pares espelhados + distribuição; mínimo 4; capacidade metade.	COFEN_tic raid 2026-11-29
+4 discos de 2 TB: capacidade útil em RAID 0, 5, 6 e 10	8 TB, 6 TB, 4 TB e 4 TB.	COFEN_tic raid 2026-11-29
+RAID substitui backup?	Não: replica exclusão, corrupção e ransomware em todos os discos.	COFEN_tic raid 2026-11-29
