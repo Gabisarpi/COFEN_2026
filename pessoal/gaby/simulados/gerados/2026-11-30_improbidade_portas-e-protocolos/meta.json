@@ -1,0 +1,16 @@
+{
+ "title": "30/11 · Improbidade administrativa (Lei 8.429 + 14.230) + portas e protocolos",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 30/11",
+ "h1": "Improbidade administrativa e, no P3 do dia, portas e protocolos",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Conhecimentos complementares do Cargo 407: Lei nº 8.429/1992 (improbidade administrativa), na redação da Lei nº 14.230/2021. No P3, redes (TCP/IP: portas e protocolos).</p>\n<p><b>Tamanho.</b> Caderno do dia (cronograma de 30/11: 2 h): 20 itens de improbidade + 6 do P3 do dia.</p>\n<p><b>Calibração (perfil).</b> Improbidade é dos temas mais cobrados pela Quadrix em conselhos: o acervo tem 54 itens em 7 provas. Entraram 19 reais (COFFITO, COREN-PR, CREFITO-17, CRO-SP, CRP-SP, CRF-PR) e 1 inédito (a prescrição antiga, que a banca usa como pegadinha). No P3, 2 reais (CREF-11 2026) e 4 inéditos.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Itens de estudo de caso que dependem de um texto-base longo (CFO 2024 e CRF-PR 2025, \"João\"), itens de outros temas marcados com a mesma tag (LGPD, processo administrativo, princípios) e o acordo de não persecução civil, que fica para a revisão de P2.</p>\n<p><b>Gabarito a observar.</b> CREFITO-17 #47: a segunda parte (beneficiário sem participação) está próxima da regra atual, mas a primeira (só agentes públicos) torna o item E.</p>",
+ "key": "cofen-gaby-2026-11-30-improbidade-portas-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-11-30_improbidade_portas-e-protocolos/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "comp.leg.improbidade",
+ "peso": 1,
+ "ancoragem_acervo": "coffito_2023 #41-45; coren_pr_2024 #43 #45; crefito17_2026 #46 #47 #111; cro_sp_2025 #42-44 #46 #49 #52; crp_sp_2025 #42 #44; crf_pr_2025 #50; cref11_2026 #79 #80",
+ "respostas": "pessoal/gaby/respostas/2026-11-30_improbidade_portas-e-protocolos.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

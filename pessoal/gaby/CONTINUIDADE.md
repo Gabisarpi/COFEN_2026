@@ -40,6 +40,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **29/11:** material de Regimento (Res. 726/2023) + organograma (Res. 751/2024) + RAID; caderno https://claude.ai/artifact/V23X3FoiV9LKjoY3YAP3Mb.
 
+- **30/11:** material de improbidade + portas; caderno https://claude.ai/artifact/3u8M2pTPKQNnuwNo5SSURq. Resultado de 29/11 ainda não enviado.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

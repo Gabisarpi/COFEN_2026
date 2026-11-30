@@ -42,7 +42,7 @@
 
 | Dia | Data | Tipo | Bloco | Revisão espaçada |
 |-----|------|------|-------|------------------|
-| Seg | 30/11 | P2 | **Improbidade (Lei 8.429 + 14.230)**: Dolo, tipos (arts. 9º, 10 e 11), sanções, prescrição, acordo de não persecução · 20 C/E reais · P3 do dia (20 min, dentro do horário): portas e protocolos mais cobrados, 5–8 C/E | Decreto 94.406 / Res. 507 (D+2) |
+| Seg | 30/11 | P2 | **Improbidade (Lei 8.429 + 14.230)**: Dolo, tipos (arts. 9º, 10 e 11), sanções, prescrição, acordo de não persecução · 20 C/E reais · P3 do dia (20 min, dentro do horário): portas e protocolos mais cobrados, 5–8 C/E · [material: Caderno: Improbidade + portas e protocolos](https://claude.ai/artifact/3u8M2pTPKQNnuwNo5SSURq) | Decreto 94.406 / Res. 507 (D+2) |
 | Ter | 01/12 | P2 | **Processo administrativo (Lei 9.784)**: Princípios, competência e delegação, impedimento/suspeição, prazos, recursos, anulação × revogação · 20 C/E reais · P3 do dia (20 min, dentro do horário): sub-redes IPv4 e CIDR, 5–8 C/E | Res. 726 e 751 (D+2) |
 | Qua | 02/12 | P2 | **LGPD (Lei 13.709)**: Bases legais, dados sensíveis, direitos do titular, controlador × operador × encarregado, ANPD, poder público · 20 C/E · P3 do dia (20 min, dentro do horário): criptografia simétrica × assimétrica e hash, 5–8 C/E | Improbidade (D+2) |
 | Qui | 03/12 | Bloco C/E | **Bloco C/E P2 (30 itens reais)**: Misto: enfermagem + improbidade + 9.784 + LGPD · modo prova, sem consulta · correção e ledger · P3 do dia (20 min, dentro do horário): SLA × OLA × contrato de apoio, 5–8 C/E | Lei 9.784 (D+2) |

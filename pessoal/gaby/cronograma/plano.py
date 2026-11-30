@@ -121,6 +121,7 @@ MATERIAIS = {
  "27/11": [("Caderno: Lei 5.905 + ITIL", "https://claude.ai/artifact/RetWtNnJGjQ38PHtHMaTkv")],
  "28/11": [("Caderno: Decreto 94.406 + Res. 507 + backup", "https://claude.ai/artifact/98xoFMHYPV8ixkQ2rMkU7e")],
  "29/11": [("Caderno: Regimento + organograma + RAID", "https://claude.ai/artifact/V23X3FoiV9LKjoY3YAP3Mb")],
+ "30/11": [("Caderno: Improbidade + portas e protocolos", "https://claude.ai/artifact/3u8M2pTPKQNnuwNo5SSURq")],
 }
 
 FERIADOS = {
