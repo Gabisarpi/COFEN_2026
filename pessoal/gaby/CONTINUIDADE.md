@@ -46,6 +46,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **01/12:** material de Lei 9.784 + sub-redes IPv4; caderno https://claude.ai/artifact/UGqDRCdoPkmCHyhnt1fwVQ. Resultados de 29/11 e 30/11 ainda não enviados.
 
+- **Regra (01/12):** material do dia gerado → commit e push direto na `main`, sem perguntar (autorização permanente da Gaby). Demais envios seguem pedindo autorização.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).
