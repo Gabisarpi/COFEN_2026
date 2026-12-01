@@ -1,0 +1,29 @@
+#separator:tab
+#html:false
+#tags column:3
+Finalidade da Lei 9.784 (art. 1º)	Proteger os direitos dos administrados e o melhor cumprimento dos fins da Administração.	COFEN_tic lei9784 2026-12-01
+Princípios do art. 2º da Lei 9.784	Legalidade, finalidade, motivação, razoabilidade, proporcionalidade, moralidade, ampla defesa, contraditório, segurança jurídica, interesse público e eficiência.	COFEN_tic lei9784 2026-12-01
+Motivação em ato discricionário	Obrigatória também.	COFEN_tic lei9784 2026-12-01
+Formalismo moderado	Formas simples, suficientes para dar certeza e segurança.	COFEN_tic lei9784 2026-12-01
+Advogado no processo administrativo	Facultativo, salvo quando a lei obrigar.	COFEN_tic lei9784 2026-12-01
+Deveres do administrado	Expor os fatos conforme a verdade; lealdade, urbanidade e boa-fé; não agir de modo temerário; prestar informações.	COFEN_tic lei9784 2026-12-01
+Associações representativas	Podem ser interessadas quanto a direitos e interesses coletivos.	COFEN_tic lei9784 2026-12-01
+Delegação e avocação	Ambas permitidas; avocação excepcional, temporária e justificada.	COFEN_tic lei9784 2026-12-01
+O que não se delega	Atos normativos, decisão de recursos e matéria de competência exclusiva.	COFEN_tic lei9784 2026-12-01
+Impedimento (art. 18)	Interesse na matéria; atuou como perito, testemunha ou representante; litiga com o interessado ou seu cônjuge.	COFEN_tic lei9784 2026-12-01
+Suspeição (art. 20)	Amizade íntima ou inimizade notória; indeferimento: recurso sem efeito suspensivo.	COFEN_tic lei9784 2026-12-01
+Forma dos atos do processo	Livre, salvo quando a lei exigir.	COFEN_tic lei9784 2026-12-01
+Provas protelatórias	Podem ser recusadas por decisão fundamentada.	COFEN_tic lei9784 2026-12-01
+Prazo para decidir após a instrução	30 dias, prorrogáveis por igual período, motivadamente.	COFEN_tic lei9784 2026-12-01
+Prioridade de tramitação	60 anos ou mais, pessoa com deficiência e doença grave.	COFEN_tic lei9784 2026-12-01
+Recurso administrativo: fundamentos	Legalidade e mérito.	COFEN_tic lei9784 2026-12-01
+Recurso: prazos e instâncias	10 dias para recorrer; 5 para reconsiderar; 30 para decidir; até 3 instâncias; em regra sem efeito suspensivo.	COFEN_tic lei9784 2026-12-01
+Recurso fora do prazo	Não é conhecido; a Administração pode rever de ofício o ato ilegal.	COFEN_tic lei9784 2026-12-01
+Autotutela	Deve anular os atos ilegais; pode revogar os inconvenientes.	COFEN_tic lei9784 2026-12-01
+Prazo para anular ato favorável	Decai em 5 anos, salvo comprovada má-fé.	COFEN_tic lei9784 2026-12-01
+Hosts úteis numa sub-rede	2 elevado aos bits de host, menos 2.	COFEN_tic subredes 2026-12-01
+/26, /27, /28: máscara e hosts	/26 = .192, 62 · /27 = .224, 30 · /28 = .240, 14.	COFEN_tic subredes 2026-12-01
+Como achar o bloco de uma sub-rede	256 menos o último octeto da máscara.	COFEN_tic subredes 2026-12-01
+Como achar o broadcast	Início da próxima sub-rede menos 1.	COFEN_tic subredes 2026-12-01
+Dividir /24 em /26	2 bits emprestados → 4 sub-redes de 64 endereços.	COFEN_tic subredes 2026-12-01
+Faixas privadas (RFC 1918)	10.0.0.0/8, 172.16.0.0/12 e 192.168.0.0/16.	COFEN_tic subredes 2026-12-01

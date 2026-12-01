@@ -44,6 +44,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **Regra (01/12, pedido da Gaby):** folha e gabarito com o assunto no nome: `revisao/<dia>/folha-de-estudo_<assunto>.pdf` e `gabarito-do-teste-se_<assunto>.pdf` (`<assunto>` = nome do dia sem a data). Os de 27 a 30/11 ficam como estão.
 
+- **01/12:** material de Lei 9.784 + sub-redes IPv4; caderno https://claude.ai/artifact/UGqDRCdoPkmCHyhnt1fwVQ. Resultados de 29/11 e 30/11 ainda não enviados.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

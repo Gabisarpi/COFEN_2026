@@ -1,0 +1,16 @@
+{
+ "title": "01/12 · Processo administrativo (Lei 9.784/1999) + sub-redes IPv4",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 01/12",
+ "h1": "Processo administrativo (Lei 9.784/1999) e, no P3 do dia, sub-redes IPv4 e CIDR",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Conhecimentos complementares do Cargo 407: Lei nº 9.784/1999 (processo administrativo federal). No P3, redes (endereçamento IPv4: sub-redes e CIDR).</p>\n<p><b>Tamanho.</b> Caderno do dia (cronograma de 01/12: 2 h): 20 itens de processo administrativo + 6 do P3 do dia.</p>\n<p><b>Calibração (perfil).</b> O acervo tem 39 itens com a tag de processo administrativo em 8 provas Quadrix; entraram 18 reais, de 8 provas diferentes, e 2 inéditos (prazos do recurso e decadência de 5 anos). No P3, o acervo não tem itens de cálculo de sub-rede: os 6 são inéditos, com a conta passo a passo.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Itens anulados pela banca (CFN #52 e #53; CRF-PR #60), itens de estudo de caso (CFO #48) e itens de LGPD e improbidade que aparecem nos mesmos blocos.</p>",
+ "key": "cofen-gaby-2026-12-01-lei9784-subredes-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-01_processo-administrativo_sub-redes-ipv4/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "comp.leg.processo",
+ "peso": 1,
+ "ancoragem_acervo": "cfn_2024 #51; cfo_2024 #51; coffito_2023 #46 #48 #49; coren_pr_2024 #47 #49; crefito17_2026 #52 #54; crf_pr_2025 #57-59; cro_sp_2025 #67 #69 #70; crp_sp_2025 #46 #48 #49",
+ "respostas": "pessoal/gaby/respostas/2026-12-01_processo-administrativo_sub-redes-ipv4.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}
