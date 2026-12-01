@@ -6,8 +6,8 @@ Cada dia de estudo tem um **nome do dia**, igual em todas as pastas: `AAAA-MM-DD
 | O que é | Onde fica |
 |---|---|
 | **Painel do cronograma** (comece por aqui) | https://claude.ai/artifact/8dVvHQNixZauPtCZm7Ta1a · fonte em `cronograma/` |
-| **Folha de estudo** (teoria + passo a passo + Teste-se) | `revisao/<dia>/folha-de-estudo.pdf` |
-| **Gabarito do Teste-se** | `revisao/<dia>/gabarito-do-teste-se.pdf` |
+| **Folha de estudo** (teoria + passo a passo + Teste-se) | `revisao/<dia>/folha-de-estudo_<assunto>.pdf` (até 30/11: `folha-de-estudo.pdf`) |
+| **Gabarito do Teste-se** | `revisao/<dia>/gabarito-do-teste-se_<assunto>.pdf` (até 30/11: `gabarito-do-teste-se.pdf`) |
 | **Caderno de questões C/E** | link no card do dia no painel · fonte em `simulados/gerados/<dia>/` |
 | **Fonte do áudio** (NotebookLM) | `audio/notebooklm/<dia>.md` |
 | **Flashcards** | `flashcards/<dia>_anki.tsv` (Anki/Quizlet) e `flashcards/<dia>_notebooklm.md` |

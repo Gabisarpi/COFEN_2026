@@ -42,6 +42,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **30/11:** material de improbidade + portas; caderno https://claude.ai/artifact/3u8M2pTPKQNnuwNo5SSURq. Resultado de 29/11 ainda não enviado.
 
+- **Regra (01/12, pedido da Gaby):** folha e gabarito com o assunto no nome: `revisao/<dia>/folha-de-estudo_<assunto>.pdf` e `gabarito-do-teste-se_<assunto>.pdf` (`<assunto>` = nome do dia sem a data). Os de 27 a 30/11 ficam como estão.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).
