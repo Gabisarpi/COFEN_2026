@@ -164,9 +164,14 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 ## Meus erros do dia
 
+**Resultado do caderno (29/11):** 23/25 (líquido +21) · Regimento 15/15 · organograma 2/3 · RAID 6/7. **Teste-se:** 12/14.
+
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| G5-3 · DTIC "subordinado à Presidência, duas divisões" | C (dúvida) | E | TI do Cofen = Diretoria → DTIC → 1 divisão (Modernização Tecnológica) → 4 setores. |
+| Teste-se 10 · Controladoria-Geral sob o Plenário | errei | C | Plenário só tem dois "filhos": Controladoria-Geral e Assessoria das Câmaras Técnicas. |
+| Teste-se 11 · DTIC sob a Presidência | errei | E | O DTIC (e quase tudo) responde à Diretoria. |
+| T1-2 · RAID 1, capacidade de um disco | E (dúvida) | C | Espelho é cópia: 2 discos de 2 TB = 2 TB úteis. |
 
 ## Amanhã
 

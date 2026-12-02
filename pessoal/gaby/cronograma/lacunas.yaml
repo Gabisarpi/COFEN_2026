@@ -1,4 +1,4 @@
-atualizado: "2026-11-28"
+atualizado: "2026-12-02"
 prova: "2027-02-28"
 notas: |
   Ledger da Gaby (COFEN 407 TIC). Preencher após correções.
@@ -6,6 +6,8 @@ notas: |
   28/11 · Caderno (Decreto 94.406 + Res. 507 + backup): 21/25 (líquido +17). Decreto 7/8, Res. 507 6/9, backup 8/8. Teste-se da folha: 14/14.
   Dúvidas que acertou em 28/11: técnico executa tudo exceto o privativo (D2-4), abandono 30 dias (R1-4), comissão do PAD (R2-2).
   Dúvidas que acertou (consolidar): 9 + 9 do Cofen (L2-1), 5 faltas (L4-2), conceitos de incidente/problema (T1-1, T1-3, T1-4).
+  29/11 · Caderno (Regimento 726 + organograma 751 + RAID): 23/25 (líquido +21). Regimento 15/15, organograma 2/3, RAID 6/7. Nenhum erro com certeza. Teste-se 12/14 (errou 10 e 11, ambos do organograma).
+  Dúvidas que acertou em 29/11 (consolidar): 5 órgãos do Sistema (G1-1), ad referendum com homologação (G3-2), competência da Diretoria (G3-3), maioria simples e voto de qualidade (G4-1), quórum de 2/3 (G4-2), Controladoria sob o Plenário (G5-1), Ouvidoria não é do Plenário (G5-2).
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -89,3 +91,36 @@ entradas:
       - tipo: objetiva
         path: pessoal/gaby/respostas/2026-11-28_decreto-94406_res-507_backup.yaml
         data: "2026-11-28"
+  - id: res751-dtic-subordinacao-diretoria
+    tag: comp.leg.enfermagem
+    tema: "Res. Cofen 751/2024: subordinação no organograma (só Controladoria e Assessoria das Câmaras Técnicas sob o Plenário; DTIC e o resto sob a Diretoria)"
+    severidade: alta
+    ocorrencias: 3
+    primeira_data: "2026-11-29"
+    ultima_data: "2026-11-29"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "G5-3 (dúvida): marcou C em 'DTIC subordinado à Presidência, com duas divisões (Sistemas e Infraestrutura)' (gabarito E)"
+      - "Teste-se da folha, itens 10 e 11: errou 'Controladoria-Geral subordinada ao Plenário' (C) e 'DTIC subordinado à Presidência' (E). Ela mesma apontou a Res. 751 como o ponto mais fraco."
+      - "Âncora: TI do Cofen = Diretoria → DTIC → 1 divisão (Modernização Tecnológica) → 4 setores. Nada no organograma responde direto à Presidência."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-11-29_res-726-regimento_res-751-organograma_raid.yaml
+        data: "2026-11-29"
+  - id: raid1-capacidade-um-disco
+    tag: esp.tic.infra
+    tema: "RAID 1: espelhamento; capacidade útil = a de um único disco"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-11-29"
+    ultima_data: "2026-11-29"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "T1-2 (dúvida): marcou E em 'RAID 1 espelhado ... capacidade útil equivale à de um único disco' (gabarito C)"
+      - "Âncora: espelho é cópia; 2 discos de 2 TB = 2 TB úteis (RAID 1 = 1 disco de espaço)."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-11-29_res-726-regimento_res-751-organograma_raid.yaml
+        data: "2026-11-29"

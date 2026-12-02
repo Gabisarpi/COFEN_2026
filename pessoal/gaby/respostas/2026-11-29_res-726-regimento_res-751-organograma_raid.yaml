@@ -1,0 +1,181 @@
+material: pessoal/gaby/simulados/gerados/2026-11-29_res-726-regimento_res-751-organograma_raid/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-02"
+eixo: comp.leg.enfermagem
+itens:
+  - id: G1-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "Assembleia de Delegados Regionais, a Assembleia de Presidentes e a Assembleia Geral"
+  - id: G1-2
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "órgão deliberativo e soberano"
+  - id: G1-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "não possuem personalidade jurídica própria nem autonomia"
+  - id: G2-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "seis membros · eleitos pelo Plenário entre os conselheiros efetivos"
+  - id: G2-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "cinco reuniões · sem justificativa · ano civil"
+  - id: G2-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "É permitido ... simultaneamente"
+  - id: G2-4
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "trimestralmente · qualquer número"
+  - id: G3-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "Tribunal Superior de Ética · aprovar o orçamento"
+  - id: G3-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "ad referendum · posterior homologação"
+  - id: G3-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "Compete à Diretoria"
+  - id: G3-4
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "Resolução pode ser editada pela Diretoria ou ... pela Presidência"
+  - id: G4-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "maioria simples · voto de qualidade"
+  - id: G4-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "dois terços"
+  - id: G4-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "dois terços · voz e voto"
+  - id: G4-4
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "trinta dias · efeito suspensivo"
+  - id: G5-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "Controladoria-Geral ... subordinada ao Plenário"
+  - id: G5-2
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "Ouvidoria-Geral ... subordinada diretamente ao Plenário"
+  - id: G5-3
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "subordinado à Presidência · duas divisões"
+  - id: T1-1
+    origem: "CRMV-GO 2025 · Analista Adm. – TI (400) · item 106"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "RAID 0 ... redundância total"
+  - id: T1-2
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "espelhados · capacidade útil equivale à de um único disco"
+  - id: T1-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "paridade dupla · falha simultânea de dois"
+  - id: T1-4
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "paridade dupla · quatro discos · até dois discos"
+  - id: T1-5
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "capacidade útil ... 6 TB"
+  - id: T1-6
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "no mínimo três discos · igual à soma"
+  - id: T1-7
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "dispensa a realização de backups"

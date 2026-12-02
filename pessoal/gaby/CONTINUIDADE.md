@@ -48,6 +48,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **Regra (01/12):** material do dia gerado → commit e push direto na `main`, sem perguntar (autorização permanente da Gaby). Demais envios seguem pedindo autorização.
 
+- **29/11 (salvo em 02/12):** caderno 23/25 (+21); Teste-se 12/14; lacunas novas: subordinação no organograma da Res. 751 (alta, 3 erros) e capacidade do RAID 1 (média). Falta o resultado de 30/11.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).
