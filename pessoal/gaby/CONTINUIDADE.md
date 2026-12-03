@@ -48,9 +48,9 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **Regra (01/12):** material do dia gerado → commit e push direto na `main`, sem perguntar (autorização permanente da Gaby). Demais envios seguem pedindo autorização.
 
-- **29/11 (salvo em 02/12):** caderno 23/25 (+21); Teste-se 12/14; lacunas novas: subordinação no organograma da Res. 751 (alta, 3 erros) e capacidade do RAID 1 (média). Resultado de 30/11 salvo em 03/12: só o Teste-se (11/14); falta o arquivo do caderno.
+- **29/11 (salvo em 02/12):** caderno 23/25 (+21); Teste-se 12/14; lacunas novas: subordinação no organograma da Res. 751 (alta, 3 erros) e capacidade do RAID 1 (média). Resultado de 30/11 salvo em 03/12: Teste-se 11/14 e caderno 23/26.
 
-- **03/12:** refação de 27/11 salva (L1-3 e L4-3 acertados com certeza → lacunas baixadas para média). 30/11: Teste-se 11/14, 3 lacunas de improbidade (art. 11 sem dano, herdeiro, sanções do art. 12). Falta o YAML do caderno de 30/11.
+- **03/12:** refação de 27/11 salva (L1-3 e L4-3 acertados com certeza → lacunas baixadas para média). 30/11: Teste-se 11/14, 3 lacunas de improbidade (art. 11 sem dano, herdeiro, sanções do art. 12). Caderno de 30/11 salvo depois: 23/26 (+20); lacunas bem de família (alta, certeza), tipo pelo inciso e DHCP 67/68.
 
 ## Pendências
 

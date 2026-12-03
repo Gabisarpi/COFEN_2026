@@ -9,7 +9,8 @@ notas: |
   29/11 · Caderno (Regimento 726 + organograma 751 + RAID): 23/25 (líquido +21). Regimento 15/15, organograma 2/3, RAID 6/7. Nenhum erro com certeza. Teste-se 12/14 (errou 10 e 11, ambos do organograma).
   Dúvidas que acertou em 29/11 (consolidar): 5 órgãos do Sistema (G1-1), ad referendum com homologação (G3-2), competência da Diretoria (G3-3), maioria simples e voto de qualidade (G4-1), quórum de 2/3 (G4-2), Controladoria sob o Plenário (G5-1), Ouvidoria não é do Plenário (G5-2).
   02/12 · Refação do caderno de 27/11: os 2 erros com certeza (L1-3 autarquia única, L4-3 'somente a cassação') acertados com certeza.
-  30/11 · Teste-se da folha (Improbidade + portas): 11/14; errou 4, 6 e 8; acertou a 7 no chute. Caderno feito, mas o arquivo do resultado ainda não foi baixado.
+  30/11 · Teste-se da folha (Improbidade + portas): 11/14; errou 4, 6 e 8; acertou a 7 no chute. Caderno 23/26 (líquido +20): improbidade 18/20, portas 5/6. 1 erro com certeza (bem de família, I5-2).
+  Dúvidas que acertou em 30/11 (consolidar): art. 11 parcerias (I2-1), despesa não autorizada = art. 10 (I2-2), particular e sócios (I3-1, I3-2), 14 anos (I4-1), sanções do art. 10 × 11 (I4-3), teto da indisponibilidade com vários réus (I5-3).
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -173,7 +174,56 @@ entradas:
       - "Teste-se 30/11, item 8: errou 'violação de princípios leva à suspensão dos direitos políticos por até 4 anos' (gabarito E: no art. 11 não há suspensão; 4 anos é a proibição de contratar)"
       - "Teste-se 30/11, item 7: acertou no chute 'enriquecimento ilícito → suspensão até 14 anos' (C); conta como lacuna"
       - "Âncora: suspensão de direitos políticos 14 (enriquecimento) · 12 (dano ao erário) · zero (princípios); o 4 do art. 11 é proibição de contratar."
+      - "Caderno 30/11: acertou na dúvida I4-1 (14 anos) e I4-3 (multa 24× e contratar 4 anos são do art. 11, não do 10): ainda inseguro"
     fontes:
       - tipo: revisao
         path: pessoal/gaby/revisao/2026-11-30_improbidade_portas-e-protocolos/folha-de-estudo.md
+        data: "2026-11-30"
+  - id: improbidade-bem-de-familia-indisponibilidade
+    tag: comp.leg.improbidade
+    tema: "Lei 8.429, art. 16, § 14: bem de família não pode ficar indisponível, salvo se for fruto de vantagem indevida"
+    severidade: alta
+    ocorrencias: 1
+    primeira_data: "2026-11-30"
+    ultima_data: "2026-11-30"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "I5-2 (certeza): marcou C em 'poderá ser decretada a indisponibilidade do bem de família ... ainda que não seja fruto de vantagem indevida' (gabarito E)"
+      - "Âncora: casa de família não se bloqueia; só se foi comprada com o dinheiro da improbidade."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-11-30_improbidade_portas-e-protocolos.yaml
+        data: "2026-11-30"
+  - id: improbidade-tipo-pelo-inciso
+    tag: comp.leg.improbidade
+    tema: "Lei 8.429: reconhecer o tipo pelo inciso (art. 9 enriquecimento × art. 10 lesão ao erário × art. 11 princípios); deixar de prestar contas é art. 11"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-11-30"
+    ultima_data: "2026-11-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "I2-3 (dúvida): marcou C em 'deixar de prestar contas ... causa lesão ao erário' (gabarito E: é art. 11, VI)"
+      - "Âncora: quem ganha = art. 9; o cofre perde = art. 10; só a conduta errada, sem ganho nem perda = art. 11 (prestar contas, publicidade, sigilo)."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-11-30_improbidade_portas-e-protocolos.yaml
+        data: "2026-11-30"
+  - id: dhcp-udp-67-68
+    tag: esp.tic.redes
+    tema: "DHCP: UDP, servidor na porta 67 e cliente na 68"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-11-30"
+    ultima_data: "2026-11-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "T1-5 (dúvida): marcou E em 'DHCP usa UDP, servidor 67 e cliente 68' (gabarito C)"
+      - "Âncora: servidor 67, cliente 68: o servidor chegou primeiro."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-11-30_improbidade_portas-e-protocolos.yaml
         data: "2026-11-30"
