@@ -1,0 +1,16 @@
+{
+ "title": "02/12 · LGPD (Lei 13.709/2018) + criptografia",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 02/12",
+ "h1": "LGPD (Lei 13.709/2018) e, no P3 do dia, criptografia simétrica × assimétrica, hash e assinatura digital",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Conhecimentos complementares do Cargo 407: Lei nº 13.709/2018 (LGPD). No P3, segurança da informação (criptografia simétrica e assimétrica, hash, assinatura e certificação digital).</p>\n<p><b>Tamanho.</b> Caderno do dia (cronograma de 02/12: 2 h): 21 itens de LGPD + 6 do P3 do dia.</p>\n<p><b>Calibração (perfil).</b> O acervo tem 21 itens de LGPD em 8 provas Quadrix de conselhos; entraram 18 reais, de 7 provas, e 3 inéditos (legítimo interesse × dado sensível, definição de encarregado, controlador × operador). No P3, 4 reais Quadrix (CRMV-GO, CREF-11, CREFITO-17, CRP-SP) e 2 inéditos (simétrica e hash). Todos os reais são Quadrix. Os núcleos L1, L2 e L5 ficaram sem inédito porque o acervo já traz pares C × E suficientes para eles.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> O item anulado do CRF-PR (#68, estudo de caso do telemarketing), a repetição quase literal do CRO-SP #79 (igual ao CRMV-GO #76), o CREFITO-17 #65 (mesmo núcleo do #113), o CRP-SP #54 (mesmo núcleo do #61) e itens de VPN, ICP e modo CBC, que ficam para o dia de segurança (20/12).</p>",
+ "key": "cofen-gaby-2026-12-02-lgpd-cripto-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-02_lgpd_criptografia/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "comp.leg.lgpd",
+ "peso": 1,
+ "ancoragem_acervo": "cfn_2024 #93; cfo_2024 #54 #55; coffito_2023 #54 #55; coren_pr_2024 #53-55; crefito17_2026 #61-64 #84 #113 #114; crf_pr_2025 #69 #70; crp_sp_2025 #52 #53 #86; crmv_go_2025 #76; cref11_2026 #86",
+ "respostas": "pessoal/gaby/respostas/2026-12-02_lgpd_criptografia.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

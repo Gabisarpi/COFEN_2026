@@ -1,0 +1,29 @@
+#separator:tab
+#html:false
+#tags column:3
+Dado pessoal (art. 5º, I)	Informação de pessoa natural identificada ou identificável (inclusive de forma indireta).	COFEN_tic lgpd 2026-12-02
+Fundamentos da LGPD que surpreendem	Desenvolvimento econômico e tecnológico, inovação, livre iniciativa e concorrência, ao lado da privacidade.	COFEN_tic lgpd 2026-12-02
+LGPD não se aplica a…	Uso por pessoa natural para fins exclusivamente particulares e não econômicos; fins jornalísticos, artísticos ou acadêmicos; segurança pública e defesa.	COFEN_tic lgpd 2026-12-02
+Estatal em regime de concorrência	Trata dados como empresa privada (art. 24).	COFEN_tic lgpd 2026-12-02
+Dados sensíveis (lista fechada)	Raça/etnia, religião, opinião política, filiação a sindicato ou organização religiosa/filosófica/política, saúde, vida sexual, genético, biométrico.	COFEN_tic lgpd 2026-12-02
+Perfil comportamental	Pode ser dado pessoal (art. 12, § 2º); não é automaticamente sensível.	COFEN_tic lgpd 2026-12-02
+Anonimização	Sem volta ao titular com meios razoáveis; deixa de ser dado pessoal.	COFEN_tic lgpd 2026-12-02
+Pseudonimização	Volta ao titular com informação adicional guardada à parte; continua sendo dado pessoal.	COFEN_tic lgpd 2026-12-02
+Consentimento é obrigatório sempre?	Não: é 1 de 10 bases; o poder público usa obrigação legal e execução de competência.	COFEN_tic lgpd 2026-12-02
+Bases que o dado sensível NÃO aceita	Legítimo interesse e proteção do crédito.	COFEN_tic lgpd 2026-12-02
+Consentimento para dados de criança	Específico e em destaque, de pelo menos um dos pais ou do responsável legal.	COFEN_tic lgpd 2026-12-02
+Controlador	A quem competem as decisões sobre o tratamento.	COFEN_tic lgpd 2026-12-02
+Operador	Trata os dados em nome do controlador.	COFEN_tic lgpd 2026-12-02
+Encarregado (DPO)	Canal de comunicação entre controlador, titulares e ANPD; obrigatório no poder público, conselhos incluídos.	COFEN_tic lgpd 2026-12-02
+Direitos do titular (art. 18)	Confirmação e acesso, correção, anonimização/bloqueio/eliminação, portabilidade, saber com quem compartilharam, revogar consentimento.	COFEN_tic lgpd 2026-12-02
+LGPD × LAI no poder público	Convivem; não há prevalência automática da LAI.	COFEN_tic lgpd 2026-12-02
+Conselho Diretor da ANPD	5 diretores (com o Diretor-Presidente), mandato de 4 anos.	COFEN_tic lgpd 2026-12-02
+Multa simples da LGPD	Até 2% do faturamento da PJ de direito privado, limitada a R$ 50 milhões por infração.	COFEN_tic lgpd 2026-12-02
+Conselho profissional leva multa da ANPD?	Não: órgãos e entidades públicas só sofrem as sanções não pecuniárias (art. 52, § 3º).	COFEN_tic lgpd 2026-12-02
+Simétrica	Uma chave secreta compartilhada (AES); rápida; problema: distribuir a chave.	COFEN_tic cripto 2026-12-02
+Assimétrica	Par de chaves (RSA, ECC); mais lenta; troca chaves e assina.	COFEN_tic cripto 2026-12-02
+Confidencialidade com assimétrica	Cifra com a pública do destinatário; abre com a privada dele.	COFEN_tic cripto 2026-12-02
+Assinatura digital: quais chaves	Assina (cifra o hash) com a privada do remetente; confere com a pública.	COFEN_tic cripto 2026-12-02
+Assinatura digital garante	Autoria, integridade e não repúdio; não garante sigilo.	COFEN_tic cripto 2026-12-02
+Hash	Resumo de tamanho fixo, mão única; detecta alteração.	COFEN_tic cripto 2026-12-02
+Salt	Valor aleatório somado à senha antes do hash: senhas iguais, hashes diferentes; frustra rainbow tables.	COFEN_tic cripto 2026-12-02
