@@ -148,9 +148,14 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 ## Meus erros do dia
 
+**Teste-se (30/11):** 11/14 · errei 4, 6 e 8 · a 7 foi chute. Caderno: resultado ainda não salvo.
+
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 4 · art. 11 independe de dano | errei | C | Art. 11 pune a conduta; dano é o que define o art. 10. |
+| Teste-se 6 · herdeiro e a multa civil | errei | E | Herdeiro paga o estrago, não o castigo, e só até o limite da herança. |
+| Teste-se 7 · enriquecimento, suspensão até 14 anos | chute (acertei) | C | Suspensão de direitos políticos: 14 · 12 · zero. |
+| Teste-se 8 · art. 11, suspensão por 4 anos | errei | E | No art. 11 não há suspensão; o 4 é a proibição de contratar. |
 
 ## Amanhã
 

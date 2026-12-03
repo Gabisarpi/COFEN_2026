@@ -1,7 +1,7 @@
 material: pessoal/gaby/simulados/gerados/2026-11-27_lei-5905_itil/caderno.html
 pessoa: gaby
 cargo: tic
-data: "2026-11-27"  # exportado 28/11 (UTC); estudo de 27/11
+data: "2026-11-27"  # estudo de 27/11; refação (Revisar → Refazer) exportada em 02/12
 eixo: comp.leg.enfermagem
 itens:
   - id: L1-1
@@ -25,6 +25,8 @@ itens:
     confianca: certeza
     resultado: erro
     gatilho: "em seu conjunto, uma única autarquia"
+    refacao:
+      - {resposta: C, confianca: certeza, resultado: acerto}
   - id: L1-4
     origem: "variacao_inedita"
     resposta: C
@@ -123,6 +125,8 @@ itens:
     confianca: certeza
     resultado: erro
     gatilho: "somente a cassação ... é da alçada do Conselho Federal"
+    refacao:
+      - {resposta: C, confianca: certeza, resultado: acerto}
   - id: L4-4
     origem: "variacao_inedita"
     resposta: E
