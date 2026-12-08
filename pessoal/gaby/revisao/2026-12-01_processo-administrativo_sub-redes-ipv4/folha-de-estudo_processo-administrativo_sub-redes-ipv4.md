@@ -167,9 +167,13 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 ## Meus erros do dia
 
+**Resultado (01/12):** caderno 25/26 (líquido +24) · Lei 9.784 19/20 · sub-redes 6/6 · **Teste-se:** 12/14.
+
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| P5-5 · decadência de 5 anos para anular ato favorável | E (dúvida) | C | Ato favorável: 5 anos para anular; com má-fé, sem limite. |
+| Teste-se 7 · decisão de recurso pode ser delegada | errei | E | Indelegável = NoRE: Normativo, Recurso, Exclusivo. |
+| Teste-se 14 · 192.168.0.0/16 é pública | errei | E | Privadas: 10 · 172.16–172.31 · 192.168 (a rede de casa). |
 
 ## Amanhã
 

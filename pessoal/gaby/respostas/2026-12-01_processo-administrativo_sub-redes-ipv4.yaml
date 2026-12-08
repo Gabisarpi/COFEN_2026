@@ -1,0 +1,188 @@
+material: pessoal/gaby/simulados/gerados/2026-12-01_processo-administrativo_sub-redes-ipv4/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-01"  # estudo de 01/12; exportado em 08/12
+eixo: comp.leg.processo
+itens:
+  - id: P1-1
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 51"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "legalidade, da finalidade, da motivação ... da eficiência"
+  - id: P1-2
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 52"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "dispensável quando a decisão for discricionária"
+  - id: P1-3
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 57"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "formas simples, mas suficientes"
+  - id: P1-4
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 46"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "resguardar os interesses da Administração Pública, diante da sua supremacia"
+  - id: P2-1
+    origem: "COFFITO 2023 · Analista de TI (403) · item 46"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "facultativamente, por advogado, salvo quando obrigatória"
+  - id: P2-2
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 58"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "só podem ser realizadas por meio de advogado"
+  - id: P2-3
+    origem: "CRO-SP 2025 · Analista de Suporte de TI (407) · item 67"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "conforme sua conveniência, deixar de expor os fatos ... de acordo com a verdade"
+  - id: P2-4
+    origem: "COREN-PR 2024 · Analista de TI (402) · item 47"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "associações representativas ... direitos e interesses coletivos"
+  - id: P3-1
+    origem: "COFFITO 2023 · Analista de TI (403) · item 48"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "não a avocação, em razão da expressa proibição legal"
+  - id: P3-2
+    origem: "COFFITO 2023 · Analista de TI (403) · item 49"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "litigando ... é impedido"
+  - id: P3-3
+    origem: "CRO-SP 2025 · Analista de Suporte de TI (407) · item 70"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "com efeito suspensivo"
+  - id: P4-1
+    origem: "CRO-SP 2025 · Analista de Suporte de TI (407) · item 69"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "não dependem de forma determinada, senão quando a lei"
+  - id: P4-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 48"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "protelatórias, poderão ser recusadas mediante decisão fundamentada"
+  - id: P4-3
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 49"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "prazo de até 60 dias"
+  - id: P4-4
+    origem: "CFO 2024 · Analista de Infraestrutura (401) · item 51"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "idade igual ou superior a 60 anos ... prioridade"
+  - id: P5-1
+    origem: "COREN-PR 2024 · Analista de TI (402) · item 49"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "será conhecido"
+  - id: P5-2
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 59"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "Não cabe recurso ... de mérito"
+  - id: P5-3
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 54"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "não pode rever os seus próprios atos, ainda que eles sejam ilegais"
+  - id: P5-4
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "três instâncias · dez dias"
+  - id: P5-5
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "decai em cinco anos · salvo comprovada má-fé"
+  - id: T1-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "/26 · 62"
+  - id: T1-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "quatro sub-redes"
+  - id: T1-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "/27"
+  - id: T1-4
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "mesma sub-rede"
+  - id: T1-5
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "broadcast ... 10.0.5.95"
+  - id: T1-6
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "públicos e roteáveis"

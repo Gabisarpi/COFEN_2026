@@ -52,7 +52,7 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **03/12:** refação de 27/11 salva (L1-3 e L4-3 acertados com certeza → lacunas baixadas para média). 30/11: Teste-se 11/14, 3 lacunas de improbidade (art. 11 sem dano, herdeiro, sanções do art. 12). Caderno de 30/11 salvo depois: 23/26 (+20); lacunas bem de família (alta, certeza), tipo pelo inciso e DHCP 67/68.
 
-- **02/12 (gerado em 03/12):** material de LGPD + criptografia; caderno https://claude.ai/artifact/8qM14KkjKqC3P3p2vL4vaf (27 itens, 22 reais). Gaby está ~2 dias atrás do calendário; resultados de 01/12 e 02/12 pendentes.
+- **02/12 (gerado em 03/12):** material de LGPD + criptografia; caderno https://claude.ai/artifact/8qM14KkjKqC3P3p2vL4vaf (27 itens, 22 reais). Gaby está ~2 dias atrás do calendário; resultado de 01/12 salvo em 08/12 (caderno 25/26, Teste-se 12/14; ela pediu reforço de Lei 9.784); 02/12 pendente.
 
 ## Pendências
 
