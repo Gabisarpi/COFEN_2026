@@ -45,67 +45,67 @@
 | Seg | 30/11 | P2 | **Improbidade (Lei 8.429 + 14.230)**: Dolo, tipos (arts. 9º, 10 e 11), sanções, prescrição, acordo de não persecução · 20 C/E reais · P3 do dia (20 min, dentro do horário): portas e protocolos mais cobrados, 5–8 C/E · [material: Caderno: Improbidade + portas e protocolos](https://claude.ai/artifact/3u8M2pTPKQNnuwNo5SSURq) | Decreto 94.406 / Res. 507 (D+2) |
 | Ter | 01/12 | P2 | **Processo administrativo (Lei 9.784)**: Princípios, competência e delegação, impedimento/suspeição, prazos, recursos, anulação × revogação · 20 C/E reais · P3 do dia (20 min, dentro do horário): sub-redes IPv4 e CIDR, 5–8 C/E · [material: Caderno: Lei 9.784 + sub-redes IPv4](https://claude.ai/artifact/UGqDRCdoPkmCHyhnt1fwVQ) | Res. 726 e 751 (D+2) |
 | Qua | 02/12 | P2 | **LGPD (Lei 13.709)**: Bases legais, dados sensíveis, direitos do titular, controlador × operador × encarregado, ANPD, poder público · 20 C/E · P3 do dia (20 min, dentro do horário): criptografia simétrica × assimétrica e hash, 5–8 C/E · [material: Caderno: LGPD + criptografia](https://claude.ai/artifact/8qM14KkjKqC3P3p2vL4vaf) | Improbidade (D+2) |
-| Qui | 03/12 | Bloco C/E | **Bloco C/E P2 (30 itens reais)**: Misto: enfermagem + improbidade + 9.784 + LGPD · modo prova, sem consulta · correção e ledger · P3 do dia (20 min, dentro do horário): SLA × OLA × contrato de apoio, 5–8 C/E | Lei 9.784 (D+2) |
-| Sex | 04/12 | Núcleos | **Lei 14.133 para contratações de TIC**: Fases, ETP, TR, modalidades, critérios de julgamento, gestão e fiscalização do contrato · 15 C/E | Lei 5.905 (D+7), LGPD (D+2) |
-| Sáb | 05/12 | Núcleos | **IN SGD/ME 94/2022**: Planejamento da contratação de TIC (ETP, análise de riscos, TR), papéis da equipe, fiscalização técnica × administrativa × requisitante, SLA/IMR · 15 C/E | Decreto 94.406 / Res. 507 (D+7) |
-| Dom | 06/12 | Discursiva | **1ª discursiva real: DNS (CFN 2024)**: Tema conhecido para aprender o formato: 20–30 linhas, 3 aspectos · corrigir pelo padrão da Quadrix · lista de erros de língua | Res. 726 e 751 (D+7), Lei 14.133 (D+2) |
+| Qui | 03/12 | Revisão | **Recuperação do atraso**: Dia usado para concluir os cadernos e o Teste-se de 29/11 e 30/11 (replanejado em 08/12) | Lei 9.784 (D+2) |
+| Sex | 04/12 | Revisão | **Recuperação do atraso**: Dia usado para concluir 30/11 e começar 01/12 (replanejado em 08/12) | Lei 5.905 (D+7), LGPD (D+2) |
+| Sáb | 05/12 | Revisão | **Recuperação do atraso**: Dia usado para concluir 01/12 (replanejado em 08/12) | Decreto 94.406 / Res. 507 (D+7) |
+| Dom | 06/12 | Revisão | **Recuperação do atraso**: Dia usado para concluir 01/12 e estudar 02/12 (replanejado em 08/12) | Res. 726 e 751 (D+7) |
 
 ## Semana 3 (07/12 → 13/12)
 
 | Dia | Data | Tipo | Bloco | Revisão espaçada |
 |-----|------|------|-------|------------------|
-| Seg | 07/12 | Núcleos | **ITIL 4**: Cadeia de valor, práticas (incidente, problema, mudança, requisição, nível de serviço, catálogo), SLA × OLA × UC · 15 C/E reais | Improbidade (D+7), IN SGD 94/2022 (D+2) |
-| Ter | 08/12 | Núcleos | **COBIT 2019 + riscos de TIC**: Governança × gestão, objetivos EDM/APO/BAI/DSS/MEA, fatores de desenho; riscos (identificar, analisar, tratar) · 15 C/E | Lei 9.784 (D+7) |
-| Qua | 09/12 | Núcleos | **Planejamento e controle de TIC**: PDTIC, indicadores (KPI/KGI), relatórios gerenciais, ITIL/COBIT no nível gerencial · 15 C/E (CREFITO-17, CREF-11) | LGPD (D+7), ITIL 4 (D+2) |
-| Qui | 10/12 | Núcleos | **Políticas, normas e auditoria de TIC**: PSI e normas internas, auditoria de TIC, controles internos e conformidade, SI nos processos · 15 C/E (bloco mais fraco do acervo) | COBIT / riscos (D+2) |
-| Sex | 11/12 | Núcleos | **Atendimento técnico estratégico**: Suporte ao Sistema Cofen/Corens, pareceres e notas técnicas, Ouvidoria, treinamentos · 15 C/E | Lei 14.133 (D+7), Gestão de TIC (D+2) |
-| Sáb | 12/12 | Bloco C/E | **Bloco C/E dos exclusivos do 407 (30 itens)**: Contratos, governança, gestão, auditoria e atendimento · reais do CREFITO-17, CREF-11 e CFN · correção e ledger · Leitura dirigida (15–20 min, dentro do horário) para a discursiva de 13/12: COBIT 2019 e gestão de riscos de TIC (governança × gestão, objetivos, indicadores) | IN SGD 94/2022 (D+7), Auditoria de TIC (D+2) |
-| Dom | 13/12 | Discursiva | **Discursiva real: indicadores e riscos (CREFITO-17)**: A discursiva mais parecida com a do 407 · corrigir pelo padrão (CAC, OT, DLP) | Atendimento estratégico (D+2) |
+| Seg | 07/12 | Revisão | **Recuperação do atraso**: Dia usado para estudar 02/12 (replanejado em 08/12) | Improbidade (D+7) |
+| Ter | 08/12 | Revisão | **Fechar 02/12 (LGPD + criptografia)**: Caderno e Teste-se de 02/12 · importar os flashcards · marcar Feito (replanejado em 08/12) | Lei 9.784 (D+7) |
+| Qua | 09/12 | Núcleos | **Lei 14.133 para contratações de TIC**: Fases, ETP, TR, modalidades, critérios de julgamento, gestão e fiscalização do contrato · 15 C/E (era 04/12) | LGPD (D+7) |
+| Qui | 10/12 | Núcleos | **IN SGD/ME 94/2022**: Planejamento da contratação de TIC (ETP, análise de riscos, TR), papéis da equipe, fiscalização técnica × administrativa × requisitante, SLA/IMR · 15 C/E (era 05/12) · P3 do dia (20 min, dentro do horário): SLA × OLA × contrato de apoio, 5–8 C/E (era 03/12) | — |
+| Sex | 11/12 | Núcleos | **ITIL 4**: Cadeia de valor, práticas (incidente, problema, mudança, requisição, nível de serviço, catálogo), SLA × OLA × UC · 15 C/E reais (era 07/12) | Lei 14.133 (D+2) |
+| Sáb | 12/12 | Núcleos | **COBIT 2019 + riscos de TIC**: Governança × gestão, objetivos EDM/APO/BAI/DSS/MEA, fatores de desenho; riscos (identificar, analisar, tratar) · 15 C/E (era 08/12) | IN SGD 94/2022 (D+2) |
+| Dom | 13/12 | Discursiva | **1ª discursiva real: DNS (CFN 2024)**: Tema conhecido para aprender o formato: 20–30 linhas, 3 aspectos · corrigir pelo padrão da Quadrix · lista de erros de língua (era 06/12) | ITIL 4 (D+2) |
 
 ## Semana 4 (14/12 → 20/12)
 
 | Dia | Data | Tipo | Bloco | Revisão espaçada |
 |-----|------|------|-------|------------------|
-| Seg | 14/12 | Revisão | **Revisão da fase 1**: Flashcards de P2 e dos exclusivos · reler as lacunas abertas · preparar o simulado de amanhã (sem estudo novo) · P3 do dia (20 min, dentro do horário): fiscal técnico, administrativo e requisitante (IN SGD 94/2022), 5–8 C/E | ITIL 4 (D+7) |
+| Seg | 14/12 | Núcleos | **Planejamento e controle de TIC**: PDTIC, indicadores (KPI/KGI), relatórios gerenciais, ITIL/COBIT no nível gerencial · 15 C/E (CREFITO-17, CREF-11) (era 09/12) · véspera do simulado: dormir cedo · P3 do dia (20 min, dentro do horário): fiscal técnico, administrativo e requisitante (IN SGD 94/2022), 5–8 C/E | COBIT / riscos (D+2) |
 | Ter | 15/12 | Simulado | **Simulado 1 completo (diagnóstico)**: 120 itens + discursiva no tempo oficial da prova, modo prova · 30 min: anotar dúvidas (correção amanhã) · P3 do dia (10 min, depois do simulado): flashcards de normalização: 1FN, 2FN e 3FN | — |
-| Qua | 16/12 | Reforço | **Correção do simulado 1 + Língua Portuguesa**: 3 h: correção item a item, ledger de lacunas, ajuste do plano · 2 h: LP Quadrix (sintaxe, pontuação, reescrita) com itens reais · P3 do dia (20 min, dentro do horário): SQL: JOIN, GROUP BY e HAVING, 5–8 C/E | COBIT / riscos (D+7, adiada), Gestão de TIC (D+7) |
-| Qui | 17/12 | Núcleos | **Infraestrutura 1: servidores e gestão de ativos**: Operação de servidores Windows/Linux, AD, serviços de rede; gestão de ativos (inventário, CMDB, ciclo de vida) · 30 C/E reais | Auditoria de TIC (D+7) |
-| Sex | 18/12 | Núcleos | **Infraestrutura 2: implantação, migração e continuidade**: Implantação e migração de sistemas, integridade, backup (tipos, 3-2-1, RPO/RTO), continuidade · 30 C/E | Lei 5.905 (D+21), Atendimento estratégico (D+7), LP (D+2) |
-| Sáb | 19/12 | Núcleos | **Redes + LP**: 3 h: OSI/TCP-IP, IPv4/IPv6 e sub-redes, TCP×UDP, DNS/HTTP(S)/SMTP/FTP, VLAN, VPN, Wi-Fi · 30 C/E · 2 h: LP | Decreto 94.406 / Res. 507 (D+21), Servidores e ativos (D+2) |
+| Qua | 16/12 | Reforço | **Correção do simulado 1 + Língua Portuguesa**: 3 h: correção item a item, ledger de lacunas, ajuste do plano · 2 h: LP Quadrix (sintaxe, pontuação, reescrita) com itens reais · P3 do dia (20 min, dentro do horário): SQL: JOIN, GROUP BY e HAVING, 5–8 C/E | Lei 14.133 (D+7), Gestão de TIC (D+2) |
+| Qui | 17/12 | Núcleos | **Infraestrutura 1: servidores e gestão de ativos**: Operação de servidores Windows/Linux, AD, serviços de rede; gestão de ativos (inventário, CMDB, ciclo de vida) · 30 C/E reais | IN SGD 94/2022 (D+7) |
+| Sex | 18/12 | Núcleos | **Infraestrutura 2: implantação, migração e continuidade**: Implantação e migração de sistemas, integridade, backup (tipos, 3-2-1, RPO/RTO), continuidade · 30 C/E | Lei 5.905 (D+21), ITIL 4 (D+7), LP (D+2) |
+| Sáb | 19/12 | Núcleos | **Redes + LP**: 3 h: OSI/TCP-IP, IPv4/IPv6 e sub-redes, TCP×UDP, DNS/HTTP(S)/SMTP/FTP, VLAN, VPN, Wi-Fi · 30 C/E · 2 h: LP | Decreto 94.406 / Res. 507 (D+21), COBIT / riscos (D+7), Servidores e ativos (D+2) |
 | Dom | 20/12 | Núcleos | **Segurança da informação**: CIDA, criptografia simétrica/assimétrica, hash, certificados e assinatura digital, ameaças e ataques, ISO 27001/27002 · 30 C/E · Leitura dirigida (15–20 min, dentro do horário) para a discursiva de 21/12: cartilha de backup do CERT.br (tipos, frequência, teste de restauração) | Res. 726 e 751 (D+21), Migração e backup (D+2) |
 
 ## Semana 5 (21/12 → 27/12)
 
 | Dia | Data | Tipo | Bloco | Revisão espaçada |
 |-----|------|------|-------|------------------|
-| Seg | 21/12 | Discursiva | **Discursiva (backup e recovery) + bloco técnico**: 1h30: discursiva real do CRQ-RS · 3 h: 40 C/E de infra, redes e segurança em modo prova + correção | Improbidade (D+21), Redes (D+2) |
+| Seg | 21/12 | Discursiva | **Discursiva (backup e recovery) + bloco técnico**: 1h30: discursiva real do CRQ-RS · 3 h: 40 C/E de infra, redes e segurança em modo prova + correção | Improbidade (D+21), Gestão de TIC (D+7), Redes (D+2) |
 | Ter | 22/12 | Núcleos | **Banco de dados**: Modelo relacional, chaves, normalização (1FN–3FN, FNBC), SQL (DDL/DML, joins, agregação), administração de SGBD · 30 C/E | Lei 9.784 (D+21), Segurança (D+2) |
 | Qua | 23/12 | Núcleos | **Engenharia de software + RLM**: 3 h: ciclo de vida, Scrum/Kanban, UML, testes · 2 h: raciocínio lógico (proposições, equivalências, negação) | LGPD (D+21), LP (D+7) |
 | Qui | 24/12 | P1 | **LP + Inglês técnico**: 3 h: LP (concordância, regência, crase, coesão) · 2 h: Inglês técnico (textos de TI, itens reais) · P3 do dia (20 min, dentro do horário): Scrum: papéis, eventos e artefatos, 5–8 C/E | Servidores e ativos (D+7), Banco de dados (D+2) |
-| Sex | 25/12 | Revisão | **Revisão leve (Natal)**: Flashcards de P2 e dos exclusivos · revisão espaçada · sem tema novo · P3 do dia (20 min, dentro do horário): níveis de teste: unidade, integração, sistema, aceitação, 5–8 C/E · feriado (Natal) | Lei 14.133 (D+21), Migração e backup (D+7), Eng. de software (D+2) |
-| Sáb | 26/12 | Núcleos | **Fundamentos + RLM**: 3 h: arquitetura, hardware/software, SO, internet/intranet, nuvem e virtualização (aproveitar o material do CGU) · 2 h: RLM (problemas, porcentagem, contagem) | IN SGD 94/2022 (D+21), Redes (D+7), Inglês técnico (D+2) |
+| Sex | 25/12 | Revisão | **Revisão leve (Natal)**: Flashcards de P2 e dos exclusivos · revisão espaçada · sem tema novo · P3 do dia (20 min, dentro do horário): níveis de teste: unidade, integração, sistema, aceitação, 5–8 C/E · feriado (Natal) | Migração e backup (D+7), Eng. de software (D+2) |
+| Sáb | 26/12 | Núcleos | **Fundamentos + RLM**: 3 h: arquitetura, hardware/software, SO, internet/intranet, nuvem e virtualização (aproveitar o material do CGU) · 2 h: RLM (problemas, porcentagem, contagem) | Redes (D+7), Inglês técnico (D+2) |
 | Dom | 27/12 | Bloco C/E | **Bloco técnico + discursiva**: 3 h: 40 C/E de BD, eng. de software e fundamentos · 1h30: discursiva real do CRP-SP (otimização de consultas) | Segurança (D+7) |
 
 ## Semana 6 (28/12 → 03/01)
 
 | Dia | Data | Tipo | Bloco | Revisão espaçada |
 |-----|------|------|-------|------------------|
-| Seg | 28/12 | P2 | **Ética, LAI e anticorrupção**: Ética no serviço público, LAI (Lei 12.527), Lei Anticorrupção (12.846) · 30 C/E | ITIL 4 (D+21), Fundamentos (D+2) |
-| Ter | 29/12 | P2 | **Constitucional + Administrativo**: CF art. 5º e 196–200; Administrativo: conselhos profissionais, empregado público, PAD, atos e poderes · 30 C/E · P3 do dia (20 min, dentro do horário): virtualização: hipervisor tipo 1 × tipo 2 × contêiner, 5–8 C/E | COBIT / riscos (D+21), Banco de dados (D+7) |
-| Qua | 30/12 | P1 | **RLM + LP em itens reais**: 40 itens de P1 reais do acervo, por partes, com correção comentada · P3 do dia (20 min, dentro do horário): nuvem: IaaS, PaaS, SaaS e responsabilidade compartilhada, 5–8 C/E | Gestão de TIC (D+21), Eng. de software (D+7), Ética, LAI, anticorrupção (D+2) |
-| Qui | 31/12 | Revisão | **Revisão dos exclusivos + reforço**: Reforço das lacunas abertas no ledger (exclusivos do 407) · flashcards · P3 do dia (20 min, dentro do horário): gestão de ativos e CMDB, 5–8 C/E | Auditoria de TIC (D+21), Inglês técnico (D+7), Const. + Adm. (D+2) |
-| Sex | 01/01 | Revisão | **Revisão leve (Ano-Novo)**: Flashcards e revisão espaçada · sem tema novo · P3 do dia (20 min, dentro do horário): mudança normal, padrão e emergencial, 5–8 C/E · feriado (Confraternização Universal) | Atendimento estratégico (D+21) |
-| Sáb | 02/01 | Discursiva | **Discursiva (segurança em nuvem) + reforço**: 1h30: discursiva real do CRO-SP · 3 h: reforço das lacunas com mais erros desde o simulado 1 | Fundamentos (D+7) |
+| Seg | 28/12 | P2 | **Ética, LAI e anticorrupção**: Ética no serviço público, LAI (Lei 12.527), Lei Anticorrupção (12.846) · 30 C/E | Fundamentos (D+2) |
+| Ter | 29/12 | P2 | **Constitucional + Administrativo**: CF art. 5º e 196–200; Administrativo: conselhos profissionais, empregado público, PAD, atos e poderes · 30 C/E · P3 do dia (20 min, dentro do horário): virtualização: hipervisor tipo 1 × tipo 2 × contêiner, 5–8 C/E | Banco de dados (D+7) |
+| Qua | 30/12 | P1 | **RLM + LP em itens reais**: 40 itens de P1 reais do acervo, por partes, com correção comentada · P3 do dia (20 min, dentro do horário): nuvem: IaaS, PaaS, SaaS e responsabilidade compartilhada, 5–8 C/E | Lei 14.133 (D+21), Eng. de software (D+7), Ética, LAI, anticorrupção (D+2) |
+| Qui | 31/12 | Núcleos | **Políticas e auditoria de TIC + atendimento técnico estratégico**: 2h30: PSI e normas internas, auditoria de TIC, controles internos e conformidade, SI nos processos · 15 C/E (era 10/12) · 2h30: suporte ao Sistema Cofen/Corens, pareceres e notas técnicas, Ouvidoria, treinamentos · 15 C/E (era 11/12) · P3 do dia (20 min, dentro do horário): gestão de ativos e CMDB, 5–8 C/E | IN SGD 94/2022 (D+21), Inglês técnico (D+7), Const. + Adm. (D+2) |
+| Sex | 01/01 | Revisão | **Revisão leve (Ano-Novo)**: Flashcards e revisão espaçada · sem tema novo · P3 do dia (20 min, dentro do horário): mudança normal, padrão e emergencial, 5–8 C/E · feriado (Confraternização Universal) | ITIL 4 (D+21) |
+| Sáb | 02/01 | Discursiva | **Discursiva real: indicadores e riscos (CREFITO-17) + reforço**: Leitura dirigida (15–20 min): COBIT 2019 e gestão de riscos de TIC · 1h30: a discursiva mais parecida com a do 407, corrigir pelo padrão (CAC, OT, DLP) (era 13/12) · 3 h: reforço das lacunas com mais erros desde o simulado 1 · a discursiva do CRO-SP (segurança em nuvem) fica de reserva para a fase 3 | COBIT / riscos (D+21), Fundamentos (D+7), Auditoria e atendimento (D+2) |
 | Dom | 03/01 | Simulado | **Simulado 2 completo**: 120 itens + discursiva no tempo oficial da prova, modo prova · comparar com o simulado 1 · P3 do dia (10 min, depois do simulado): flashcards de COBIT: governança × gestão | — |
 
 ## Semana 7 (04/01 → 10/01)
 
 | Dia | Data | Tipo | Bloco | Revisão espaçada |
 |-----|------|------|-------|------------------|
-| Seg | 04/01 | Reforço | **Correção do simulado 2**: Correção item a item, ledger, comparar com o simulado 1 · ajustar a fase 3 se preciso · P3 do dia (20 min, dentro do horário): controles preventivos, detectivos e corretivos, 5–8 C/E | Ética, LAI, anticorrupção (D+7) |
+| Seg | 04/01 | Reforço | **Correção do simulado 2**: Correção item a item, ledger, comparar com o simulado 1 · ajustar a fase 3 se preciso · P3 do dia (20 min, dentro do horário): controles preventivos, detectivos e corretivos, 5–8 C/E | Gestão de TIC (D+21), Ética, LAI, anticorrupção (D+7) |
 | Ter | 05/01 | P1 | **Língua Portuguesa**: 20–25 itens reais de LP + revisão da lista de erros de língua · P3 do dia (20 min, dentro do horário): ataques: phishing, DoS/DDoS, ransomware, MITM, 5–8 C/E · Leitura dirigida (15–20 min, dentro do horário) para a discursiva de 06/01: ISO/IEC 27002:2022 e política de segurança da informação (controles, papéis) | Const. + Adm. (D+7) |
 | Qua | 06/01 | Discursiva | **Discursiva: CFO 2024: segurança, ITIL e riscos**: 20–30 linhas em até 1 h · corrigir pelo padrão (CAC, OT, DLP) e lançar no ledger | LP (D+21) |
-| Qui | 07/01 | Bloco C/E | **Bloco P3 — exclusivos: contratos + governança**: 30 itens C/E em 1h15 (reais primeiro) + correção | Servidores e ativos (D+21) |
+| Qui | 07/01 | Bloco C/E | **Bloco P3 — exclusivos: contratos + governança**: 30 itens C/E em 1h15 (reais primeiro) + correção | Servidores e ativos (D+21), Auditoria e atendimento (D+7) |
 | Sex | 08/01 | P2 | **P2 — Sistema Cofen/Corens (rodada 2)**: Revisão rápida da lei + 25 C/E reais · P3 do dia (20 min, dentro do horário): DNS: registros A, AAAA, MX, CNAME e PTR, 5–8 C/E | Migração e backup (D+21) |
 | Sáb | 09/01 | P1 | **RLM + Inglês técnico**: 1 h: RLM · 1 h: Inglês técnico (itens reais) · P3 do dia (20 min, dentro do horário): Active Directory: domínio, OU e GPO, 5–8 C/E | Redes (D+21) |
 | Dom | 10/01 | Revisão | **Revisão da semana**: Revisão espaçada, flashcards e lacunas em reforço · P3 do dia (20 min, dentro do horário): Linux: permissões e comandos básicos, 5–8 C/E | Segurança (D+21) |
@@ -129,7 +129,7 @@
 | Seg | 18/01 | Simulado | **Simulado 3 · parte B: P3 + discursiva**: 50 itens de P3 (1h15) + discursiva (45 min) · correção no dia seguinte · P3 do dia (10 min, depois do simulado): flashcards de migração big bang × paralela × faseada | — |
 | Ter | 19/01 | P1 | **Língua Portuguesa**: 20–25 itens reais de LP + revisão da lista de erros de língua · P3 do dia (20 min, dentro do horário): ISO 27001 × ISO 27002, 5–8 C/E | Ética, LAI, anticorrupção (D+21, adiada), Const. + Adm. (D+21) |
 | Qua | 20/01 | Discursiva | **Discursiva: CRMV-GO 2025: monitoramento de redes**: 20–30 linhas em até 1 h · corrigir pelo padrão (CAC, OT, DLP) e lançar no ledger | — |
-| Qui | 21/01 | Bloco C/E | **Bloco P3 — exclusivos: gestão + auditoria + atendimento**: 30 itens C/E em 1h15 (reais primeiro) + correção | — |
+| Qui | 21/01 | Bloco C/E | **Bloco P3 — exclusivos: gestão + auditoria + atendimento**: 30 itens C/E em 1h15 (reais primeiro) + correção | Auditoria e atendimento (D+21) |
 | Sex | 22/01 | P2 | **P2 — LGPD + anticorrupção**: Revisão rápida da lei + 25 C/E reais · P3 do dia (20 min, dentro do horário): LAI: prazos, recursos e sigilo, 5–8 C/E | — |
 | Sáb | 23/01 | P1 | **RLM + Inglês técnico**: 1 h: RLM · 1 h: Inglês técnico (itens reais) · P3 do dia (20 min, dentro do horário): monitoramento: SNMP, proativo × reativo, 5–8 C/E | — |
 | Dom | 24/01 | Revisão | **Revisão da semana**: Revisão espaçada, flashcards e lacunas em reforço · P3 do dia (20 min, dentro do horário): Wi-Fi: padrões 802.11 e WPA2/WPA3, 5–8 C/E | — |
