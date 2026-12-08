@@ -56,6 +56,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **08/12 — replanejamento do atraso (aprovado pela Gaby):** 03–07/12 viraram "Recuperação do atraso"; 08/12 = fechar 02/12. Conteúdos deslocados: 14.133 → 09/12; IN SGD 94 (+ P3 SLA × OLA, que era de 03/12) → 10/12; ITIL 4 → 11/12; COBIT + riscos → 12/12; discursiva DNS → 13/12; Planejamento e controle de TIC → 14/12 (sai a "Revisão da fase 1"). Bloco C/E P2 (03/12) e bloco dos exclusivos (12/12) saíram (o simulado 1 cobre). Auditoria + atendimento → 31/12; discursiva CREFITO-17 → 02/01 (a do CRO-SP fica de reserva para a fase 3). De 15/12 em diante, calendário original. Combinado o "dia mínimo" (~1 h: Anki + folha rápida + caderno + Teste-se) e: perdeu um dia, não dobra o seguinte, avisa para reorganizar a semana.
 
+- **09/12 (gerado em 08/12):** material de Lei 14.133; caderno https://claude.ai/artifact/RaaLvbnTUrRp3uZsix6uYc (17 itens, 7 reais — todo o acervo do tema). Itens do CREFITO-17 b25 (fiscalização de TIC) e CRO-SP b14 (SLA) reservados para 10/12 (IN SGD 94).
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

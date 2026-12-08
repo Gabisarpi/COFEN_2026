@@ -56,7 +56,7 @@
 |-----|------|------|-------|------------------|
 | Seg | 07/12 | Revisão | **Recuperação do atraso**: Dia usado para estudar 02/12 (replanejado em 08/12) | Improbidade (D+7) |
 | Ter | 08/12 | Revisão | **Fechar 02/12 (LGPD + criptografia)**: Caderno e Teste-se de 02/12 · importar os flashcards · marcar Feito (replanejado em 08/12) | Lei 9.784 (D+7) |
-| Qua | 09/12 | Núcleos | **Lei 14.133 para contratações de TIC**: Fases, ETP, TR, modalidades, critérios de julgamento, gestão e fiscalização do contrato · 15 C/E (era 04/12) | LGPD (D+7) |
+| Qua | 09/12 | Núcleos | **Lei 14.133 para contratações de TIC**: Fases, ETP, TR, modalidades, critérios de julgamento, gestão e fiscalização do contrato · 15 C/E (era 04/12) · [material: Caderno: Lei 14.133 (contratações de TIC)](https://claude.ai/artifact/RaaLvbnTUrRp3uZsix6uYc) | LGPD (D+7) |
 | Qui | 10/12 | Núcleos | **IN SGD/ME 94/2022**: Planejamento da contratação de TIC (ETP, análise de riscos, TR), papéis da equipe, fiscalização técnica × administrativa × requisitante, SLA/IMR · 15 C/E (era 05/12) · P3 do dia (20 min, dentro do horário): SLA × OLA × contrato de apoio, 5–8 C/E (era 03/12) | — |
 | Sex | 11/12 | Núcleos | **ITIL 4**: Cadeia de valor, práticas (incidente, problema, mudança, requisição, nível de serviço, catálogo), SLA × OLA × UC · 15 C/E reais (era 07/12) | Lei 14.133 (D+2) |
 | Sáb | 12/12 | Núcleos | **COBIT 2019 + riscos de TIC**: Governança × gestão, objetivos EDM/APO/BAI/DSS/MEA, fatores de desenho; riscos (identificar, analisar, tratar) · 15 C/E (era 08/12) | IN SGD 94/2022 (D+2) |

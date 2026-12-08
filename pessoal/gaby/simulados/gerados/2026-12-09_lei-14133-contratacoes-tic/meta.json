@@ -1,0 +1,16 @@
+{
+ "title": "09/12 · Lei 14.133 para contratações de TIC",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 09/12 (era 04/12)",
+ "h1": "Lei 14.133/2021 aplicada às contratações de TIC: planejamento, modalidades, julgamento, contratação direta e fiscalização",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Conhecimentos específicos exclusivos do Cargo 407: contratações de TIC (Lei nº 14.133/2021). A parte de papéis de fiscalização de TIC (fiscal técnico, administrativo e requisitante, gestor) fica para o material da IN SGD/ME 94/2022 (10/12).</p>\n<p><b>Tamanho.</b> Caderno do dia (2 h): 17 itens. Hoje o tema todo já é P3 (exclusivo do 407), então não há pílula separada.</p>\n<p><b>Calibração (perfil).</b> O acervo tem só 7 itens Quadrix sobre a Lei 14.133 (CRMV-GO, CREF-11 e CFN), e todos entraram. Os outros 10 são inéditos na régua do perfil (literalidade da lei, um detalhe trocado). Os 6 itens do CREFITO-17 sobre fiscalização de TIC e os do CRO-SP sobre SLA foram guardados para o material de amanhã.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Valores de dispensa por valor (mudam todo ano por decreto), matriz de riscos e sanções administrativas, que a Quadrix quase não cobra no acervo.</p>",
+ "key": "cofen-gaby-2026-12-09-lei14133-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-09_lei-14133-contratacoes-tic/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.contratos",
+ "peso": 1,
+ "ancoragem_acervo": "cfn_2024 #91 #92; cref11_2026 #103 #104; crmv_go_2025 #66 #67 #105",
+ "respostas": "pessoal/gaby/respostas/2026-12-09_lei-14133-contratacoes-tic.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}
