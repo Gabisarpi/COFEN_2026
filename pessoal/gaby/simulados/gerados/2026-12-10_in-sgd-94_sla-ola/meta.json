@@ -1,0 +1,13 @@
+{
+ "title": "10/12 · IN SGD/ME 94/2022 + SLA × OLA × UC",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 10/12 (era 05/12)",
+ "h1": "IN SGD/ME 94/2022: fases, equipe de planejamento, gestor e fiscais, níveis de serviço; e, no P3 do dia, SLA × OLA × contrato de apoio",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos exclusivos do Cargo 407: contratações de TIC (IN SGD/ME 94/2022) e gestão de serviços (níveis de serviço).</p>\n<p><b>Tamanho.</b> Caderno do dia (2 h): 12 itens de IN 94 + 5 do P3 (SLA × OLA × UC, que era o P3 de 03/12).</p>\n<p><b>Calibração (perfil).</b> 12 reais Quadrix (CREFITO-17 2026, bloco de fiscalização de TIC, e CRO-SP 2025) e 5 inéditos. O bloco do CREFITO-17 é o mais próximo do que o 407 deve cobrar: cinco itens seguidos sobre papéis de fiscalização.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> O CRO-SP #90 (quase igual ao #100) e o CRP-SP #38 (inglês técnico sobre SLA, que vai para o dia de inglês).</p>",
+ "key": "cofen-gaby-2026-12-10-in94-sla-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-10_in-sgd-94_sla-ola/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "esp.tic.contratos", "peso": 1,
+ "ancoragem_acervo": "crefito17_2026 #104 #115-120; cro_sp_2025 #89 #91 #92 #99 #100",
+ "respostas": "pessoal/gaby/respostas/2026-12-10_in-sgd-94_sla-ola.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

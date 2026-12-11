@@ -1,0 +1,13 @@
+{
+ "title": "11/12 · ITIL 4",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 11/12 (era 07/12)",
+ "h1": "ITIL 4: valor cocriado e sistema de valor de serviço, quatro dimensões e princípios, ITIL 2011 × 4, mudanças e central de serviço",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos exclusivos do Cargo 407: governança e gestão de serviços de TI (ITIL).</p>\n<p><b>Tamanho.</b> Caderno do dia (2 h): 16 itens. O tema já é P3; SLA × OLA × UC ficou no material de 10/12, e incidente × problema × requisição já foi visto em 27/11.</p>\n<p><b>Calibração (perfil).</b> 11 reais Quadrix (CRMV-GO, CRP-SP, CREF-11, CFN, COREN-PR, CRO-SP) e 5 inéditos. Os itens de ITIL usados em 27/11 (COREN-PR #91, CRO-SP #96 e #97, CRP-SP #105) não foram repetidos. A Quadrix ainda mistura ITIL 2011 e ITIL 4, por isso há um núcleo comparando as duas versões.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> CRP-SP #101 (quase igual ao CRMV-GO #102) e os itens de COBIT, que são do material de amanhã.</p>",
+ "key": "cofen-gaby-2026-12-11-itil4-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-11_itil-4/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "esp.tic.govti", "peso": 1,
+ "ancoragem_acervo": "crmv_go_2025 #101 #102; crp_sp_2025 #102 #120; cref11_2026 #99; cfn_2024 #88 #89 #98 #99; coren_pr_2024 #92; cro_sp_2025 #98",
+ "respostas": "pessoal/gaby/respostas/2026-12-11_itil-4.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

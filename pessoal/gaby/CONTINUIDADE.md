@@ -58,6 +58,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **09/12 (gerado em 08/12):** material de Lei 14.133; caderno https://claude.ai/artifact/RaaLvbnTUrRp3uZsix6uYc (17 itens, 7 reais — todo o acervo do tema). Itens do CREFITO-17 b25 (fiscalização de TIC) e CRO-SP b14 (SLA) reservados para 10/12 (IN SGD 94).
 
+- **10/12 e 11/12 (gerados em 11/12):** IN SGD 94 + SLA × OLA × UC (https://claude.ai/artifact/DA6UGpVyPEwhiGcmpTMzUs, 17 itens, 12 reais) e ITIL 4 (https://claude.ai/artifact/FWDfpUR5zCuAi6HagmQjnb, 16 itens, 11 reais). Em 11/12 não havia resultados novos: 02/12 e 09/12 sem YAML nem nota no painel.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

@@ -1,0 +1,21 @@
+#separator:tab
+#html:false
+#tags column:3
+Valor no ITIL 4	Cocriado entre provedor e consumidor; foco no resultado do cliente.	COFEN_tic itil 2026-12-11
+Componentes do SVS	Princípios orientadores, governança, cadeia de valor de serviço, práticas e melhoria contínua.	COFEN_tic itil 2026-12-11
+Atividades da cadeia de valor de serviço	Planejar; melhorar; engajar; desenho e transição; obter/construir; entregar e suportar (6).	COFEN_tic itil 2026-12-11
+A cadeia de valor é linear?	Não: é flexível; as atividades se combinam em fluxos de valor.	COFEN_tic itil 2026-12-11
+Quatro dimensões do ITIL 4	Organizações e pessoas; informação e tecnologia; parceiros e fornecedores; fluxos de valor e processos.	COFEN_tic itil 2026-12-11
+Sete princípios orientadores	Foco no valor; comece de onde você está; progrida iterativamente com feedback; colabore e promova visibilidade; pense e trabalhe holisticamente; mantenha simples e prático; otimize e automatize.	COFEN_tic itil 2026-12-11
+Comece de onde você está	Avalie e aproveite o que já existe antes de construir do zero.	COFEN_tic itil 2026-12-11
+Otimize e automatize	Otimizar primeiro; automatizar um processo ruim só acelera o erro.	COFEN_tic itil 2026-12-11
+Estágios do ciclo de vida (ITIL 2011)	Estratégia, desenho, transição, operação e melhoria contínua de serviço.	COFEN_tic itil 2026-12-11
+Operação de serviço (ITIL 2011)	Atividades do dia a dia para entregar e suportar os serviços nos níveis acordados (SLAs).	COFEN_tic itil 2026-12-11
+Processos (v3) × práticas (ITIL 4)	O ITIL 4 fala em 34 práticas no lugar dos processos.	COFEN_tic itil 2026-12-11
+Objetivo do gerenciamento de mudanças	Maximizar mudanças bem-sucedidas: avaliar riscos, autorizar, organizar o cronograma.	COFEN_tic itil 2026-12-11
+Mudança padrão	Baixo risco, rotineira, pré-autorizada.	COFEN_tic itil 2026-12-11
+Mudança normal	Avaliada e autorizada caso a caso.	COFEN_tic itil 2026-12-11
+Mudança emergencial	Implantada o quanto antes, com avaliação e autorização aceleradas.	COFEN_tic itil 2026-12-11
+Central de serviço	Ponto único de contato; registra incidentes e requisições; também é proativa.	COFEN_tic itil 2026-12-11
+Níveis de suporte	1º: atendimento direto e casos simples; 2º: logs, reconfiguração, reinstalação; 3º: especialistas e fornecedores.	COFEN_tic itil 2026-12-11
+Base de conhecimento	Soluções documentadas, acessíveis ao suporte e aos usuários (autoatendimento).	COFEN_tic itil 2026-12-11

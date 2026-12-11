@@ -1,0 +1,20 @@
+#separator:tab
+#html:false
+#tags column:3
+Fases da contratação de TIC (IN 94)	Planejamento da Contratação → Seleção do Fornecedor → Gestão do Contrato.	COFEN_tic in94 2026-12-10
+DOD	Documento de Oficialização da Demanda, elaborado pela área requisitante; abre o planejamento.	COFEN_tic in94 2026-12-10
+Equipe de Planejamento da Contratação	Integrante requisitante, integrante técnico e integrante administrativo.	COFEN_tic in94 2026-12-10
+Artefatos do planejamento	ETP, análise de riscos e termo de referência.	COFEN_tic in94 2026-12-10
+Contratação de TIC e PDTIC	Deve estar em harmonia com o PDTIC do órgão.	COFEN_tic in94 2026-12-10
+Gestor do contrato	Coordena a gestão e a fiscalização; encaminha penalidades e pagamentos à autoridade.	COFEN_tic in94 2026-12-10
+Fiscal técnico	Fiscaliza o contrato do ponto de vista técnico: desempenho, qualidade, níveis de serviço.	COFEN_tic in94 2026-12-10
+Fiscal administrativo	Aspectos administrativos: documentação, obrigações da contratada, apoio a glosas e pagamento.	COFEN_tic in94 2026-12-10
+Fiscal requisitante	Representa a área requisitante; fiscaliza do ponto de vista do negócio e funcional.	COFEN_tic in94 2026-12-10
+Segregação de funções na fiscalização	Fiscal técnico e fiscal administrativo do mesmo contrato são servidores distintos.	COFEN_tic in94 2026-12-10
+Quem decide sanção e rescisão	A autoridade competente, a partir do encaminhamento do gestor; fiscais registram e comunicam.	COFEN_tic in94 2026-12-10
+Quem define indicadores e metas do contrato	A Administração, no termo de referência (não o fornecedor).	COFEN_tic in94 2026-12-10
+SLA em contrato público	Admitido: indicadores, metas e ajuste de pagamento (glosa) por desempenho.	COFEN_tic in94 2026-12-10
+SLA	Acordo entre o provedor de TI e o cliente: níveis, métricas, responsabilidades, penalidades.	COFEN_tic sla 2026-12-10
+OLA	Acordo interno entre equipes do provedor, para sustentar o SLA.	COFEN_tic sla 2026-12-10
+UC (contrato de apoio)	Contrato do provedor com fornecedor externo, para sustentar o SLA.	COFEN_tic sla 2026-12-10
+O SLA é documento interno?	Não: é compartilhado com o cliente.	COFEN_tic sla 2026-12-10

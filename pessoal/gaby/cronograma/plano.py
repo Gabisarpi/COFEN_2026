@@ -125,6 +125,8 @@ MATERIAIS = {
  "01/12": [("Caderno: Lei 9.784 + sub-redes IPv4", "https://claude.ai/artifact/UGqDRCdoPkmCHyhnt1fwVQ")],
  "02/12": [("Caderno: LGPD + criptografia", "https://claude.ai/artifact/8qM14KkjKqC3P3p2vL4vaf")],
  "09/12": [("Caderno: Lei 14.133 (contratações de TIC)", "https://claude.ai/artifact/RaaLvbnTUrRp3uZsix6uYc")],
+ "10/12": [("Caderno: IN SGD 94 + SLA × OLA × UC", "https://claude.ai/artifact/DA6UGpVyPEwhiGcmpTMzUs")],
+ "11/12": [("Caderno: ITIL 4", "https://claude.ai/artifact/FWDfpUR5zCuAi6HagmQjnb")],
 }
 
 FERIADOS = {
