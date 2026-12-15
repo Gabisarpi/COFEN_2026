@@ -1,0 +1,125 @@
+material: pessoal/gaby/simulados/gerados/2026-12-09_lei-14133-contratacoes-tic/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-15"
+eixo: esp.tic.contratos
+itens:
+  - id: C1-1
+    origem: "CREF-11 2026 · Analista de Suporte em TI (407) · item 103"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "fundamentada em estudo técnico preliminar que caracterize o interesse público"
+  - id: C1-2
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "antecede o estudo técnico preliminar"
+  - id: C1-3
+    origem: "CREF-11 2026 · Analista de Suporte em TI (407) · item 104"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "considerando todo o ciclo de vida do projeto"
+  - id: C1-4
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "termo de referência ... bens e serviços · projeto básico ... obras e serviços de engenharia"
+  - id: C2-1
+    origem: "CRMV-GO 2025 · Analista Adm. – TI (400) · item 66"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "preferencialmente sob a forma eletrônica ... desde que motivada ... gravada em áudio e vídeo"
+  - id: C2-2
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "pregão, a concorrência, o concurso, o leilão e o diálogo competitivo"
+  - id: C2-3
+    origem: "CRMV-GO 2025 · Analista Adm. – TI (400) · item 105"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "deixou de ser modalidade obrigatória ... opcional a critério do gestor"
+  - id: C2-4
+    origem: "CRMV-GO 2025 · Analista Adm. – TI (400) · item 67"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "tipo de licitação restrita a contratações ... inovação"
+  - id: C3-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "em regra, após ... podendo ser antecipada mediante ato motivado"
+  - id: C3-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "técnica e preço ... obrigatória ... bens e serviços comuns"
+  - id: C3-3
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "maior desconto e o maior retorno econômico"
+  - id: C4-1
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "dispensa ... pressupõe a inviabilidade de competição"
+  - id: C4-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "deve ser instruída ... estimativa de despesa ... justificativa de preço"
+  - id: C5-1
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 91"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "acompanhar o cumprimento das cláusulas ... assegurar a qualidade"
+  - id: C5-2
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 92"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "opcional e pode ser ignorada se o valor ... for menor"
+  - id: C5-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "prazo máximo de 12 meses, vedada a prorrogação"
+  - id: C5-4
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "assistido ... sem que isso transfira ... a responsabilidade"

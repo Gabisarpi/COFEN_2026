@@ -60,6 +60,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **10/12 e 11/12 (gerados em 11/12):** IN SGD 94 + SLA × OLA × UC (https://claude.ai/artifact/DA6UGpVyPEwhiGcmpTMzUs, 17 itens, 12 reais) e ITIL 4 (https://claude.ai/artifact/FWDfpUR5zCuAi6HagmQjnb, 16 itens, 11 reais). Em 11/12 não havia resultados novos: 02/12 e 09/12 sem YAML nem nota no painel.
 
+- **15/12 — resultados salvos:** 02/12 caderno 20/27 (+13, o mais baixo; LGPD com 13 dúvidas em 21), Teste-se 12/14; 09/12 caderno 12/17 (+7; modalidades 1/4), Teste-se 13/14. 9 lacunas novas (6 de LGPD/hash, 3 de 14.133). Sugerido reforço de LGPD e de 14.133.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

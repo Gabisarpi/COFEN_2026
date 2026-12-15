@@ -104,9 +104,15 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 ## Meus erros do dia
 
+**Resultado (09/12, fechado em 15/12):** caderno 12/17 (líquido +7) · modalidades e forma 1/4 · **Teste-se:** 13/14.
+
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| C1-3 · ETP 'ciclo de vida do projeto' | C (certeza) | E | Solução como um todo + manutenção + assistência técnica. |
+| C2-1 · eletrônica preferencial, presencial motivada e gravada | E (dúvida) | C | Eletrônica é a regra. |
+| C2-2 · as 5 modalidades | E (dúvida) | C | PC-CLD: Pregão, Concorrência, Concurso, Leilão, Diálogo. |
+| C2-4 · diálogo competitivo é 'tipo' restrito à inovação | C (dúvida) | E | É modalidade, não tipo. |
+| C3-2 + Teste-se 8 · critérios de julgamento | errei 2× | — | 6 critérios; bem comum = menor preço ou maior desconto; maior retorno econômico existe. |
 
 ## Amanhã
 

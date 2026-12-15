@@ -122,9 +122,18 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 ## Meus erros do dia
 
+**Resultado (02/12, fechado em 11/12):** caderno 20/27 (líquido +13) · LGPD 14/21 · criptografia 6/6 · **Teste-se:** 12/14.
+
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| L2-2 · perfil comportamental é sensível | C (certeza) | E | Lista de sensíveis é fechada; perfil não está nela. |
+| L3-3 + Teste-se 7 · legítimo interesse e dado sensível | errei 2× | não cabe | Sensível tem menos portas: sem legítimo interesse, sem crédito. |
+| L3-1 · consentimento sempre obrigatório na Administração | C (dúvida) | E | No Coren, a base é a lei e a finalidade pública. |
+| L5-1 · poder público vinculado à finalidade pública | E (dúvida) | C | Art. 23: finalidade pública. |
+| L1-4 · não protege identificação indireta | C (dúvida) | E | Identificada OU identificável. |
+| L1-2 · estatal em concorrência = privada | E (dúvida) | C | Estatal que concorre = empresa privada (art. 24). |
+| L4-1 · acessar, corrigir e excluir | E (dúvida) | C | Síntese simples de direitos do art. 18: a Quadrix dá C. |
+| Teste-se 14 · hash recupera a mensagem | errei | E | Hash é mão única. |
 
 ## Amanhã
 

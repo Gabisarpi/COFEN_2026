@@ -1,4 +1,4 @@
-atualizado: "2026-12-08"
+atualizado: "2026-12-15"
 prova: "2027-02-28"
 notas: |
   Ledger da Gaby (COFEN 407 TIC). Preencher após correções.
@@ -13,6 +13,8 @@ notas: |
   Dúvidas que acertou em 30/11 (consolidar): art. 11 parcerias (I2-1), despesa não autorizada = art. 10 (I2-2), particular e sócios (I3-1, I3-2), 14 anos (I4-1), sanções do art. 10 × 11 (I4-3), teto da indisponibilidade com vários réus (I5-3).
   01/12 · Caderno (Lei 9.784 + sub-redes): 25/26 (líquido +24). Lei 9.784 19/20, sub-redes 6/6. Nenhum erro com certeza. Teste-se 12/14 (errou 7 e 14).
   01/12 · Lei 9.784 foi a matéria mais insegura até agora (palavras da Gaby): 5 itens na dúvida, 4 acertados (associações e direitos coletivos P2-4, forma livre salvo lei P4-1, decidir em 30 dias P4-3, recurso intempestivo não conhecido P5-1). Pediu reforço.
+  02/12 · Caderno (LGPD + criptografia): 20/27 (líquido +13), o mais baixo até agora. LGPD 14/21, criptografia 6/6. 1 erro com certeza (perfil comportamental). 13 dos 21 itens de LGPD marcados na dúvida. Teste-se 12/14 (errou 7 e 14).
+  09/12 · Caderno (Lei 14.133): 12/17 (líquido +7). Modalidades e forma 1/4. 1 erro com certeza (ETP, 'ciclo de vida do projeto'). 7 itens na dúvida. Teste-se 13/14 (errou 8).
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -281,3 +283,159 @@ entradas:
       - tipo: revisao
         path: pessoal/gaby/revisao/2026-12-01_processo-administrativo_sub-redes-ipv4/folha-de-estudo_processo-administrativo_sub-redes-ipv4.md
         data: "2026-12-01"
+  - id: lgpd-sensivel-sem-legitimo-interesse
+    tag: comp.leg.lgpd
+    tema: "LGPD, art. 11: dado sensível não aceita legítimo interesse (nem proteção do crédito)"
+    severidade: alta
+    ocorrencias: 2
+    primeira_data: "2026-12-02"
+    ultima_data: "2026-12-02"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "L3-3 (dúvida): marcou E em 'o legítimo interesse ... não figura entre as hipóteses ... sensíveis' (gabarito C)"
+      - "Teste-se 02/12, item 7: errou 'o legítimo interesse pode fundamentar o tratamento de dados sensíveis' (gabarito E)"
+      - "Âncora: dado sensível é mais protegido, tem menos portas: sem legítimo interesse, sem crédito."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-02_lgpd_criptografia.yaml
+        data: "2026-12-02"
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-02_lgpd_criptografia/folha-de-estudo_lgpd_criptografia.md
+        data: "2026-12-02"
+  - id: lgpd-perfil-comportamental-nao-sensivel
+    tag: comp.leg.lgpd
+    tema: "LGPD, art. 12, § 2º: perfil comportamental pode ser dado pessoal; não é automaticamente sensível"
+    severidade: alta
+    ocorrencias: 1
+    primeira_data: "2026-12-02"
+    ultima_data: "2026-12-02"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "L2-2 (certeza): marcou C em 'perfil comportamental ... são considerados dados pessoais sensíveis' (gabarito E)"
+      - "Âncora: a lista de sensíveis é fechada (raça, religião, política, sindicato, saúde, sexo, genético, biométrico); perfil não está nela."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-02_lgpd_criptografia.yaml
+        data: "2026-12-02"
+  - id: lgpd-poder-publico-finalidade-sem-consentimento
+    tag: comp.leg.lgpd
+    tema: "LGPD, arts. 7º e 23: o poder público trata dados para finalidade pública; consentimento não é sempre obrigatório"
+    severidade: media
+    ocorrencias: 2
+    primeira_data: "2026-12-02"
+    ultima_data: "2026-12-02"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "L3-1 (dúvida): marcou C em 'o consentimento ... é sempre obrigatório ... Administração Pública' (gabarito E)"
+      - "L5-1 (dúvida): marcou E em 'tratamento pelo Poder Público deve estar vinculado às finalidades públicas' (gabarito C)"
+      - "Âncora: no Coren, a base é a lei e a finalidade pública, não o 'sim' do inscrito."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-02_lgpd_criptografia.yaml
+        data: "2026-12-02"
+  - id: lgpd-alcance-identificavel-estatal
+    tag: comp.leg.lgpd
+    tema: "LGPD: dado pessoal inclui o identificável (indireto); estatal em concorrência é tratada como privada (art. 24)"
+    severidade: media
+    ocorrencias: 2
+    primeira_data: "2026-12-02"
+    ultima_data: "2026-12-02"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "L1-4 (dúvida): marcou C em 'não se aplica às informações que permitam identificar indiretamente' (gabarito E)"
+      - "L1-2 (dúvida): marcou E em 'estatais em regime de concorrência ... mesmo tratamento das privadas' (gabarito C)"
+      - "Âncora: identificada OU identificável; estatal que concorre = empresa privada."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-02_lgpd_criptografia.yaml
+        data: "2026-12-02"
+  - id: lgpd-direitos-titular
+    tag: comp.leg.lgpd
+    tema: "LGPD, art. 18: titular pode acessar, corrigir e pedir a eliminação dos dados"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-02"
+    ultima_data: "2026-12-02"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "L4-1 (dúvida): marcou E em 'o titular ... tem o direito de acessar, corrigir e excluir' (gabarito C; a Quadrix aceita a síntese)"
+      - "Âncora: quando o item resume direitos de forma simples e sem restrição, a Quadrix costuma dar C."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-02_lgpd_criptografia.yaml
+        data: "2026-12-02"
+  - id: hash-mao-unica
+    tag: esp.tic.seguranca
+    tema: "Hash: resumo de tamanho fixo, mão única; não permite recuperar a mensagem"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-02"
+    ultima_data: "2026-12-02"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Teste-se 02/12, item 14: errou 'a função de hash permite recuperar a mensagem original' (gabarito E)"
+      - "Âncora: hash é moedor de carne: do bife sai a carne moída, da carne moída não volta o bife."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-02_lgpd_criptografia/folha-de-estudo_lgpd_criptografia.md
+        data: "2026-12-02"
+  - id: lei14133-etp-elementos
+    tag: esp.tic.contratos
+    tema: "Lei 14.133, art. 18, § 1º, VII: ETP descreve a solução como um todo (manutenção e assistência técnica); 'ciclo de vida' é do objeto, no art. 11"
+    severidade: alta
+    ocorrencias: 1
+    primeira_data: "2026-12-09"
+    ultima_data: "2026-12-09"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "C1-3 (certeza): marcou C em 'ETP ... descrição da solução como um todo, considerando todo o ciclo de vida do projeto' (gabarito E)"
+      - "Âncora: desconfie de 'ciclo de vida do projeto'; na lei é solução como um todo + manutenção + assistência técnica."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-09_lei-14133-contratacoes-tic.yaml
+        data: "2026-12-09"
+  - id: lei14133-modalidades-e-forma
+    tag: esp.tic.contratos
+    tema: "Lei 14.133: 5 modalidades (pregão, concorrência, concurso, leilão, diálogo competitivo); forma eletrônica preferencial; diálogo competitivo é modalidade"
+    severidade: alta
+    ocorrencias: 3
+    primeira_data: "2026-12-09"
+    ultima_data: "2026-12-09"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "C2-1 (dúvida): marcou E em 'preferencialmente eletrônica ... presencial motivada, gravada' (gabarito C)"
+      - "C2-2 (dúvida): marcou E na lista das 5 modalidades (gabarito C)"
+      - "C2-4 (dúvida): marcou C em 'diálogo competitivo é o tipo de licitação restrita a inovação' (gabarito E)"
+      - "Âncora: 5 modalidades — Pregão, Concorrência, Concurso, Leilão, Diálogo (PC-CLD); eletrônica é regra; diálogo é modalidade, não tipo."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-09_lei-14133-contratacoes-tic.yaml
+        data: "2026-12-09"
+  - id: lei14133-criterios-julgamento
+    tag: esp.tic.contratos
+    tema: "Lei 14.133, art. 33: 6 critérios; bens comuns = menor preço ou maior desconto; maior retorno econômico existe"
+    severidade: media
+    ocorrencias: 2
+    primeira_data: "2026-12-09"
+    ultima_data: "2026-12-09"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "C3-2 (dúvida): marcou C em 'técnica e preço obrigatório para bens comuns de TI' (gabarito E)"
+      - "Teste-se 09/12, item 8: errou 'maior retorno econômico é critério de julgamento' (gabarito C)"
+      - "Âncora: 6 critérios — menor preço, maior desconto, melhor técnica, técnica e preço, maior lance, maior retorno econômico."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-09_lei-14133-contratacoes-tic.yaml
+        data: "2026-12-09"
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-09_lei-14133-contratacoes-tic/folha-de-estudo_lei-14133-contratacoes-tic.md
+        data: "2026-12-09"

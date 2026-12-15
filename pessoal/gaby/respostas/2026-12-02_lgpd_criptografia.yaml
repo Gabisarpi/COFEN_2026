@@ -1,0 +1,195 @@
+material: pessoal/gaby/simulados/gerados/2026-12-02_lgpd_criptografia/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-11"
+eixo: comp.leg.lgpd
+itens:
+  - id: L1-1
+    origem: "COREN-PR 2024 · Analista de TI (402) · item 54"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "desenvolvimento econômico e tecnológico e a inovação"
+  - id: L1-2
+    origem: "COFFITO 2023 · Analista de TI (403) · item 55"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "em regime de concorrência ... mesmo tratamento ... pessoas jurídicas de direito privado"
+  - id: L1-3
+    origem: "COREN-PR 2024 · Analista de TI (402) · item 53"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "utilizados exclusivamente para fins particulares, e não econômicos"
+  - id: L1-4
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 64"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "não se aplica às informações que permitam identificar indiretamente"
+  - id: L2-1
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 69"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "saúde ... vida sexual, dado genético ou biométrico"
+  - id: L2-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 55"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "perfil comportamental ... são consideradas dados pessoais sensíveis"
+  - id: L2-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 54"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "eliminam a possibilidade de associação"
+  - id: L2-4
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 114"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "pode voltar a ser associado ... mediante o uso de informações adicionais"
+  - id: L3-1
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 63"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "sempre obrigatório"
+  - id: L3-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 52"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "em quaisquer hipóteses, somente ... mediante consentimento"
+  - id: L3-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "não figura entre as hipóteses ... sensíveis"
+  - id: L3-4
+    origem: "COFFITO 2023 · Analista de TI (403) · item 54"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "dado por ambos os pais"
+  - id: L4-1
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 93"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "acessar, corrigir e excluir"
+  - id: L4-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "canal de comunicação entre o controlador, os titulares dos dados e a Autoridade Nacional"
+  - id: L4-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "a quem competem as decisões"
+  - id: L4-4
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 113"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "podem, em regra, dispensar a indicação de encarregado"
+  - id: L5-1
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 62"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "vinculado às finalidades públicas específicas"
+  - id: L5-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 53"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "advertidos ... prazo para a adoção de medidas corretivas"
+  - id: L5-3
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 61"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "prevalecendo, assim, o regime específico da Lei de Acesso à Informação"
+  - id: L5-4
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 70"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "multas simples, de até 2% do faturamento anual do Conselho"
+  - id: L5-5
+    origem: "COREN-PR 2024 · Analista de TI (402) · item 55"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "seis diretores ... mandato de oito anos"
+  - id: T1-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "mesma chave secreta · meio seguro para compartilhar"
+  - id: T1-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "tamanho fixo · não permite recuperar"
+  - id: T1-3
+    origem: "CRMV-GO 2025 · Analista Adm. – TI (400) · item 76"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "uma única chave"
+  - id: T1-4
+    origem: "CREF-11 2026 · Analista de Suporte em TI (407) · item 86"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "acelerar o processamento ... criptografar o canal"
+  - id: T1-5
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 84"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "sem implicar, por si só, a confidencialidade"
+  - id: T1-6
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 86"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "com a chave pública do remetente"
