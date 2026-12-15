@@ -1,0 +1,21 @@
+{
+  "title": "Discursiva · DNS (CFN 2024) · 13/12/2026",
+  "h1": "1ª discursiva real · DNS (CFN 2024) · 13/12/2026",
+  "subtitle": "COFEN 2026 · Cargo 407 · 20 a 30 linhas · Enter = nova linha",
+  "pessoa": "gaby",
+  "cargo": "tic",
+  "questao": "Discursiva",
+  "min": 20,
+  "max": 30,
+  "width": 60,
+  "key": "cofen-gaby-disc-dns-2026-12-13",
+  "out_path": "pessoal/gaby/respostas/2026-12-13_discursiva_dns/resposta.md",
+  "md_title": "# Resposta da candidata — Discursiva 407 · 13/12/2026 (DNS, CFN 2024)",
+  "caderno": "pessoal/gaby/simulados/gerados/2026-12-13_discursiva_dns/discursiva.md",
+  "pedidos": [
+    "a) Funcionamento básico: resolução de nomes e interação cliente × servidor",
+    "b) Diferença e papel do DNS recursivo, do autoritativo e do raiz",
+    "c) Pelo menos DUAS vulnerabilidades do DNS",
+    "c) Estratégias de mitigação numa rede corporativa"
+  ]
+}

@@ -437,6 +437,20 @@
     if (!confirmaPedidos()) return;
     const rows = sheetLines(editor.value);
     const md = buildMd(rows);
+    const nome = OUT_PATH.split("/").slice(-2).join("_") + ".txt";
+    // No artifact publicado (capabilities {downloads:{}}), salva via claude.downloads; aberto do disco, usa link.
+    if (window.claude && claude.use) {
+      claude.use("downloads").then((dl) => {
+        if (!dl) throw new Error("sem downloads");
+        return dl.save({ filename: nome, data: md });
+      }).then(() => {
+        status.textContent = "Arquivo pronto: " + nome + " (nos Downloads). Diga “salve minha discursiva”.";
+        status.classList.add("saved");
+      }).catch(() => {
+        status.textContent = "Não foi possível baixar aqui — use Copiar MD e cole no chat.";
+      });
+      return;
+    }
     const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
     const a = document.createElement("a");
     a.href = URL.createObjectURL(blob);

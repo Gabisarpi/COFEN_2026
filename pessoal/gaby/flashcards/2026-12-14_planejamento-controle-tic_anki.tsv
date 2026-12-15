@@ -1,0 +1,18 @@
+#separator:tab
+#html:false
+#tags column:3
+PDTIC	Instrumento de diagnóstico, planejamento e gestão dos recursos e processos de TIC por um período.	COFEN_tic pdtic 2026-12-14
+PDTIC: alinhamento e aprovação	Alinhado ao planejamento estratégico e à Estratégia de Governo Digital; aprovado pelo comitê de governança e pela alta direção.	COFEN_tic pdtic 2026-12-14
+PDTIC e contratações	As contratações de TIC devem estar previstas no PDTIC.	COFEN_tic pdtic 2026-12-14
+KGI	Indicador-chave de meta: diz se o objetivo foi alcançado (resultado).	COFEN_tic indicadores 2026-12-14
+KPI	Indicador-chave de desempenho: mede o andamento do processo, a tempo de corrigir.	COFEN_tic indicadores 2026-12-14
+Elementos de um bom indicador	Nome, fórmula, meta, periodicidade, fonte de dados e responsável.	COFEN_tic indicadores 2026-12-14
+PMBOK 7: princípios	12 princípios universais, para preditivo, ágil ou híbrido.	COFEN_tic projetos 2026-12-14
+PMBOK 7: domínios de desempenho	Partes interessadas, equipe, abordagem e ciclo de vida, planejamento, trabalho, entrega, medição, incerteza (não opcionais).	COFEN_tic projetos 2026-12-14
+Grupos de processos (PMBOK 6)	Iniciação, planejamento, execução, monitoramento e controle, encerramento.	COFEN_tic projetos 2026-12-14
+PV, EV e AC	PV: planejado até a data. EV: valor do que foi feito. AC: custo real gasto.	COFEN_tic evm 2026-12-14
+CPI	EV ÷ AC; > 1 abaixo do custo; < 1 acima do custo.	COFEN_tic evm 2026-12-14
+SPI	EV ÷ PV; > 1 adiantado; < 1 atrasado.	COFEN_tic evm 2026-12-14
+Product Owner	Maximiza o valor do produto; gerencia e ordena o Product Backlog.	COFEN_tic scrum 2026-12-14
+Scrum Master	Facilita o Scrum e remove impedimentos; não atribui tarefas nem aprova entregas.	COFEN_tic scrum 2026-12-14
+Developers	Auto-organizados; planejam e executam o trabalho da Sprint.	COFEN_tic scrum 2026-12-14

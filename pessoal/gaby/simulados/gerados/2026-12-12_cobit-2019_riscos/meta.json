@@ -1,0 +1,13 @@
+{
+ "title": "12/12 · COBIT 2019 + riscos de TIC",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 12/12 (era 08/12)",
+ "h1": "COBIT 2019 (governança × gestão, princípios, fatores de desenho) e gestão de riscos de TIC",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos exclusivos do Cargo 407: governança de TI (COBIT 2019) e gestão de riscos.</p>\n<p><b>Tamanho.</b> Caderno do dia (2 h): 14 itens. O tema já é P3.</p>\n<p><b>Calibração (perfil).</b> 10 reais Quadrix (CRP-SP, CRMV-GO, CREF-11, CREFITO-17, CFO) e 4 inéditos. Os itens de COBIT da Quadrix cobram princípios e estrutura, não detalhes de cada objetivo.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Risco de detecção em auditoria (CREF-11 #101) e controles internos (CREFITO-17 #105), que vão para o dia de auditoria (31/12).</p>",
+ "key": "cofen-gaby-2026-12-12-cobit-riscos-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-12_cobit-2019_riscos/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "esp.tic.govti", "peso": 1,
+ "ancoragem_acervo": "crp_sp_2025 #103 #104; crmv_go_2025 #103 #104 #110; cref11_2026 #98 #100 #116; crefito17_2026 #103; cfo_2024 #100",
+ "respostas": "pessoal/gaby/respostas/2026-12-12_cobit-2019_riscos.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

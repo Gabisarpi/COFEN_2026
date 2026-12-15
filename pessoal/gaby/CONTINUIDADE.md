@@ -62,6 +62,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **15/12 — resultados salvos:** 02/12 caderno 20/27 (+13, o mais baixo; LGPD com 13 dúvidas em 21), Teste-se 12/14; 09/12 caderno 12/17 (+7; modalidades 1/4), Teste-se 13/14. 9 lacunas novas (6 de LGPD/hash, 3 de 14.133). Sugerido reforço de LGPD e de 14.133.
 
+- **12/12 a 15/12 (gerados em 15/12):** COBIT + riscos (https://claude.ai/artifact/VnE7wsJ41kUNAHD9ozqhwq, 14 itens, 10 reais); discursiva DNS CFN 2024 (editor https://claude.ai/artifact/925V9KqnFZihwSzqJUfFT5; padrão em revisao/2026-12-13_discursiva-dns/); Planejamento e controle de TIC (https://claude.ai/artifact/4joYJeyQSm4f7aqLeRLHFn, 15 itens, 9 reais; P3 de fiscais trocado por PMBOK/EVM/Scrum); Simulado 1: P1 = CRP-SP 2025 completo (https://claude.ai/artifact/WDtu4t57LwNbYnUFbDjaEq), P2 = 20 reais mistos + 10 inéditos Cofen (https://claude.ai/artifact/LDX5LZDbUcrJL4AbuPSrmw), P3 = CFO 2024 completo (https://claude.ai/artifact/13J5c6BmTkZ2as5EjXnAQW), discursiva CRO-SP 2025 nuvem (https://claude.ai/artifact/TVZBAiCKvxZzL93mXqDcq1). Itens reais do simulado sem comentário: comentar na correção (16/12) só os errados/dúvida. Template do editor de discursiva agora salva via claude.downloads (arquivo `<pasta>_resposta.md.txt`).
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

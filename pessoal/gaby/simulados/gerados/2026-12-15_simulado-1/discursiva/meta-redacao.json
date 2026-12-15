@@ -1,0 +1,18 @@
+{
+  "title": "Simulado 1 · Discursiva · segurança em nuvem · 15/12/2026",
+  "h1": "Simulado 1 · Discursiva · Segurança em ambientes de nuvem (CRO-SP 2025)",
+  "subtitle": "COFEN 2026 · Cargo 407 · 20 a 30 linhas · Enter = nova linha · faça depois das três provas objetivas",
+  "pessoa": "gaby", "cargo": "tic", "questao": "Discursiva",
+  "min": 20, "max": 30, "width": 60,
+  "key": "cofen-gaby-disc-simulado1-nuvem-2026-12-15",
+  "out_path": "pessoal/gaby/respostas/2026-12-15_simulado-1_discursiva/resposta.md",
+  "md_title": "# Resposta da candidata — Simulado 1 · Discursiva 407 · 15/12/2026 (segurança em nuvem, CRO-SP 2025)",
+  "caderno": "pessoal/gaby/simulados/gerados/2026-12-15_simulado-1/discursiva/discursiva.md",
+  "pedidos": [
+    "a) Modelo de responsabilidade compartilhada",
+    "b) TRÊS riscos comuns de segurança em nuvem",
+    "b) Prática de mitigação para cada risco",
+    "c) Importância da criptografia",
+    "c) Importância da MFA"
+  ]
+}

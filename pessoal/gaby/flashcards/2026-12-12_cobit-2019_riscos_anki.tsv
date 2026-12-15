@@ -1,0 +1,19 @@
+#separator:tab
+#html:false
+#tags column:3
+Governança × gestão (COBIT 2019)	Governança: avaliar, direcionar, monitorar (alta direção, EDM). Gestão: planejar, construir, executar, monitorar (APO, BAI, DSS, MEA).	COFEN_tic cobit 2026-12-12
+Domínios do COBIT 2019	EDM (governança); APO, BAI, DSS e MEA (gestão).	COFEN_tic cobit 2026-12-12
+Quantos objetivos tem o COBIT 2019	40: EDM 5, APO 14, BAI 11, DSS 6, MEA 4.	COFEN_tic cobit 2026-12-12
+Gancho dos domínios	EDM manda, APO planeja, BAI constrói, DSS opera, MEA confere.	COFEN_tic cobit 2026-12-12
+Princípios do sistema de governança	Entregar valor; holístico; dinâmico; governança distinta de gestão; sob medida; de ponta a ponta.	COFEN_tic cobit 2026-12-12
+Fatores de desenho	Adaptam o sistema à organização: estratégia, metas, perfil de risco, ameaças, conformidade, papel da TI, porte etc.	COFEN_tic cobit 2026-12-12
+Componentes do sistema de governança	Processos; estruturas; princípios, políticas e frameworks; informação; cultura e ética; pessoas e competências; serviços, infraestrutura e aplicações.	COFEN_tic cobit 2026-12-12
+Componentes têm ordem obrigatória?	Não: atuam de forma integrada e holística.	COFEN_tic cobit 2026-12-12
+Nível de risco	Probabilidade × impacto.	COFEN_tic riscos 2026-12-12
+Risco inerente	Nível de risco antes de qualquer controle.	COFEN_tic riscos 2026-12-12
+Risco residual	O que sobra depois dos controles; não é zero; deve caber no apetite a risco.	COFEN_tic riscos 2026-12-12
+Respostas ao risco	Evitar, mitigar, transferir/compartilhar, aceitar.	COFEN_tic riscos 2026-12-12
+Transferir o risco elimina o evento?	Não: desloca parte das consequências; controles continuam necessários.	COFEN_tic riscos 2026-12-12
+Automação e risco	Reduz erro humano, não elimina o risco de falha.	COFEN_tic riscos 2026-12-12
+Patches em equipamento crítico	Aplicar de forma planejada e testada, sem esperar a exploração.	COFEN_tic riscos 2026-12-12
+Implantação em fases × big bang	Fases: substitui por partes e limita o impacto. Big bang: troca tudo de uma vez.	COFEN_tic riscos 2026-12-12

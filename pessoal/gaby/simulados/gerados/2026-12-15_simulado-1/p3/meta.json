@@ -1,0 +1,13 @@
+{
+ "title": "Simulado 1 · P3 Conhecimentos específicos",
+ "eyebrow": "COFEN 2026 · Cargo 407 · Simulado 1 (diagnóstico) · 15/12/2026 · modo prova",
+ "h1": "Simulado 1 · P3 Conhecimentos específicos",
+ "lede": "{N} itens Certo/Errado. Modo prova: marque tudo e clique em Entregar prova. Só depois da entrega aparecem gabarito e resolução. Cada erro anula um acerto; branco vale zero.",
+ "method_html": "<p><b>Simulado 1 (diagnóstico).</b> P1: prova real completa do CRP-SP 2025 (Quadrix), itens 1 a 40. P2: itens reais de improbidade (CFO 2024), ética e Administrativo (CREFITO-17 2026), Constitucional (CRF-PR 2025), processo administrativo (CFN 2024) e Decreto 9.830 (CFO 2024), mais 10 inéditos da legislação do Sistema Cofen/Corens, que não tem itens reais no acervo. P3: prova real completa do CFO 2024 (Analista de Infraestrutura, Quadrix), itens 71 a 120.</p>\n<p><b>Tempo.</b> 4 h para as três provas e a discursiva, sem consulta. Sugestão: P1 50 min, P2 40 min, P3 1h40, discursiva 50 min.</p>\n<p><b>Aviso.</b> Quatro itens do P3 (CFO #85, #86, #100 e #118) já apareceram em cadernos do dia; o resto é inédito para você.</p>",
+ "key": "cofen-gaby-2026-12-15-simulado1-p3-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-15_simulado-1/p3/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "simulado", "peso": 1,
+ "modo": "prova", "numero_inicial": 71,
+ "respostas": "pessoal/gaby/respostas/2026-12-15_simulado-1_p3.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

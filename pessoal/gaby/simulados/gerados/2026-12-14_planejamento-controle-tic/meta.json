@@ -1,0 +1,13 @@
+{
+ "title": "14/12 · Planejamento e controle de TIC",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 14/12 (era 09/12)",
+ "h1": "Planejamento e controle de TIC: PDTIC, indicadores (KPI × KGI), projetos (PMBOK 7 e valor agregado) e Scrum",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas que mudam um detalhe e invertem o gabarito. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos exclusivos do Cargo 407: planejamento e controle de TIC (PDTIC, indicadores, gestão de projetos).</p>\n<p><b>Tamanho.</b> Caderno do dia (2 h): 15 itens. O P3 previsto para hoje (fiscais da IN SGD 94) já foi coberto a fundo em 10/12 e saiu.</p>\n<p><b>Calibração (perfil).</b> 9 reais Quadrix (CRP-SP, CRO-SP, CFN, CFO, CRF-PR) e 6 inéditos. Não há item Quadrix sobre PDTIC no acervo; os três desse núcleo são inéditos, com base no guia do SISP.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Gestão de ativos (CREFITO-17 #107), que vai com CMDB em 31/12.</p>",
+ "key": "cofen-gaby-2026-12-14-planejamento-tic-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-14_planejamento-controle-tic/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "esp.tic.gestao", "peso": 1,
+ "ancoragem_acervo": "crp_sp_2025 #111-115; cro_sp_2025 #88; cfn_2024 #90; cfo_2024 #118; crf_pr_2025 #120",
+ "respostas": "pessoal/gaby/respostas/2026-12-14_planejamento-controle-tic.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

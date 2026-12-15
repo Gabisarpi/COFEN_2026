@@ -1,0 +1,11 @@
+#separator:tab
+#html:false
+#tags column:3
+Objetivo da normalização	Reduzir redundância e anomalias de inserção, atualização e exclusão.	COFEN_tic bd 2026-12-15
+1FN (primeira forma normal)	Atributos atômicos: sem grupos repetidos nem atributos multivalorados.	COFEN_tic bd 2026-12-15
+2FN (segunda forma normal)	Está na 1FN e nenhum atributo não chave depende de PARTE da chave composta (sem dependência parcial).	COFEN_tic bd 2026-12-15
+3FN (terceira forma normal)	Está na 2FN e nenhum atributo não chave depende de outro atributo não chave (sem dependência transitiva).	COFEN_tic bd 2026-12-15
+Dependência parcial	Atributo depende de só uma parte da chave primária composta; viola a 2FN.	COFEN_tic bd 2026-12-15
+Dependência transitiva	A → B → C, em que C depende de A por meio de B (não chave); viola a 3FN.	COFEN_tic bd 2026-12-15
+Tabela com chave simples e na 1FN já está na 2FN?	Sim: só há dependência parcial quando a chave é composta.	COFEN_tic bd 2026-12-15
+Gancho das formas normais	A chave, a chave inteira e nada além da chave.	COFEN_tic bd 2026-12-15
