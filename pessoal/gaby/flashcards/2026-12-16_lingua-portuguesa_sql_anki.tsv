@@ -1,0 +1,18 @@
+#separator:tab
+#html:false
+#tags column:3
+Item de compreensão com 'igualmente' ou 'todos'	Desconfie: costuma ampliar o que o texto diz (E).	COFEN_tic lp 2026-12-16
+'…, o que …' retoma o quê?	A oração inteira anterior, não a última palavra.	COFEN_tic lp 2026-12-16
+'Enquanto' de contraste equivale a…	'ao passo que'.	COFEN_tic lp 2026-12-16
+Haver no sentido de existir	Impessoal, sempre no singular: houve, havia, houvesse.	COFEN_tic lp 2026-12-16
+Como achar o sujeito posposto	Pergunte 'o quê?' ao verbo e procure depois dele.	COFEN_tic lp 2026-12-16
+Vírgulas de termo explicativo intercalado	Obrigatórias, as duas.	COFEN_tic lp 2026-12-16
+Vírgula após oração reduzida anteposta ('Sendo assim')	Exigida.	COFEN_tic lp 2026-12-16
+Crase facultativa	Quando o substantivo admite ou não artigo sem erro (ex.: exposição a/à violência).	COFEN_tic lp 2026-12-16
+Qualidade básica do texto oficial (MRPR)	Clareza.	COFEN_tic lp 2026-12-16
+Padrão ofício	Diagramação única; na 3ª ed., ofício, aviso e memorando viraram 'ofício'.	COFEN_tic lp 2026-12-16
+Ordem lógica do SQL	FROM/JOIN → WHERE → GROUP BY → HAVING → SELECT → ORDER BY.	COFEN_tic sql 2026-12-16
+WHERE × HAVING	WHERE filtra linhas; HAVING filtra grupos (aceita agregações).	COFEN_tic sql 2026-12-16
+INNER × LEFT JOIN	INNER: só o que casa. LEFT: todas da esquerda, NULL onde não casa.	COFEN_tic sql 2026-12-16
+Como testar NULL	IS NULL / IS NOT NULL (nunca = NULL).	COFEN_tic sql 2026-12-16
+DDL, DML, DCL	DDL: CREATE, ALTER, DROP · DML: SELECT, INSERT, UPDATE, DELETE · DCL: GRANT, REVOKE.	COFEN_tic sql 2026-12-16

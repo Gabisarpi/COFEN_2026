@@ -1,0 +1,13 @@
+{
+ "title": "17/12 · Infraestrutura 1: servidores e gestão de ativos",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 17/12 (dia de 5 h)",
+ "h1": "Infraestrutura 1: Windows Server e AD, Linux, serviços de rede, monitoramento e gestão de ativos de TI",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos exclusivos do Cargo 407: operação de infraestrutura (servidores Windows e Linux, serviços de rede, monitoramento) e gestão de ativos de TIC.</p>\n<p><b>Tamanho.</b> Dia de 5 h: 33 itens, todos reais. O tema já é P3.</p>\n<p><b>Calibração (perfil).</b> 33 reais Quadrix de 8 provas (CRF-PR, CRMV-GO, CRP-SP, CFN, CREFITO-17, CREF-11, CRO-SP, COREN-PR), com prioridade para os cargos de suporte e infraestrutura (407).</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>\n<p><b>Ficaram de fora.</b> Virtualização e nuvem (Proxmox, KVM, VDI, AWS), que vão para o dia de migração e continuidade (18/12), e manutenção preventiva e patches, já vistos em 12/12.</p>",
+ "key": "cofen-gaby-2026-12-17-servidores-ativos-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-17_servidores_gestao-de-ativos/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "esp.tic.infra", "peso": 1,
+ "ancoragem_acervo": "crf_pr_2025 #71-80 #111 #113; crmv_go_2025 #71-73 #75; crp_sp_2025 #106; cfn_2024 #84 #85 #87 #94 #106 #107 #116; coren_pr_2024 #74; crefito17_2026 #107 #108 #110; cref11_2026 #109 #112-114; cro_sp_2025 #114 #115",
+ "respostas": "pessoal/gaby/respostas/2026-12-17_servidores_gestao-de-ativos.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

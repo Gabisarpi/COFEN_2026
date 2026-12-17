@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>16/12 · Língua Portuguesa + SQL</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: folha de respostas Quadrix — coluna única de itens com bolhas C/E, barra de placar fixa no topo, resumo e calibração no fim */
+:root{
+  --bg:#F1F4F7; --surface:#FFFFFF; --sunk:#E7ECF1; --ink:#15202B; --muted:#596675; --line:#D3DBE3;
+  --accent:#2346C8; --accent-soft:#E3E9FB;
+  --ok:#1D7546; --ok-soft:#E1F2E8; --bad:#B0302B; --bad-soft:#F9E3E1; --warn:#8F5E00; --warn-soft:#FBF0D9;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#161D26; --sunk:#1C2530; --ink:#E3E8EE; --muted:#97A3B0; --line:#2B3642;
+  --accent:#93A8FF; --accent-soft:#1F2A4D;
+  --ok:#62C690; --ok-soft:#173225; --bad:#F2817A; --bad-soft:#3A1E1D; --warn:#E3B354; --warn-soft:#352A12;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#161D26; --sunk:#1C2530; --ink:#E3E8EE; --muted:#97A3B0; --line:#2B3642;
+  --accent:#93A8FF; --accent-soft:#1F2A4D;
+  --ok:#62C690; --ok-soft:#173225; --bad:#F2817A; --bad-soft:#3A1E1D; --warn:#E3B354; --warn-soft:#352A12;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:24px;font-weight:700;line-height:1.2}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.label{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* topo */
+header.intro{display:grid;gap:14px;padding-block:36px 24px}
+header.intro .lede{color:var(--muted);max-width:62ch}
+.howto{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.howto div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+.howto b{display:block;font-family:var(--f-display);font-size:13px;margin-bottom:2px}
+
+/* barra de placar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.stat{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.stat strong{font-family:var(--f-display);font-size:20px}
+.prog{flex:1 1 140px;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;min-width:100px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* método */
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-block:20px 0}
+details.box>summary{padding:14px 16px;font-family:var(--f-display);font-weight:700;cursor:pointer}
+details.box>.body{padding:0 16px 16px;display:grid;gap:12px;font-size:15px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.n{text-align:right}
+
+/* núcleo */
+section.nuc{margin-top:44px;display:grid;gap:14px}
+.nuc-head{display:grid;gap:6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.nuc-head .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.chip.real{background:var(--accent-soft);color:var(--accent)}
+.chip.var{background:var(--warn-soft);color:var(--warn)}
+
+/* item */
+article.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:14px;min-width:0}
+article.item.c-ok{box-shadow:inset 4px 0 0 var(--ok)}
+article.item.c-bad{box-shadow:inset 4px 0 0 var(--bad)}
+article.item.c-blank{box-shadow:inset 4px 0 0 var(--muted)}
+.item-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.item-top .num{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+.cmd{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.code-box{border:1px solid var(--line);border-radius:8px;background:var(--sunk);overflow:hidden}
+.code-box>summary{list-style:none;cursor:pointer;padding:8px 12px;font:600 13px/1.3 var(--f-display);color:var(--accent);display:flex;align-items:center;gap:8px;user-select:none}
+.code-box>summary::-webkit-details-marker{display:none}
+.code-box>summary::before{content:"▸";font-size:11px;transition:transform .15s}
+.code-box[open]>summary::before{transform:rotate(90deg)}
+.code-box>summary .lang{font:600 11px/1 var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.code{margin:0;padding:0 12px 12px;overflow-x:auto;font:13px/1.45 var(--f-mono);color:var(--ink);white-space:pre;border:0;background:transparent;border-radius:0}
+.code code{font:inherit;background:none;padding:0}
+.stmt{font-size:17px;line-height:1.6}
+.sheet{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.bubbles{display:flex;gap:8px;align-items:center}
+.bub{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;font-family:var(--f-display);font-weight:800;font-size:17px;display:grid;place-items:center}
+.bub[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.bub.blank{width:auto;border-radius:22px;padding:0 14px;font-size:13px;font-weight:700}
+.conf{display:flex;gap:6px;flex-wrap:wrap}
+.conf button{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:13px}
+.conf button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.conf[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.verdict{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:600}
+.verdict .tag{padding:3px 10px;border-radius:6px;font-family:var(--f-display);font-size:14px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.blank{background:var(--sunk);color:var(--muted)}
+.res{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.res .row{display:grid;grid-template-columns:118px 1fr;gap:4px 12px}
+.res .row>span:first-child{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.res .row>*{min-width:0}
+mark{background:var(--warn-soft);color:var(--ink);padding:0 2px;border-radius:2px}
+/* "Decide o item": verde se acertou, vermelho se errou, neutro se em branco */
+mark.gat{padding:1px 4px;border-radius:3px;font-weight:600}
+mark.gat.ok{background:var(--ok-soft);color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+mark.gat.bad{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+mark.gat.blank{background:var(--sunk);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* Interface opcional: manter o modelo e suavizar somente o destaque decisivo. */
+:root[data-interface="numerica"] .bub{font-size:13px}
+:root[data-interface="numerica"] mark.gat.ok{
+  background:var(--ok-soft);background:color-mix(in srgb,var(--ok) 12%,var(--surface));
+  color:var(--ok);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,var(--line))}
+:root[data-interface="numerica"] mark.gat.bad{
+  background:var(--bad-soft);background:color-mix(in srgb,var(--bad) 12%,var(--surface));
+  color:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 30%,var(--line))}
+.res ol.passos{margin:0;padding-left:20px;display:grid;gap:4px}
+.res .ex{background:var(--sunk);border-radius:6px;padding:8px 10px}
+/* resolução detalhada (opção individual resolucao-detalhada): termos do item e conceito vizinho */
+dl.termos{margin:0;display:grid;gap:6px}
+dl.termos dt{font-weight:700}
+dl.termos dd{margin:0 0 4px;color:var(--ink)}
+.res .viz{background:var(--sunk);border-radius:6px;padding:8px 10px}
+#glossario dl.termos{grid-template-columns:minmax(0,1fr)}
+.res .lembre{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:8px 10px;font-weight:600}
+details.aula{background:var(--accent-soft);border-radius:8px;margin:6px 0 4px}
+details.aula>summary{padding:12px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--accent)}
+details.aula>div{padding:0 14px 14px;display:grid;gap:10px;font-size:15px;line-height:1.6}
+details.aula table{border-collapse:collapse;font-size:14px;width:100%}
+details.aula th,details.aula td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+details.aula .hint{font-size:13px;color:var(--muted);font-weight:400}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:6px;padding:8px 10px;font-size:14px}
+.quote{border-left:3px solid var(--accent);padding-left:10px;font-style:italic;color:var(--ink)}
+@media (max-width:520px){.res .row{grid-template-columns:1fr}}
+
+/* cartão do núcleo */
+details.card{background:var(--sunk);border-radius:8px}
+details.card>summary{padding:12px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:15px}
+details.card>div{padding:0 14px 14px;display:grid;gap:8px;font-size:15px}
+details.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+/* revisão: filtros, núcleos e refação */
+section.review{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:20px;display:grid;gap:12px;scroll-margin-top:64px}
+.review .row2{display:grid;gap:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:13px;display:inline-flex;gap:6px;align-items:baseline}
+.pill b{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--muted)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.pill[aria-pressed="true"] b{color:var(--surface)}
+.pill.hot{border-color:var(--bad)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.review .act{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.chip.try{background:var(--accent-soft);color:var(--accent)}
+.before{font-size:14px;font-weight:400;color:var(--muted)}
+.flat-head{margin-top:36px;display:grid;gap:4px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.flat-head p{font-size:14px;color:var(--muted)}
+section.flat{display:grid;gap:14px;margin-top:14px}
+
+/* resumo */
+section.sum{margin-top:56px;display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.cell strong{font-family:var(--f-display);font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.cell span{font-size:13px;color:var(--muted)}
+.cell.warn{border-color:var(--bad)}
+textarea{width:100%;min-height:140px;font-family:var(--f-mono);font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
+.toast{font-size:13px;color:var(--ok);font-weight:600}
+/* Teclado: item ativo e quadro de atalhos */
+.item.kb-active{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.kb-help{position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
+.kb-help h3{margin:0 0 8px;font-size:15px}
+.kb-help table{border-collapse:collapse;width:100%}
+.kb-help td{padding:3px 6px;vertical-align:top;border:0}
+kbd{font:600 12px/1 var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:var(--sunk)}
+/* Modo prova (meta.modo = "prova"): correção, mini-aulas e cartões só depois de "Entregar prova" */
+.prova-note{display:grid;gap:8px;margin-top:20px}
+.prova-note .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prova-note[hidden],section.review[hidden]{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="bar" role="region" aria-label="Placar">
+  <div class="in">
+    <div class="stat"><strong id="s-done">0</strong><span>/ <span id="s-total">0</span> corrigidos</span></div>
+    <div class="prog" aria-hidden="true"><i id="s-prog"></i></div>
+    <div class="stat"><span>Líquido (±1)</span><strong id="s-net">0</strong><span id="s-max" style="margin-left:4px"></span></div>
+    <button type="button" class="btn primary" id="entregar" hidden>Entregar prova</button>
+    <div class="seg" role="group" aria-label="Ordem dos itens">
+      <button id="m-block" aria-pressed="true">Por núcleo</button>
+      <button id="m-mix" aria-pressed="false">Intercalado</button>
+    </div>
+    <button type="button" class="btn" id="m-code" aria-pressed="true" title="Mostrar ou ocultar trechos de código">Código</button>
+    <a class="btn" href="#revisar" id="f-ind">Revisar</a>
+    <a class="btn" href="#resumo">Resumo</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="label">COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 16/12</div>
+    <h1>Língua Portuguesa Quadrix (compreensão, reescrita, sintaxe, pontuação, redação oficial) e, no P3 do dia, SQL: WHERE, GROUP BY, HAVING, JOIN e NULL</h1>
+    <p class="lede">27 itens em 5 núcleos: 27 reais do acervo. A resolução de cada item só abre depois que você marca a resposta e a confiança.</p>
+    <div class="howto">
+      <div id="howto-choice"><b>1. Marque</b>C, E ou "deixaria em branco", como na folha.</div>
+      <div id="howto-confidence"><b>2. Diga a confiança</b>Certeza ou dúvida. Acerto na dúvida ainda é lacuna.</div>
+      <div id="howto-grade"><b>3. Corrija</b>Veja a palavra que decide o item, o conceito e como a banca inverte.</div>
+      <div><b>4. Exporte</b>No fim, baixe (ou copie) o resultado para <span class="mono">pessoal/gaby/respostas/</span>.</div>
+      <div><b>Teclado</b><kbd>?</kbd> mostra os atalhos: <kbd>↓</kbd>/<kbd>↑</kbd> navegam, <kbd>1</kbd>–<kbd>4</kbd> e <kbd>0</kbd> respondem, <kbd>Enter</kbd> confirma.</div>
+      <div><b>Código</b>Botão <b>Código</b> no topo mostra ou oculta todos os trechos. Em cada item, o cabeçalho do bloco abre/fecha só aquele trecho.</div>
+    </div>
+  </header>
+
+  <details class="box">
+    <summary>Como estes núcleos foram escolhidos e validados</summary>
+    <div class="body">
+<p><b>Edital.</b> Básicos: Língua Portuguesa (compreensão, reescrita, sintaxe, pontuação, redação oficial). P3 do dia: banco de dados (SQL).</p>
+<p><b>Tamanho.</b> A correção do simulado 1, prevista para hoje, fica para quando você fizer o simulado. Este caderno cobre as 2 h de LP (os 20 itens de LP do COFFITO 2023) e o P3 de SQL (7 itens).</p>
+<p><b>Calibração (perfil).</b> Todos os 27 itens são reais da Quadrix (COFFITO 2023, CREFITO-17 2026, CRO-SP 2025, CRMV-GO 2025, IBICT 2024). Em LP, a Quadrix usa um texto e cobra compreensão e estrutura no mesmo bloco; o texto aparece no topo de cada núcleo.</p>
+<div class="tbl"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class="n">Provas</th><th class="n">Itens no acervo</th></tr></thead><tbody id="rank"></tbody></table></div>
+    </div>
+  </details>
+
+  <section class="review" id="revisar" aria-labelledby="rev-t">
+    <div class="label" id="rev-t">Revisar</div>
+    <div class="row2">
+      <span style="font-size:14px;color:var(--muted)">Mostrar, pelo resultado da última tentativa:</span>
+      <div class="pills" id="f-pills" role="group" aria-label="Filtro por resultado"></div>
+    </div>
+    <div class="row2">
+      <span style="font-size:14px;color:var(--muted)">Núcleos (nenhum marcado = todos):</span>
+      <div class="pills" id="n-pills" role="group" aria-label="Filtro por núcleo"></div>
+    </div>
+    <div class="act" id="redo-box" hidden>
+      <button class="btn primary" id="redo">Refazer estes itens</button>
+      <span id="redo-txt">Os itens voltam sem resposta e sem resolução. A tentativa anterior fica guardada e entra no resumo.</span>
+      <span class="toast" id="redo-toast" hidden></span>
+    </div>
+  </section>
+
+  <section class="note prova-note" id="prova-note" hidden aria-live="polite"></section>
+
+  <main id="items"></main>
+
+  <section class="sum" id="glossario" hidden>
+    <div class="label">Glossário</div>
+    <h2>Termos dos itens que você já corrigiu</h2>
+    <p style="font-size:14px;color:var(--muted)">Cresce conforme você corrige: termos de itens ainda não respondidos não aparecem, para não entregar a resposta.</p>
+    <dl class="termos" id="glos-list"></dl>
+  </section>
+
+  <section class="sum" id="resumo">
+    <div class="label">Resumo da sessão</div>
+    <h2>Desempenho e calibração</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Núcleo</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Branco</th><th class="n">Líquido</th></tr></thead>
+      <tbody id="sum-body"></tbody>
+    </table></div>
+    <div>
+      <h3 style="margin-bottom:8px">Calibração da confiança</h3>
+      <div class="grid2">
+        <div class="cell"><strong id="k-ss">0</strong><span>Certeza e acertou: domínio</span></div>
+        <div class="cell warn"><strong id="k-se">0</strong><span>Certeza e errou: conceito errado fixado, revisar primeiro</span></div>
+        <div class="cell"><strong id="k-ds">0</strong><span>Dúvida e acertou: sorte ou intuição, ainda é lacuna</span></div>
+        <div class="cell"><strong id="k-de">0</strong><span>Dúvida e errou: lacuna conhecida</span></div>
+      </div>
+    </div>
+    <div id="redo-sum" hidden>
+      <h3 style="margin-bottom:8px">Refação</h3>
+      <div class="grid2">
+        <div class="cell"><strong id="r-up">0</strong><span>Errou ou deixou em branco antes e agora acertou</span></div>
+        <div class="cell warn"><strong id="r-still">0</strong><span>Continua errando ou em branco: revisar a resolução de novo</span></div>
+        <div class="cell"><strong id="r-keep">0</strong><span>Acertou antes e de novo (confirma o domínio se foi com certeza)</span></div>
+        <div class="cell warn"><strong id="r-down">0</strong><span>Acertou antes e agora errou: o acerto anterior era sorte</span></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Desempenho e calibração contam só a primeira tentativa de cada item, que é a medida honesta. As refações aparecem à parte.</p>
+    <p id="advice" class="note">Corrija alguns itens para ver a recomendação sobre chutar ou deixar em branco.</p>
+    <div style="display:grid;gap:8px">
+      <h3>Exportar resultado</h3>
+      <p style="font-size:14px;color:var(--muted)">Salve em <span class="mono">pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml</span>. O download sai com <span class="mono">.txt</span> no fim (o navegador não aceita <span class="mono">.yaml</span>): tire na janela de salvar ou deixe que o Claude renomeia. A skill de diagnóstico de gaps usa esse arquivo para preencher <span class="mono">lacunas.yaml</span>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary" id="dl" hidden>Baixar arquivo</button>
+        <button class="btn primary" id="copy">Copiar resultado</button>
+        <button class="btn" id="reset">Recomeçar do zero</button>
+        <span class="toast" id="toast" hidden></span>
+      </div>
+      <div id="confirm" class="note" hidden>Isso apaga todas as respostas desta página. <button class="btn" id="reset-yes">Apagar respostas</button> <button class="btn" id="reset-no">Cancelar</button></div>
+      <textarea id="yaml" readonly aria-label="Resultado em YAML"></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+const NUC = [
+ {id:"LP1",
+ t:"Texto 1: compreensão, reescrita, referência e crase",
+ ed:"Básicos · Língua Portuguesa",
+ provas:1,
+ itens:10,
+ cmd:"Texto para os itens de 1 a 10. Para além dos profundos impactos sobre o meio ambiente e sobre a saúde da população, as consequências do garimpo ilegal em terras indígenas são diferentes entre homens e mulheres. Enquanto os homens, especialmente os mais jovens, estão mais vulneráveis ao aliciamento e à exploração do seu trabalho em troca de alimentos, celulares, álcool ou parte da produção, as mulheres raramente são integradas desse modo no ciclo econômico do garimpo ilegal. Por meio dessas atividades, os homens passam a ter acesso a armas de fogo, Internet e celulares trazidos pelos garimpeiros, usufruindo de maior acesso a informação, mobilidade, recursos e possibilidade de comunicação. Por outro lado, as mulheres enfrentam mais obstáculos para circular livremente no território (entre outras coisas, pelo risco de violência sexual), o que pode afetar sua capacidade de buscar alimentos, água ou acessar serviços de saúde, assim como de exercer seus papéis e funções sociais. Isso agrava as desigualdades entre homens e mulheres, criando condições de maior dependência em relação aos homens e exposição a violência, dentro e fora de suas comunidades. Com base nas ideias, no vocabulário e nas estruturas linguísticas do texto, julgue os itens de 1 a 10.",
+ card:["Compreensão: o item só é C se o texto disser aquilo; generalização ('igualmente', 'as mais afetadas') costuma ser E.", "Referência: 'o que' retoma a oração inteira anterior, não um termo isolado.", "Crase facultativa: diante de substantivo que admite artigo ou não (sentido genérico × definido), como 'exposição a(à) violência'."],
+ inv:"Invertem quem é mais afetado, generalizam uma ideia do texto ou apontam um referente errado.",
+ aula:"<p>Em LP, a Quadrix cobra três coisas no mesmo texto:</p><ol><li><b>Compreensão</b>: o item é certo só se o texto sustentar aquilo. Palavras que ampliam ('igualmente', 'todos', 'as mais afetadas') ou que trazem juízo de valor que o texto não fez ('grande avanço') costumam tornar o item errado. Volte ao trecho e confira quem faz o quê.</li><li><b>Reescrita</b>: a nova versão precisa manter <b>correção</b> e <b>sentido</b>. 'Enquanto' de contraste pode virar 'ao passo que'; travessões podem substituir vírgulas numa intercalação.</li><li><b>Referência</b>: 'o que' depois de vírgula retoma a ideia inteira da oração anterior. Pergunte: <i>o que</i> pode afetar a capacidade de buscar alimentos? O fato de as mulheres terem obstáculos para circular.</li></ol><p><b>Crase facultativa</b>: quando o substantivo pode vir com ou sem artigo, sem mudar a correção: 'exposição a violência' (sentido geral) ou 'à violência' (definido).</p><p><b>Onde a banca pega:</b> trocar homens por mulheres, ampliar o que o texto diz e apontar o referente mais próximo em vez do correto.</p>"},
+ {id:"LP2",
+ t:"Texto 2: sujeito posposto, verbo haver, advérbios e vírgulas",
+ ed:"Básicos · Língua Portuguesa",
+ provas:1,
+ itens:8,
+ cmd:"Texto para os itens de 11 a 18. As últimas três décadas têm testemunhado um fenômeno que poderia ser chamado de feminização do mercado de trabalho. Dois fatores fundamentais contribuíram para a entrada em massa da mulher no mercado de trabalho, nomeadamente a queda nas taxas de fecundidade e o aumento das taxas de escolaridade femininas. Desde então, começaram a chamar a atenção dos pesquisadores as diferenças salariais, por gênero, para empregos e ocupações, se não idênticas, pelo menos muito similares. Este era um fenômeno totalmente anômalo, não previsto pela teoria econômica tradicional. Segundo os cânones neoclássicos, por exemplo, em termos abstratos, se porventura existissem diferenças salariais entre trabalhadores igualmente produtivos, fossem eles homens ou mulheres, esperava-se que, com o tempo, elas desaparecessem. Isto porque, sendo os empregadores agentes racionais, decerto prefeririam contratar os trabalhadores mais baratos (que, no caso, seriam as mulheres), o que faria com que a demanda por trabalho feminino aumentasse. Como consequência deste aumento de demanda, o seu nível salarial acabaria por elevar-se até o nível dos salários dos homens. Sendo assim, segundo a perspectiva da teoria neoclássica, o que explicaria as diferenças salariais, caso elas existissem, seriam as imperfeições ou as chamadas “falhas de mercado”, como, por exemplo, a existência de monopólios e de grupos de pressão, como os sindicatos (dominados por homens), que impediriam as mulheres de aceder aos empregos mais bem pagos. Com base nas ideias, no vocabulário e nas estruturas linguísticas do texto, julgue os itens de 11 a 18.",
+ card:["Sujeito posposto: 'começaram a chamar a atenção ... as diferenças salariais' — o sujeito vem depois do verbo.", "'Haver' no sentido de existir é impessoal: 'houvesse diferenças', nunca 'houvessem' ou 'haverem'.", "Vírgulas obrigatórias: expressão explicativa intercalada ('por exemplo') e oração adverbial reduzida anteposta ('Sendo assim,')."],
+ inv:"Põem 'haverem' no lugar de 'existirem', tornam facultativa uma vírgula de intercalação ou trocam o referente de 'então'.",
+ aula:"<p>Os itens de estrutura do texto 2 testam regras que caem em quase toda prova Quadrix:</p><ul><li><b>Sujeito posposto</b>: em 'começaram a chamar a atenção dos pesquisadores as diferenças salariais', pergunte <i>o que começou a chamar a atenção?</i> — 'as diferenças salariais'. O verbo fica no plural para concordar com esse sujeito, mesmo ele vindo depois.</li><li><b>Haver = existir</b> é impessoal: fica sempre no singular. 'Se existissem diferenças' = 'se houvesse diferenças'. 'Haverem diferenças' é erro.</li><li><b>Advérbios</b>: 'decerto' = certamente (certeza). 'Possivelmente' é gramaticalmente possível, mas muda o sentido para dúvida.</li><li><b>Vírgulas</b>: expressão explicativa no meio da frase ('como, por exemplo, a existência') vai entre vírgulas, as duas obrigatórias. Oração reduzida de gerúndio no começo ('Sendo assim,') pede vírgula.</li><li><b>Referência temporal</b>: 'Desde então' aponta para o evento principal citado antes (a entrada da mulher no mercado), não para as causas.</li></ul><p><b>Onde a banca pega:</b> 'haverem', 'é facultativo o emprego das vírgulas' e referentes trocados.</p>"},
+ {id:"LP3",
+ t:"Manual de Redação da Presidência da República",
+ ed:"Básicos · Língua Portuguesa (redação oficial)",
+ provas:1,
+ itens:2,
+ cmd:"De acordo com o Manual de Redação da Presidência da República (MRPR), julgue os itens 19 e 20, a respeito da correspondência oficial.",
+ card:["Clareza é a qualidade básica de todo texto oficial (MRPR, 3ª ed.).", "Atributos da redação oficial: clareza e precisão, objetividade, concisão, coesão e coerência, impessoalidade, formalidade e padronização, uso da norma padrão.", "Padrão ofício: diagramação única adotada para expedientes como o ofício (desde a 3ª edição, ofício, memorando e aviso foram unificados como ofício)."],
+ inv:"Trocam a qualidade básica (clareza) por outra (impessoalidade, concisão) ou dizem que o padrão ofício é um tipo de documento.",
+ aula:"<p>O <b>Manual de Redação da Presidência da República</b> (3ª edição, 2018) é a referência para comunicações oficiais. Dois pontos que a Quadrix repete:</p><ul><li>A <b>clareza</b> é a qualidade básica de todo texto oficial. Os outros atributos (precisão, objetividade, concisão, impessoalidade, formalidade, padronização) estão a serviço dela.</li><li>O <b>padrão ofício</b> é uma <b>forma de diagramação</b> única: cabeçalho, identificação do expediente, local e data, destinatário, assunto, texto, fecho, assinatura. Na 3ª edição, ofício, aviso e memorando passaram a se chamar todos 'ofício' e a seguir esse mesmo padrão.</li></ul><p><b>Onde a banca pega:</b> pôr a impessoalidade como qualidade básica.</p>"},
+ {id:"SQ1",
+ t:"P3 do dia — SQL: ordem lógica (WHERE, GROUP BY, HAVING), JOIN e categorias",
+ ed:"Específicos · Banco de dados (SQL)",
+ provas:1,
+ itens:4,
+ cmd:"Durante uma análise das rotinas do sistema, o analista deparou-se com o script SQL a seguir, utilizado diariamente para gerar relatórios financeiros de fisioterapeutas cadastrados. SELECT p.nome, c.cidade, COUNT(a.id) AS total_atendimentos, SUM(a.valor) AS receita_total FROM Profissional p INNER JOIN Atendimento a ON p.id = a.id_profissional LEFT JOIN Clinica c ON a.id_clinica = c.id WHERE p.especialidade = ‘Fisioterapia’ GROUP BY p.nome, c.cidade HAVING COUNT(a.id) > 10 ORDER BY receita_total DESC; Com base nessa situação hipotética e a partir da análise estrutural dessa query e dos conceitos fundamentais de banco de dados, julgue os itens seguintes.",
+ card:["Ordem lógica: FROM/JOIN → WHERE (filtra linhas) → GROUP BY → HAVING (filtra grupos) → SELECT → ORDER BY.", "INNER JOIN só traz o que casa dos dois lados; LEFT JOIN mantém todas as linhas da esquerda, com NULL onde não casa.", "DDL: CREATE, ALTER, DROP. DML: SELECT, INSERT, UPDATE, DELETE. DCL: GRANT, REVOKE."],
+ inv:"Põem HAVING antes de WHERE, chamam SELECT de DDL ou trocam a função da tabela associativa.",
+ aula:"<p>O SQL se escreve numa ordem e é processado em outra. A <b>ordem lógica</b> é:</p><ol><li><b>FROM / JOIN</b>: monta as linhas juntando as tabelas;</li><li><b>WHERE</b>: filtra <b>linhas</b> individuais;</li><li><b>GROUP BY</b>: agrupa as linhas que sobraram;</li><li><b>HAVING</b>: filtra <b>grupos</b> (por isso pode usar COUNT, SUM);</li><li><b>SELECT</b>: escolhe as colunas e calcula as agregações;</li><li><b>ORDER BY</b>: ordena o resultado.</li></ol><p>No script do enunciado: primeiro junta Profissional com Atendimento (INNER: só quem tem atendimento) e com Clinica (LEFT: mantém atendimento mesmo sem clínica), depois filtra fisioterapeutas (WHERE), agrupa por nome e cidade, fica só com grupos com mais de 10 atendimentos (HAVING) e ordena pela receita.</p><p><b>Categorias</b>: DDL define estrutura (CREATE, ALTER, DROP); DML manipula dados (SELECT, INSERT, UPDATE, DELETE); DCL controla acesso (GRANT, REVOKE).</p><p><b>Onde a banca pega:</b> HAVING antes de WHERE e SELECT como DDL.</p>"},
+ {id:"SQ2",
+ t:"P3 do dia — SQL: GROUP BY, COUNT e NULL",
+ ed:"Específicos · Banco de dados (SQL)",
+ provas:3,
+ itens:3,
+ card:["GROUP BY agrupa para aplicar COUNT, SUM, AVG, MIN, MAX por grupo.", "NULL não se compara com '=': use IS NULL / IS NOT NULL.", "COUNT(*) conta linhas do grupo; COUNT(coluna) ignora NULL."],
+ inv:"Usam '= NULL', tiram o GROUP BY de uma consulta com agregação por grupo ou trocam COUNT por SUM.",
+ aula:"<p>Três regras que resolvem a maioria dos itens de SQL da Quadrix:</p><ul><li><b>GROUP BY + agregação</b>: para 'quantos atendimentos por dentista', agrupe por dentista e use COUNT. Toda coluna no SELECT que não está em função de agregação precisa estar no GROUP BY.</li><li><b>NULL</b> significa 'desconhecido'. Qualquer comparação com '=' dá desconhecido, e a linha não volta. O certo é <code>WHERE coluna IS NULL</code>.</li><li><b>COUNT(*)</b> conta todas as linhas do grupo; <b>COUNT(coluna)</b> só as que têm valor.</li></ul><p><b>Onde a banca pega:</b> <code>= NULL</code> e consultas que parecem certas mas não agrupam.</p>"},
+];
+const ITENS = [
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 1",
+ real:1,
+ gab:"E",
+ txt:"O meio ambiente, a saúde da população, os homens e as mulheres são igualmente afetados pela prática do garimpo ilegal.",
+ gat:"igualmente afetados",
+ exp:"O texto diz o contrário: as consequências do garimpo ilegal 'são diferentes entre homens e mulheres'. O meio ambiente e a saúde são citados como impactos, mas o foco é justamente a desigualdade entre os gêneros. Por isso o item é E.",
+ peg:"Generalização ('igualmente').",
+ inv:"'As consequências do garimpo ilegal em terras indígenas são diferentes entre homens e mulheres.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 2",
+ real:1,
+ gab:"E",
+ txt:"A violência decorrente da prática do garimpo ilegal tem crescido entre os homens.",
+ gat:"violência ... tem crescido entre os homens",
+ exp:"O texto fala em violência sexual como risco que limita a circulação das mulheres e em exposição das mulheres à violência. Não diz que a violência cresce entre os homens. O item afirma algo que o texto não sustenta. Por isso o item é E.",
+ peg:"Extrapolação.",
+ inv:"'O risco de violência sexual dificulta a circulação das mulheres indígenas no território.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 3",
+ real:1,
+ gab:"E",
+ txt:"O acesso ao celular e à Internet pela população indígena representa um grande avanço para a comunidade local.",
+ gat:"representa um grande avanço",
+ exp:"O texto só registra que os homens passam a ter acesso a armas, Internet e celulares trazidos pelos garimpeiros. Não faz juízo de valor sobre isso, e o contexto (aliciamento, exploração) é negativo. 'Grande avanço' é opinião que o texto não dá. Por isso o item é E.",
+ peg:"Juízo de valor inexistente no texto.",
+ inv:"'Por meio das atividades ligadas ao garimpo, os homens passam a ter acesso a celulares e à Internet.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 4",
+ real:1,
+ gab:"E",
+ txt:"As mulheres são as mais afetadas pela prática do garimpo ilegal, por serem mais vulneráveis ao aliciamento.",
+ gat:"por serem mais vulneráveis ao aliciamento",
+ exp:"Quem está mais vulnerável ao aliciamento, segundo o texto, são os homens, especialmente os jovens. As mulheres 'raramente são integradas desse modo'. O item atribui às mulheres a característica que o texto dá aos homens. Por isso o item é E.",
+ peg:"Inversão de quem é quem.",
+ inv:"'As mulheres raramente são integradas ao ciclo econômico do garimpo ilegal da mesma forma que os homens.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"Volte ao texto e confira QUEM faz ou sofre o quê."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 5",
+ real:1,
+ gab:"C",
+ txt:"A restrição de circulação no território é uma grave consequência do garimpo ilegal para as mulheres indígenas.",
+ gat:"restrição de circulação ... mulheres",
+ exp:"O texto diz que as mulheres 'enfrentam mais obstáculos para circular livremente no território', inclusive pelo risco de violência sexual, e que isso afeta acesso a alimentos, água e saúde. O item resume essa ideia. Por isso o item é C.",
+ peg:"C de compreensão.",
+ inv:"'A restrição de circulação é uma consequência do garimpo ilegal que atinge sobretudo os homens indígenas.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 6",
+ real:1,
+ gab:"C",
+ txt:"O período “Enquanto os homens, especialmente os mais jovens, estão mais vulneráveis ao aliciamento e à exploração do seu trabalho em troca de alimentos, celulares, álcool ou parte da produção, as mulheres raramente são integradas desse modo no ciclo econômico do garimpo ilegal” (linhas de 4 a 9) poderia ser reescrito, mantendo-se a correção gramatical e o sentido original do texto, da seguinte forma: Os homens – os mais jovens, em especial – estão mais vulneráveis ao aliciamento e à exploração do seu trabalho em troca de alimentos, celulares, álcool ou parte da produção, ao passo que as mulheres dificilmente são integradas no ciclo econômico do garimpo ilegal da mesma maneira.",
+ gat:"ao passo que ... da mesma maneira",
+ exp:"'Enquanto' introduz contraste entre homens e mulheres; 'ao passo que' tem o mesmo valor de contraste. Os travessões substituem bem as vírgulas na intercalação 'os mais jovens, em especial', e 'dificilmente ... da mesma maneira' equivale a 'raramente ... desse modo'. Sentido e correção mantidos. Por isso o item é C.",
+ peg:"C de reescrita.",
+ inv:"Reescrita que troque 'ao passo que' por 'porque' (causa) mudaria o sentido (E).",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"'Enquanto' de contraste = 'ao passo que' / 'ao contrário de'."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 7",
+ real:1,
+ gab:"C",
+ txt:"A forma verbal “usufruindo” (linha 12) tem no texto sentido equivalente ao de desfrutando.",
+ gat:"usufruindo ... desfrutando",
+ exp:"Usufruir é aproveitar, gozar de algo; desfrutar tem o mesmo sentido. No trecho, os homens passam a 'usufruir' de mais acesso a informação e recursos. Por isso o item é C.",
+ peg:"C de vocabulário.",
+ inv:"'A forma verbal usufruindo equivale, no texto, a renunciando.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 8",
+ real:1,
+ gab:"E",
+ txt:"A expressão “o que” em “o que pode afetar sua capacidade de buscar alimentos, água ou acessar serviços de saúde, assim como de exercer seus papéis e funções sociais” (linhas de 16 a 18) faz referência à expressão “violência sexual” (linha 16).",
+ gat:"faz referência à expressão “violência sexual”",
+ exp:"'O que', depois da vírgula, retoma a ideia inteira da oração anterior: o fato de as mulheres enfrentarem mais obstáculos para circular livremente. É esse fato que afeta a capacidade de buscar alimentos e serviços de saúde. 'Violência sexual' está entre parênteses, como uma das causas. Por isso o item é E.",
+ peg:"Referente errado (o mais próximo).",
+ inv:"'A expressão o que retoma a ideia de que as mulheres enfrentam mais obstáculos para circular livremente no território.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"'…, o que …' retoma a oração inteira, não a última palavra."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 9",
+ real:1,
+ gab:"C",
+ txt:"A substituição da forma verbal “criando” (linha 20) por e cria manteria a correção gramatical e os sentidos do texto.",
+ gat:"criando ... e cria",
+ exp:"O gerúndio 'criando' expressa uma consequência que se soma à ação anterior ('agrava as desigualdades'). 'E cria' coordena as duas ações com o mesmo sentido de soma e mantém a concordância com o sujeito 'Isso'. Por isso o item é C.",
+ peg:"C de reescrita.",
+ inv:"A substituição de criando por embora crie alteraria o sentido (E).",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP1",
+ src:"COFFITO 2023 · Analista de TI (403) · item 10",
+ real:1,
+ gab:"C",
+ txt:"É facultativo o emprego de acento grave no “a” da expressão “a violência” (linha 21).",
+ gat:"facultativo ... “a violência”",
+ exp:"Em 'exposição a violência', 'violência' pode ser entendida em sentido geral (sem artigo, sem crase) ou determinado (com artigo: 'exposição à violência'). As duas formas são corretas. Por isso o item é C.",
+ peg:"C de crase facultativa.",
+ inv:"'É obrigatório o emprego do acento grave em a violência.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"Crase facultativa: quando o substantivo admite artigo ou não sem erro."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 11",
+ real:1,
+ gab:"C",
+ txt:"Atribui-se o fenômeno da feminização do mercado de trabalho à queda nas taxas de fecundidade e ao aumento das taxas de escolaridade femininas.",
+ gat:"queda nas taxas de fecundidade e ao aumento das taxas de escolaridade",
+ exp:"O texto diz que 'dois fatores fundamentais contribuíram para a entrada em massa da mulher no mercado de trabalho': a queda da fecundidade e o aumento da escolaridade feminina. A entrada em massa é a 'feminização' do mercado. Por isso o item é C.",
+ peg:"C de compreensão.",
+ inv:"'Atribui-se a feminização do mercado de trabalho à redução das diferenças salariais entre homens e mulheres.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 12",
+ real:1,
+ gab:"C",
+ txt:"A diferença salarial entre os gêneros, segundo a teoria econômica tradicional, não era um acontecimento provável.",
+ gat:"não era um acontecimento provável",
+ exp:"O texto chama a diferença salarial de 'fenômeno totalmente anômalo, não previsto pela teoria econômica tradicional', que esperaria o seu desaparecimento. 'Não provável' resume bem essa ideia. Por isso o item é C.",
+ peg:"C de paráfrase.",
+ inv:"'Segundo a teoria econômica tradicional, a diferença salarial entre os gêneros era inevitável e permanente.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 13",
+ real:1,
+ gab:"E",
+ txt:"A palavra “então” (linha 8) remete ao momento em que teve início “a queda nas taxas de fecundidade e o aumento das taxas de escolaridade femininas” (linhas de 5 a 7).",
+ gat:"remete ao momento em que teve início “a queda nas taxas”",
+ exp:"'Desde então' aponta para o fato principal mencionado antes: a entrada em massa da mulher no mercado de trabalho. A queda da fecundidade e o aumento da escolaridade são as causas desse fato, não o marco temporal. Por isso o item é E.",
+ peg:"Referente errado.",
+ inv:"'A palavra então remete ao momento da entrada em massa da mulher no mercado de trabalho.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 14",
+ real:1,
+ gab:"C",
+ txt:"A expressão “as diferenças salariais” (linha 9) funciona sintaticamente como sujeito da forma verbal “começaram” (linha 8).",
+ gat:"sujeito da forma verbal “começaram”",
+ exp:"Pergunte ao verbo: o que começou a chamar a atenção dos pesquisadores? 'As diferenças salariais'. É o sujeito, posposto ao verbo, e por isso 'começaram' está no plural. Por isso o item é C.",
+ peg:"C de sintaxe (sujeito posposto).",
+ inv:"'A expressão os pesquisadores funciona como sujeito de começaram.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"Sujeito posposto: pergunte 'o quê?' ao verbo e procure depois dele."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 15",
+ real:1,
+ gab:"E",
+ txt:"O trecho “se porventura existissem diferenças salariais entre trabalhadores igualmente produtivos” (linhas 14 e 15) poderia ser reescrito, com manutenção das ideias e da correção gramatical do texto, da seguinte forma: se fosse o caso de haverem diferenças salariais entre trabalhadores igualmente produtivos.",
+ gat:"haverem",
+ exp:"O verbo 'haver' no sentido de 'existir' é impessoal e não vai para o plural: o certo seria 'se fosse o caso de haver diferenças' ou 'se houvesse diferenças'. 'Haverem' é erro de concordância. Por isso o item é E.",
+ peg:"Erro gramatical na reescrita.",
+ inv:"'… se fosse o caso de haver diferenças salariais entre trabalhadores igualmente produtivos.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"Haver = existir: sempre no singular (houve, havia, houvesse, haver)."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 16",
+ real:1,
+ gab:"C",
+ txt:"A substituição do advérbio “decerto” (linha 18) por possivelmente manteria a correção gramatical do texto, mas não o sentido original.",
+ gat:"decerto ... possivelmente ... não o sentido",
+ exp:"'Decerto' significa certamente, com certeza. 'Possivelmente' também é advérbio e cabe na frase sem erro, mas troca a certeza por possibilidade. Correção mantida, sentido alterado: exatamente o que o item afirma. Por isso o item é C.",
+ peg:"C de vocabulário.",
+ inv:"'A substituição de decerto por certamente alteraria o sentido do texto.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 17",
+ real:1,
+ gab:"E",
+ txt:"A omissão da vírgula que se segue à oração “Sendo assim” (linha 24) manteria a correção gramatical do texto.",
+ gat:"omissão da vírgula ... “Sendo assim”",
+ exp:"'Sendo assim' é uma oração reduzida de gerúndio, com valor conclusivo, anteposta à oração principal. A Quadrix considerou obrigatória a vírgula que a separa do resto do período. Sem ela, a leitura fica truncada. Por isso o item é E.",
+ peg:"Vírgula obrigatória.",
+ inv:"'A vírgula após Sendo assim é exigida pela anteposição da oração reduzida.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"LP2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 18",
+ real:1,
+ gab:"E",
+ txt:"É facultativo o emprego de vírgulas para isolar a expressão “por exemplo” (linha 28).",
+ gat:"facultativo ... “por exemplo”",
+ exp:"No trecho 'como, por exemplo, a existência de monopólios', a expressão 'por exemplo' está intercalada no meio da oração. Expressões explicativas intercaladas vão entre duas vírgulas, obrigatoriamente. Por isso o item é E.",
+ peg:"Vírgula obrigatória.",
+ inv:"'As vírgulas que isolam a expressão por exemplo são obrigatórias, por se tratar de termo intercalado.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla) e Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"Termo explicativo intercalado: duas vírgulas, sempre."},
+{n:"LP3",
+ src:"COFFITO 2023 · Analista de TI (403) · item 19",
+ real:1,
+ gab:"E",
+ txt:"A qualidade básica de todo texto oficial deve ser a impessoalidade.",
+ gat:"qualidade básica ... impessoalidade",
+ exp:"Segundo o Manual de Redação da Presidência da República (3ª ed.), a qualidade básica de todo texto oficial é a clareza. A impessoalidade é um dos atributos, mas não é a qualidade básica. Por isso o item é E.",
+ peg:"Troca de atributo.",
+ inv:"'A clareza deve ser a qualidade básica de todo texto oficial.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Manual de Redação da Presidência da República, 3ª ed. (2018).",
+ lembre:"MRPR: a qualidade básica é a CLAREZA."},
+{n:"LP3",
+ src:"COFFITO 2023 · Analista de TI (403) · item 20",
+ real:1,
+ gab:"C",
+ txt:"O padrão ofício diz respeito a um tipo de diagramação única para certos documentos oficiais.",
+ gat:"diagramação única",
+ exp:"O padrão ofício é a forma de diagramação adotada para certos expedientes oficiais (cabeçalho, identificação, data, destinatário, assunto, texto, fecho, assinatura). Na 3ª edição do Manual, ofício, aviso e memorando passaram a seguir esse padrão, todos com o nome de ofício. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'O padrão ofício é um tipo de documento oficial distinto do memorando e do aviso, com diagramação própria.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Manual de Redação da Presidência da República, 3ª ed. (2018)."},
+{n:"SQ1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 91",
+ real:1,
+ gab:"E",
+ txt:"Na ordem lógica de processamento da consulta, a cláusula HAVING atua antes de WHERE, filtrando linhas individuais que só depois serão submetidas ao GROUP BY.",
+ gat:"HAVING atua antes de WHERE",
+ exp:"A ordem lógica é a inversa: o WHERE filtra as linhas individuais primeiro (só fisioterapeutas), depois o GROUP BY agrupa e, por último, o HAVING filtra os grupos (só os com mais de 10 atendimentos). O HAVING trabalha com agregações, que só existem depois do agrupamento. Por isso o item é E.",
+ peg:"Inversão de ordem.",
+ inv:"'Na ordem lógica de processamento, WHERE filtra as linhas antes do GROUP BY, e HAVING filtra os grupos depois.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL.",
+ passo:"FROM/JOIN | WHERE (linhas) | GROUP BY | HAVING (grupos) | SELECT | ORDER BY",
+ lembre:"WHERE filtra linha; HAVING filtra grupo."},
+{n:"SQ1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 92",
+ real:1,
+ gab:"C",
+ txt:"No contexto apresentado, a tabela Atendimento funciona como tabela de relacionamento ao vincular profissionais e clínicas por meio de chaves estrangeiras.",
+ gat:"tabela de relacionamento ... chaves estrangeiras",
+ exp:"A tabela Atendimento tem id_profissional (que aponta para Profissional) e id_clinica (que aponta para Clinica): liga as duas pelas chaves estrangeiras. É a tabela associativa que materializa o relacionamento entre profissionais e clínicas. Por isso o item é C.",
+ peg:"C de modelagem.",
+ inv:"'A tabela Atendimento é uma tabela independente, sem chaves estrangeiras para Profissional ou Clinica.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL."},
+{n:"SQ1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 93",
+ real:1,
+ gab:"C",
+ txt:"Caso haja lentidão na geração do relatório, a criação de índice sobre a coluna especialidade pode constituir medida de otimização voltada a acelerar a filtragem de registros realizada na cláusula WHERE.",
+ gat:"índice sobre a coluna especialidade",
+ exp:"O WHERE filtra por p.especialidade. Um índice nessa coluna permite ao banco achar as linhas de 'Fisioterapia' sem ler a tabela inteira, o que pode acelerar a consulta. Índice é a medida clássica para filtro frequente. Por isso o item é C.",
+ peg:"C de otimização.",
+ inv:"'A criação de índice sobre a coluna especialidade tornaria mais lenta a filtragem da cláusula WHERE.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL."},
+{n:"SQ1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 94",
+ real:1,
+ gab:"E",
+ txt:"O comando SELECT integra a DDL, por ser o mecanismo responsável por definir a estrutura lógica dos dados que serão exibidos ao usuário.",
+ gat:"SELECT integra a DDL",
+ exp:"SELECT é comando de manipulação/consulta de dados (DML, às vezes chamado DQL). A DDL é a linguagem de definição: CREATE, ALTER, DROP, que criam e mudam a estrutura das tabelas. SELECT não define estrutura nenhuma. Por isso o item é E.",
+ peg:"Troca de categoria.",
+ inv:"'O comando SELECT integra a DML, sendo usado para consultar dados.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL.",
+ lembre:"DDL: CREATE, ALTER, DROP. DML: SELECT, INSERT, UPDATE, DELETE. DCL: GRANT, REVOKE."},
+{n:"SQ2",
+ src:"CRO-SP 2025 · Analista de Suporte de TI (407) · item 81",
+ real:1,
+ gab:"C",
+ txt:"A cláusula GROUP BY do SQL pode ser utilizada para agrupar atendimentos odontológicos por dentista, permitindo aplicar funções agregadas como COUNT() ou SUM() para gerar os relatórios de produção.",
+ gat:"GROUP BY ... COUNT() ou SUM()",
+ exp:"GROUP BY junta as linhas com o mesmo valor (aqui, o mesmo dentista) para aplicar funções de agregação por grupo: COUNT conta os atendimentos, SUM soma valores. É o recurso típico de relatório de produção. Por isso o item é C.",
+ peg:"C de aplicação.",
+ inv:"'A cláusula GROUP BY ordena os registros, não permitindo o uso de funções agregadas.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL."},
+{n:"SQ2",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 87",
+ real:1,
+ gab:"E",
+ txt:"O comando a seguir apresenta os veterinários que não têm especialidade cadastrada, considerando que o campo id_especialidade pode ser NULL. SELECT nome FROM VETERINARIO WHERE id_especialidade = NULL;",
+ gat:"= NULL",
+ exp:"NULL representa valor desconhecido, e qualquer comparação com '=' resulta em desconhecido, não em verdadeiro. Assim, 'WHERE id_especialidade = NULL' não traz nenhuma linha. O correto é 'WHERE id_especialidade IS NULL'. Por isso o item é E.",
+ peg:"Erro de sintaxe/semântica.",
+ inv:"'SELECT nome FROM VETERINARIO WHERE id_especialidade IS NULL; apresenta os veterinários sem especialidade cadastrada.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL.",
+ lembre:"NULL: IS NULL / IS NOT NULL, nunca '= NULL'."},
+{n:"SQ2",
+ src:"IBICT 2024 · Tecnologista TI · item 98",
+ real:1,
+ gab:"C",
+ txt:"Para que se mostre o número de artigos publicados por cada autor, pode-se utilizar o comando a seguir. SELECT Autores.Nome AS NomeAutor, COUNT(*) AS NumeroArtigos FROM Autores INNER JOIN Autor_Artigo ON Autores.AutorID = Autor_Artigo.AutorID GROUP BY Autores.Nome;",
+ gat:"COUNT(*) ... GROUP BY Autores.Nome",
+ exp:"A consulta junta Autores com Autor_Artigo (cada linha é um artigo de um autor), agrupa por nome do autor e conta as linhas de cada grupo: o resultado é o número de artigos por autor. Por isso o item é C.",
+ peg:"C de leitura de código.",
+ inv:"A mesma consulta sem o GROUP BY não mostraria a contagem por autor (E).",
+ fonte:"Gabarito definitivo da Quadrix; Elmasri e Navathe, Sistemas de Banco de Dados; padrão ISO SQL.",
+ passo:"JOIN Autores × Autor_Artigo: uma linha por artigo de cada autor | GROUP BY nome: um grupo por autor | COUNT(*): conta as linhas do grupo = artigos do autor"},
+];
+
+ITENS.forEach((it,i)=>{ const k=ITENS.slice(0,i+1).filter(x=>x.n===it.n).length; it.id=it.n+"-"+k; });
+
+const KEY="cofen-gaby-2026-12-16-lp-sql-v1";
+const PESO=1;
+const INTERFACE="classica";
+// MODO "prova" (meta.modo): sem correção item a item; correção, mini-aulas e cartões abrem só em "Entregar prova".
+// INICIO (meta.numero_inicial): número do primeiro item na folha, para a numeração contínua do simulado (P2 41, P3 81).
+const MODO="estudo";
+const INICIO=1;
+document.documentElement.dataset.interface=INTERFACE;
+if(INTERFACE==="numerica"){
+  document.getElementById("howto-choice").innerHTML=`<b>1. Escolha</b>${PESO}++ = C com certeza · ${PESO}+ = C com dúvida · ${PESO}-- = E com certeza · ${PESO}- = E com dúvida · 0 = branco.`;
+  document.getElementById("howto-confidence").innerHTML=MODO==="prova"?"<b>2. Revise</b>Até a entrega, você pode mudar a seleção quantas vezes quiser."
+    :"<b>2. Confirme</b>O botão &gt;&gt;&gt; confirma e abre a correção. Antes disso, você pode mudar a seleção.";
+}
+if(MODO==="prova") document.getElementById("howto-grade").innerHTML="<b>3. Entregue</b>Responda tudo e clique em <b>Entregar prova</b>, no topo. Só então abrem a correção, as mini-aulas e os cartões; itens sem resposta contam como branco.";
+// S.a[id] = {r, c, done, prev:[{r,c}]}: tentativa atual + anteriores (refação). S.f = filtro, S.nucs = núcleos marcados,
+// S.snap = ids da lista filtrada, congelada até a pessoa trocar o filtro (senão o item some ao ser corrigido).
+let S={a:{},mode:"block",f:"all",nucs:[],snap:null,showCode:false};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+if(S.showCode===undefined) S.showCode=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+// modo prova ainda não entregue (S.entregue fica salvo com as respostas)
+const provaAtiva=()=>MODO==="prova"&&!S.entregue;
+// número fixo de cada item na ordem "por núcleo", a partir de INICIO (usado no modo prova)
+const NUM={};
+(()=>{let k=INICIO-1; NUC.forEach(n=>ITENS.filter(i=>i.n===n.id).forEach(i=>{NUM[i.id]=++k;}));})();
+function applyCodeVisibility(){
+  const b=$("#m-code"); if(!b) return;
+  b.setAttribute("aria-pressed",String(!!S.showCode));
+  b.textContent=S.showCode?"Código: expandido":"Código: recolhido";
+  document.querySelectorAll("details.code-box").forEach(d=>{d.open=!!S.showCode;});
+}
+
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const nucOf=id=>NUC.find(n=>n.id===id);
+const pts=ok=>ok?PESO:-PESO;
+
+// tentativas corrigidas, da primeira à última
+function att(id){const st=S.a[id]||{}; const a=(st.prev||[]).slice(); if(st.done) a.push({r:st.r,c:st.c}); return a;}
+function cat(it,t){ if(!t) return "n"; if(t.r==="B") return "b"; const ok=t.r===it.gab; return ok?(t.c==="s"?"ss":"ds"):(t.c==="s"?"se":"de"); }
+const lastCat=it=>{const a=att(it.id); return cat(it,a[a.length-1]);};
+const res=(it,t)=>t.r==="B"?"branco":(t.r===it.gab?"acerto":"erro");
+const FILTROS=[["all","Todos"],["rev","Para revisar"],["se","Errei com certeza"],["de","Errei na dúvida"],["ds","Acertei na dúvida"],["b","Em branco"],["n","Não respondidos"]];
+const PRI={se:0,de:1,ds:2,b:3,ss:4,n:5};
+const inNuc=it=>!S.nucs.length||S.nucs.includes(it.n);
+const naFiltro=(it,f)=>f==="all"||(f==="rev"?["se","de","ds","b"].includes(lastCat(it)):lastCat(it)===f);
+
+function rankTable(){
+  $("#rank").innerHTML=NUC.map(n=>`<tr><td><b>${n.id}</b> ${n.t}</td><td>${n.ed}</td><td class="n">${n.provas}</td><td class="n">${n.itens}</td></tr>`).join("");
+}
+
+function codeBox(code, lang){
+  if(!code) return "";
+  const open=S.showCode?" open":"";
+  const lab=lang?` <span class="lang">${esc(lang)}</span>`:"";
+  return `<details class="code-box"${open}><summary>Trecho de código${lab}</summary><pre class="code"><code>${esc(code)}</code></pre></details>`;
+}
+// Código sempre no item (próprio ou herdado do núcleo), para o toggle existir antes de marcar C/E.
+// No modo "por núcleo", o cmd compartilhado fica só no cabeçalho do núcleo (sharedCmd).
+function itemCtx(it, opts={}){
+  const n=nucOf(it.n)||{};
+  let h="";
+  if(it.cmd) h+=`<p class="cmd">${esc(it.cmd)}</p>`;
+  else if(!opts.sharedCmd && n.cmd) h+=`<p class="cmd">${esc(n.cmd)}</p>`;
+  h+=codeBox(it.code||n.code||"", it.lang||n.lang||"");
+  return h;
+}
+function nucCtx(n){
+  if(!n.cmd) return "";
+  return `<div class="nuc-ctx" style="display:grid;gap:10px;margin:4px 0 8px"><p class="cmd">${esc(n.cmd)}</p></div>`;
+}
+function itemHTML(it,idx,opts={}){
+  const st=S.a[it.id]||{};
+  const done=!!st.done;
+  const prev=st.prev||[];
+  const cls=done?(st.r==="B"?"c-blank":(st.r===it.gab?"c-ok":"c-bad")):"";
+  const pr=(v)=>st.r===v?"true":"false";
+  const cf=(v)=>st.c===v?"true":"false";
+  const canGrade=st.r&&(st.r==="B"||st.c);
+  const sharedCmd=!!opts.sharedCmd;
+  let verdict="",res_="";
+  if(done){
+    const t=st.r==="B"?`<span class="tag blank">Em branco · 0</span>`:(st.r===it.gab?`<span class="tag ok">Acertou · +${PESO}</span>`:`<span class="tag bad">Errou · −${PESO}</span>`);
+    // a tentativa anterior só aparece depois de corrigir a atual, para não entregar o gabarito
+    const antes=prev.length?`<span class="before">Antes: ${prev.map(p=>({acerto:"acertou",erro:"errou",branco:"em branco"})[res(it,p)]+(p.c?` (${p.c==="s"?"certeza":"dúvida"})`:"")).join(" → ")}</span>`:"";
+    verdict=`<div class="verdict">${t}<span>Gabarito: <b>${it.gab==="C"?"Certo":"Errado"}</b></span>${st.c?`<span class="chip">${st.c==="s"?"com certeza":"na dúvida"}</span>`:""}${antes}</div>`;
+    res_=`<div class="res">
+      <div class="row"><span>Decide o item</span><div><mark class="gat ${st.r==="B"?"blank":(st.r===it.gab?"ok":"bad")}">${it.gat}</mark></div></div>
+      ${it.termos?`<div class="row"><span>O que é</span><div>${termosHTML(it.termos)}</div></div>`:""}
+      <div class="row"><span>Conceito</span><div>${it.exp}</div></div>
+      ${it.viz?`<div class="row"><span>Vizinho</span><div class="viz">${it.viz}</div></div>`:""}
+      ${it.passo?`<div class="row"><span>Passo a passo</span><div><ol class="passos">${it.passo.split(" | ").map(x=>`<li>${x}</li>`).join("")}</ol></div></div>`:""}
+      ${it.ex?`<div class="row"><span>Exemplo</span><div class="ex">${it.ex}</div></div>`:""}
+      ${it.quote?`<div class="row"><span>Texto do provedor</span><div class="quote">${it.quote}</div></div>`:""}
+      <div class="row"><span>Pegadinha</span><div>${it.peg}</div></div>
+      <div class="row"><span>Como inverte</span><div>${it.inv}</div></div>
+      ${it.lembre?`<div class="row"><span>Para lembrar</span><div class="lembre">${it.lembre}</div></div>`:""}
+      ${parHTML(it)}
+      ${it.nota?`<div class="note"><b>Atenção ao gabarito.</b> ${it.nota}</div>`:""}
+      <div class="row"><span>Fonte</span><div style="font-size:14px">${it.fonte}</div></div>
+    </div>`;
+  }
+  const tent=prev.length?`<span class="chip try">${prev.length+1}ª tentativa</span>`:"";
+  const ctx=itemCtx(it,{sharedCmd});
+  return `<article class="item ${cls}" id="it-${it.id}" data-shared-cmd="${sharedCmd?"1":"0"}">
+    <div class="item-top"><span class="num">${idx}</span><span class="chip">${it.n}</span><span class="chip ${it.real?"real":"var"}">${it.real?"Real":"Variação"}</span>${tent}<span>${it.real?it.src:it.src.replace("Variação inédita","Inédita")}</span></div>
+    ${ctx}
+    <p class="stmt">${esc(it.txt)}</p>
+    ${done?verdict:`<div class="sheet">
+      ${INTERFACE==="numerica"?`<div class="bubbles" role="group" aria-label="Resposta e confiança">
+        <button class="bub" data-id="${it.id}" data-r="C" data-c="s" aria-pressed="${st.r==="C"&&st.c==="s"}" aria-label="Certo, com certeza" title="Certo, com certeza">${PESO}++</button>
+        <button class="bub" data-id="${it.id}" data-r="C" data-c="d" aria-pressed="${st.r==="C"&&st.c==="d"}" aria-label="Certo, com dúvida" title="Certo, com dúvida">${PESO}+</button>
+        <button class="bub" data-id="${it.id}" data-r="E" data-c="s" aria-pressed="${st.r==="E"&&st.c==="s"}" aria-label="Errado, com certeza" title="Errado, com certeza">${PESO}--</button>
+        <button class="bub" data-id="${it.id}" data-r="E" data-c="d" aria-pressed="${st.r==="E"&&st.c==="d"}" aria-label="Errado, com dúvida" title="Errado, com dúvida">${PESO}-</button>
+        <button class="bub" data-id="${it.id}" data-r="B" aria-pressed="${pr("B")}" aria-label="Deixaria em branco" title="Deixaria em branco">0</button>
+      </div>
+      ${provaAtiva()?"":`<button class="btn primary" data-grade="${it.id}" aria-label="Confirmar resposta e abrir correção" title="Confirmar resposta e abrir correção" ${canGrade?"":"disabled"}>&gt;&gt;&gt;</button>`}`:`
+      <div class="bubbles" role="group" aria-label="Resposta">
+        <button class="bub" data-id="${it.id}" data-r="C" aria-pressed="${pr("C")}" aria-label="Certo">C</button>
+        <button class="bub" data-id="${it.id}" data-r="E" aria-pressed="${pr("E")}" aria-label="Errado">E</button>
+        <button class="bub blank" data-id="${it.id}" data-r="B" aria-pressed="${pr("B")}">Em branco</button>
+      </div>
+      <div class="conf" role="group" aria-label="Confiança" aria-disabled="${st.r==="B"?"true":"false"}">
+        <button data-id="${it.id}" data-c="s" aria-pressed="${cf("s")}">Tenho certeza</button>
+        <button data-id="${it.id}" data-c="d" aria-pressed="${cf("d")}">Estou em dúvida</button>
+      </div>
+      ${provaAtiva()?"":`<button class="btn primary" data-grade="${it.id}" ${canGrade?"":"disabled"}>Corrigir</button>`}`}
+    </div>`}
+    ${res_}
+  </article>`;
+}
+
+// Par mínimo: só aparece quando os DOIS itens já foram corrigidos, para não entregar o gabarito do outro.
+const parOf=it=>it.par||(ITENS.find(x=>x.par===it.id)||{}).id;
+function parHTML(it){
+  const pid=parOf(it); if(!pid) return "";
+  const o=ITENS.find(x=>x.id===pid); const so=S.a[pid];
+  if(!o||!so||!so.done) return "";
+  return `<div class="row"><span>Par mínimo</span><div>Item ${o.id} (${o.gab==="C"?"Certo":"Errado"}): “${esc(o.txt)}” · muda <mark>${o.gat}</mark></div></div>`;
+}
+
+function aulaHTML(n,dica){
+  if(!n.aula||provaAtiva()) return "";
+  return `<details class="aula"><summary>Entenda o assunto · ${n.id}${dica?` <span class="hint">(se ainda não estudou o tema, leia antes; se já estudou, responda primeiro para medir)</span>`:""}</summary><div>${n.aula}</div></details>`;
+}
+function cardHTML(n,comAula=true){
+  if(provaAtiva()) return "";
+  return `${comAula?aulaHTML(n,false):""}<details class="card"><summary>Cartão de revisão · ${n.id}</summary><div>
+    <ul>${n.card.map(c=>`<li>${c}</li>`).join("")}</ul>
+    <p><b>Como a banca inverte:</b> ${n.inv}</p></div></details>`;
+}
+
+function shuffled(){
+  // intercala por núcleo com ordem fixa (semente), para que a ordem não mude a cada visita
+  let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const a=ITENS.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// lista filtrada, em ordem de prioridade: errou com certeza, errou na dúvida, acertou na dúvida, branco
+function snapshot(){
+  if(S.f==="all"){S.snap=null;return;}
+  S.snap=ITENS.filter(it=>inNuc(it)&&naFiltro(it,S.f))
+    .sort((a,b)=>PRI[lastCat(a)]-PRI[lastCat(b)]||ITENS.indexOf(a)-ITENS.indexOf(b)).map(it=>it.id);
+}
+
+function render(){
+  if(provaAtiva()){S.mode="block";S.f="all";S.snap=null;S.nucs=[];}
+  const box=$("#items"); let h=""; let k=0;
+  if(S.f!=="all"&&S.snap){
+    const lista=S.snap.map(id=>ITENS.find(x=>x.id===id)).filter(Boolean);
+    const nome=FILTROS.find(f=>f[0]===S.f)[1];
+    h+=`<div class="flat-head"><div class="label">Revisão${S.nucs.length?" · "+S.nucs.join(", "):""}</div><h2>${nome}: ${lista.length} ${lista.length===1?"item":"itens"}</h2>
+      <p>${S.f==="rev"?"Ordem: primeiro os erros com certeza, depois os erros na dúvida, os acertos na dúvida e os brancos.":"Na ordem do material."} A lista fica fixa enquanto você revisa; clique de novo no filtro para atualizá-la.</p></div><section class="flat">`;
+    if(!lista.length) h+=`<p class="note">Nenhum item neste filtro.</p>`;
+    lista.forEach(it=>{k++;h+=itemHTML(it,k);});
+    const ns=NUC.filter(n=>lista.some(it=>it.n===n.id));
+    if(ns.length) h+=`<h3 style="margin-top:12px">Cartões de revisão</h3>`+ns.map(n=>cardHTML(n)).join("");
+    h+=`</section>`;
+  }else if(S.mode==="block"){
+    NUC.filter(n=>!S.nucs.length||S.nucs.includes(n.id)).forEach(n=>{
+      const sharedCmd=!!n.cmd;
+      h+=`<section class="nuc" id="${n.id}"><div class="nuc-head"><div class="label">${n.id} · edital ${n.ed}</div><h2>${n.t}</h2>
+        <div class="meta"><span>Aparece em <b>${n.provas}</b> provas</span><span><b>${n.itens}</b> itens no acervo</span></div></div>${aulaHTML(n,true)}${nucCtx(n)}`;
+      ITENS.filter(i=>i.n===n.id).forEach(it=>{k++;h+=itemHTML(it,MODO==="prova"?NUM[it.id]:k,{sharedCmd});});
+      h+=cardHTML(n,false)+`</section>`;
+    });
+  }else{
+    h+=`<section class="nuc"><div class="nuc-head"><div class="label">Modo intercalado</div><h2>Todos os núcleos misturados</h2>
+      <div class="meta"><span>Como na prova: o assunto muda a cada item. Use depois de passar uma vez por núcleo.</span></div></div>`;
+    shuffled().filter(inNuc).forEach(it=>{k++;h+=itemHTML(it,k);});
+    h+=`<h3 style="margin-top:12px">Cartões de revisão</h3>`+NUC.filter(n=>!S.nucs.length||S.nucs.includes(n.id)).map(n=>cardHTML(n)).join("")+`</section>`;
+  }
+  box.innerHTML=h;
+  const flat=S.f!=="all";
+  $("#m-block").setAttribute("aria-pressed",!flat&&S.mode==="block");
+  $("#m-mix").setAttribute("aria-pressed",!flat&&S.mode==="mix");
+  applyCodeVisibility();
+  stats();
+}
+
+function pills(){
+  const cnt={}; FILTROS.forEach(f=>cnt[f[0]]=ITENS.filter(it=>inNuc(it)&&naFiltro(it,f[0])).length);
+  $("#f-pills").innerHTML=FILTROS.map(([v,l])=>`<button class="pill${(v==="se"&&cnt.se)?" hot":""}" data-f="${v}" aria-pressed="${S.f===v}">${l} <b>${cnt[v]}</b></button>`).join("");
+  $("#n-pills").innerHTML=NUC.map(n=>{const e=ITENS.filter(it=>it.n===n.id&&["se","de"].includes(lastCat(it))).length;
+    return `<button class="pill" data-nuc="${n.id}" aria-pressed="${S.nucs.includes(n.id)}" title="${n.t.replace(/"/g,"&quot;")}">${n.id}${e?` <b>${e} erro${e>1?"s":""}</b>`:""}</button>`;}).join("");
+  const vis=S.snap||[]; const refaz=vis.filter(id=>S.a[id]&&S.a[id].done).length;
+  $("#redo-box").hidden=S.f==="all";
+  $("#redo").disabled=!refaz;
+  $("#redo").textContent=refaz?`Refazer ${refaz} ${refaz===1?"item":"itens"}`:"Nada para refazer";
+  const ind=$("#f-ind"); ind.textContent=S.f==="all"&&!S.nucs.length?"Revisar":`Filtro: ${FILTROS.find(f=>f[0]===S.f)[1]}${S.nucs.length?" · "+S.nucs.join(", "):""}`;
+}
+
+function termosHTML(t){
+  return `<dl class="termos">${String(t).split(" || ").map(x=>{const p=x.split(" :: ");return `<dt>${p[0]}</dt><dd>${p.slice(1).join(" :: ")}</dd>`;}).join("")}</dl>`;
+}
+function glossario(){
+  const box=document.getElementById("glossario"); if(!box) return;
+  const vistos=new Map();
+  ITENS.forEach(it=>{ if(!it.termos||!(S.a[it.id]&&S.a[it.id].done)) return;
+    String(it.termos).split(" || ").forEach(x=>{const p=x.split(" :: "); const k=p[0].replace(/<[^>]+>/g,"").trim().toLowerCase(); if(!vistos.has(k)) vistos.set(k,[p[0],p.slice(1).join(" :: ")]);});
+  });
+  const arr=[...vistos.values()].sort((a,b)=>a[0].replace(/<[^>]+>/g,"").localeCompare(b[0].replace(/<[^>]+>/g,""),"pt"));
+  box.hidden=!arr.length;
+  document.getElementById("glos-list").innerHTML=arr.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("");
+}
+function stats(){glossario();
+  // desempenho e calibração: só a PRIMEIRA tentativa de cada item
+  let done=0,net=0; const per={}; const cal={ss:0,se:0,ds:0,de:0}; const rf={up:0,still:0,keep:0,down:0};
+  NUC.forEach(n=>per[n.id]={c:0,e:0,b:0});
+  ITENS.forEach(it=>{const a=att(it.id); if(!a.length) return; done++;
+    const f=a[0];
+    if(f.r==="B") per[it.n].b++;
+    else{const ok=f.r===it.gab; net+=pts(ok); per[it.n][ok?"c":"e"]++; cal[(f.c==="s"?"s":"d")+(ok?"s":"e")]++;}
+    if(a.length>1){const r0=res(it,a[0])==="acerto", r1=res(it,a[a.length-1])==="acerto";
+      rf[r0?(r1?"keep":"down"):(r1?"up":"still")]++;}
+  });
+  const max=ITENS.length*PESO;
+  $("#s-done").textContent=done; $("#s-total").textContent=ITENS.length; $("#s-net").textContent=(net>0?"+":"")+net;
+  $("#s-max").textContent=`/ ${max}`;
+  $("#s-prog").style.width=(done/ITENS.length*100)+"%";
+  $("#sum-body").innerHTML=NUC.map(n=>{const p=per[n.id];const l=(p.c-p.e)*PESO;return `<tr><td><b>${n.id}</b> ${n.t}</td><td class="n">${p.c}</td><td class="n">${p.e}</td><td class="n">${p.b}</td><td class="n"><b>${l>0?"+":""}${l}</b></td></tr>`}).join("");
+  $("#k-ss").textContent=cal.ss; $("#k-se").textContent=cal.se; $("#k-ds").textContent=cal.ds; $("#k-de").textContent=cal.de;
+  const nr=rf.up+rf.still+rf.keep+rf.down; $("#redo-sum").hidden=!nr;
+  $("#r-up").textContent=rf.up; $("#r-still").textContent=rf.still; $("#r-keep").textContent=rf.keep; $("#r-down").textContent=rf.down;
+  const dt=cal.ds+cal.de;
+  let adv;
+  if(done<8) adv="Corrija pelo menos 8 itens para a recomendação sobre chutar ou deixar em branco.";
+  else if(dt<4) adv=`Poucos itens respondidos na dúvida (${dt}) para medir. Continue registrando a confiança.`;
+  else{const p=cal.ds/dt; const pct=Math.round(p*100);
+    adv=p>0.5?`Na dúvida você acertou ${pct}% (${cal.ds} de ${dt}). Acima de 50%, responder ainda dá saldo positivo, porque cada erro anula um acerto. Mesmo assim, revise esses núcleos.`
+      :`Na dúvida você acertou ${pct}% (${cal.ds} de ${dt}). Com 50% ou menos, chutar dá saldo zero ou negativo: nesses núcleos, deixe em branco até revisar.`;}
+  if(cal.se>0) adv+=` Você errou ${cal.se} item(ns) com certeza: são conceitos fixados errado, o ponto mais caro na prova. Revise esses primeiro (filtro "Errei com certeza").`;
+  $("#advice").textContent=adv;
+  $("#yaml").value=yaml();
+  pills();
+  provaUI();
+}
+
+function yaml(){
+  const d=new Date().toISOString().slice(0,10);
+  const conf=t=>t.r==="B"?"na":(t.c==="s"?"certeza":"duvida");
+  let y=`material: pessoal/gaby/simulados/gerados/2026-12-16_lingua-portuguesa_sql/caderno.html\npessoa: gaby\ncargo: tic\ndata: "${d}"\neixo: basicos.lp\nitens:\n`;
+  ITENS.forEach(it=>{const a=att(it.id); if(!a.length) return; const f=a[0];
+    y+=`  - id: ${it.id}\n    origem: "${it.real?it.src:"variacao_inedita"}"\n    resposta: ${f.r}\n    gabarito: ${it.gab}\n    confianca: ${conf(f)}\n    resultado: ${res(it,f)}\n    gatilho: "${it.gat.replace(/"/g,"'")}"\n`;
+    if(a.length>1){y+=`    refacao:\n`; a.slice(1).forEach(t=>{y+=`      - {resposta: ${t.r}, confianca: ${conf(t)}, resultado: ${res(it,t)}}\n`;});}
+  });
+  return y;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="entregar"){provaConfirm(true);return;}
+  if(b.id==="entregar-sim"){entregar();return;}
+  if(b.id==="entregar-nao"){provaConfirm(false);return;}
+  if(b.dataset.r){const id=b.dataset.id; S.a[id]=S.a[id]||{}; S.a[id].r=b.dataset.r; if(b.dataset.r==="B") delete S.a[id].c; else if(INTERFACE==="numerica"&&b.dataset.c) S.a[id].c=b.dataset.c; save(); rerenderItem(id);}
+  else if(b.dataset.c){const id=b.dataset.id; S.a[id]=S.a[id]||{}; S.a[id].c=b.dataset.c; save(); rerenderItem(id);}
+  else if(b.dataset.grade){const id=b.dataset.grade; S.a[id].done=true; save(); rerenderItem(id);
+    const pid=parOf(ITENS.find(x=>x.id===id)); if(pid&&S.a[pid]&&S.a[pid].done) rerenderItem(pid);
+    stats();}
+  else if(b.dataset.f){S.f=b.dataset.f; snapshot(); save(); render(); $("#items").scrollIntoView({block:"start"});}
+  else if(b.dataset.nuc){const n=b.dataset.nuc; S.nucs=S.nucs.includes(n)?S.nucs.filter(x=>x!==n):S.nucs.concat(n); snapshot(); save(); render();}
+});
+function rerenderItem(id){
+  const el=document.getElementById("it-"+id); if(!el) return;
+  const it=ITENS.find(x=>x.id===id);
+  const idx=el.querySelector(".num").textContent;
+  const sharedCmd=el.dataset.sharedCmd==="1";
+  el.outerHTML=itemHTML(it,idx,{sharedCmd});
+  applyCodeVisibility();
+  provaUI();
+}
+$("#m-block").onclick=()=>{S.mode="block";S.f="all";S.snap=null;save();render();};
+$("#m-mix").onclick=()=>{S.mode="mix";S.f="all";S.snap=null;save();render();};
+$("#m-code").onclick=()=>{
+  S.showCode=!S.showCode; save();
+  applyCodeVisibility();
+};
+$("#redo").onclick=()=>{
+  let n=0;
+  (S.snap||[]).forEach(id=>{const st=S.a[id]; if(!st||!st.done) return;
+    S.a[id]={prev:(st.prev||[]).concat({r:st.r,c:st.c})}; n++;});
+  save(); render();
+  const t=$("#redo-toast"); t.textContent=`${n} ${n===1?"item pronto":"itens prontos"} para refazer.`; t.hidden=false; setTimeout(()=>t.hidden=true,3000);
+  $("#items").scrollIntoView({block:"start"});
+};
+$("#copy").onclick=()=>{
+  const t=$("#yaml").value; const toast=$("#toast");
+  navigator.clipboard.writeText(t).then(()=>{toast.textContent="Resultado copiado.";toast.hidden=false;setTimeout(()=>toast.hidden=true,2500);})
+  .catch(()=>{const ta=$("#yaml");ta.focus();ta.select();toast.textContent="Texto selecionado: use Ctrl+C.";toast.hidden=false;});
+};
+// Baixar arquivo: só no artifact publicado com capabilities {downloads:true}; aberto do disco, o botão fica oculto.
+(async()=>{
+  try{
+    if(!window.claude||!claude.use) return;
+    const dl=await claude.use("downloads"); if(!dl) return;
+    const arq="pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml".split("/").pop()+".txt";
+    const b=$("#dl"); b.hidden=false;
+    b.onclick=async()=>{
+      const toast=$("#toast"); b.disabled=true;
+      try{ await dl.save({filename:arq,data:yaml()}); toast.textContent="Arquivo pronto: "+arq; }
+      catch(e){ const c=e&&e.code;
+        toast.textContent=c==="declined"?"Download cancelado.":c==="rate_limited"?"Já há uma confirmação aberta.":"Download indisponível aqui: use Copiar resultado.";
+        if(c!=="declined"&&c!=="rate_limited") b.hidden=true; }
+      b.disabled=false; toast.hidden=false; setTimeout(()=>toast.hidden=true,3500);
+    };
+  }catch(e){}
+})();
+$("#reset").onclick=()=>{$("#confirm").hidden=false;};
+$("#reset-no").onclick=()=>{$("#confirm").hidden=true;};
+$("#reset-yes").onclick=()=>{S.a={};S.f="all";S.snap=null;S.entregue=false;PROVA_CONF=false;save();$("#confirm").hidden=true;render();};
+
+// ===== Modo prova =====
+// Antes da entrega: sem botão de corrigir, sem mini-aula e sem cartão; filtros e modo intercalado fechados.
+// "Entregar prova" confirma tudo de uma vez: sem resposta = branco; C/E sem confiança (interface clássica) = dúvida.
+let PROVA_CONF=false;
+function provaUI(){
+  const note=$("#prova-note"), btn=$("#entregar"); if(!note||!btn) return;
+  const ativa=provaAtiva();
+  $("#revisar").hidden=ativa; $("#f-ind").hidden=ativa; $("#m-mix").disabled=ativa;
+  if(MODO!=="prova"){note.hidden=true; btn.hidden=true; return;}
+  const tot=ITENS.length, resp=ITENS.filter(it=>S.a[it.id]&&S.a[it.id].r).length;
+  btn.hidden=!ativa; btn.textContent=`Entregar prova (${resp}/${tot})`;
+  note.hidden=false;
+  if(!ativa){
+    note.innerHTML=`<p><b>Prova entregue.</b> A correção, as mini-aulas e os cartões estão abertos. Placar, calibração e export usam as respostas da entrega; refações aparecem à parte.</p>`;
+    return;
+  }
+  let h=`<p><b>Modo prova.</b> Itens ${INICIO} a ${INICIO+tot-1}. Respondidos: <b>${resp}</b> de ${tot}. A correção, as mini-aulas e os cartões só abrem depois da entrega; até lá, dá para mudar qualquer resposta.</p>`;
+  if(PROVA_CONF){
+    const vazio=tot-resp;
+    const semConf=ITENS.filter(it=>{const st=S.a[it.id]; return st&&st.r&&st.r!=="B"&&!st.c;}).length;
+    h+=`<p>Entregar agora? ${vazio?`<b>${vazio}</b> ${vazio===1?"item sem resposta conta":"itens sem resposta contam"} como branco. `:""}${semConf?`<b>${semConf}</b> ${semConf===1?"item sem confiança marcada fica registrado":"itens sem confiança marcada ficam registrados"} como dúvida. `:""}Depois da entrega, as respostas não mudam.</p>
+      <div class="act"><button class="btn primary" id="entregar-sim">Confirmar entrega</button><button class="btn" id="entregar-nao">Continuar respondendo</button></div>`;
+  }
+  note.innerHTML=h;
+}
+function provaConfirm(on){
+  PROVA_CONF=on; provaUI();
+  if(on) $("#prova-note").scrollIntoView({block:"center"});
+}
+function entregar(){
+  ITENS.forEach(it=>{
+    const st=S.a[it.id]=S.a[it.id]||{}; if(st.done) return;
+    if(!st.r){st.r="B"; delete st.c;}
+    else if(st.r!=="B"&&!st.c) st.c="d";
+    st.done=true;
+  });
+  S.entregue=true; PROVA_CONF=false; save(); render();
+  $("#prova-note").scrollIntoView({block:"start"});
+}
+
+// ===== Teclado =====
+// ↓/j ↑/k: item seguinte/anterior · 1 2 3 4: C certeza, C dúvida, E certeza, E dúvida · 0: branco
+// Enter: confirma e abre a correção, sem sair do item · n: próximo não respondido · ?: atalhos · Esc: fecha o quadro.
+// Não age em campos de texto, com Ctrl/Alt/Meta, nem em item já corrigido (respostas não mudam depois de confirmar).
+let KB=null;
+const kbItems=()=>[...document.querySelectorAll("article.item")];
+const kbId=el=>el.id.slice(3);
+function kbMark(scroll){
+  document.querySelectorAll("article.item.kb-active").forEach(el=>el.classList.remove("kb-active"));
+  if(!KB) return; const el=document.getElementById("it-"+KB); if(!el){KB=null;return;}
+  el.classList.add("kb-active");
+  if(scroll){const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});}
+}
+function kbGo(el){ if(!el) return; KB=kbId(el); kbMark(true); }
+function kbStep(d){
+  const l=kbItems(); if(!l.length) return;
+  const i=l.findIndex(el=>kbId(el)===KB);
+  kbGo(i<0?l[d>0?0:l.length-1]:l[Math.min(l.length-1,Math.max(0,i+d))]);
+}
+function kbNextOpen(){
+  const l=kbItems(); if(!l.length) return;
+  const i=Math.max(-1,l.findIndex(el=>kbId(el)===KB));
+  const ord=l.slice(i+1).concat(l.slice(0,i+1));
+  // no modo prova, "não respondido" = ainda sem marcação (nada fica corrigido antes da entrega)
+  const el=ord.find(el=>{const st=S.a[kbId(el)]; return provaAtiva()?!(st&&st.r):!(st&&st.done);});
+  if(el) kbGo(el);
+}
+function kbHelp(show){
+  let box=document.getElementById("kb-help");
+  if(!box){
+    box=document.createElement("div"); box.id="kb-help"; box.className="kb-help"; box.hidden=true;
+    box.setAttribute("role","dialog"); box.setAttribute("aria-label","Atalhos de teclado");
+    const r1=INTERFACE==="numerica"?[`${PESO}++`,`${PESO}+`,`${PESO}--`,`${PESO}-`]:["C com certeza","C com dúvida","E com certeza","E com dúvida"];
+    box.innerHTML=`<h3>Atalhos de teclado</h3><table>
+      <tr><td><kbd>↓</kbd> <kbd>j</kbd></td><td>próximo item</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>k</kbd></td><td>item anterior</td></tr>
+      <tr><td><kbd>1</kbd></td><td>${r1[0]}</td></tr><tr><td><kbd>2</kbd></td><td>${r1[1]}</td></tr>
+      <tr><td><kbd>3</kbd></td><td>${r1[2]}</td></tr><tr><td><kbd>4</kbd></td><td>${r1[3]}</td></tr>
+      <tr><td><kbd>0</kbd></td><td>em branco</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>confirmar e abrir a correção (o item continua ativo)</td></tr>
+      <tr><td><kbd>n</kbd></td><td>ir ao próximo não respondido</td></tr>
+      <tr><td><kbd>?</kbd> <kbd>Esc</kbd></td><td>mostrar/ocultar este quadro</td></tr></table>`;
+    document.body.appendChild(box);
+  }
+  box.hidden=show===undefined?!box.hidden:!show;
+}
+const KB_R={"1":["C","s"],"2":["C","d"],"3":["E","s"],"4":["E","d"],"0":["B",null]};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing) return;
+  const t=e.target, tag=(t.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea"||tag==="select"||t.isContentEditable) return;
+  const k=e.key;
+  if(k==="?"){e.preventDefault(); kbHelp(); return;}
+  if(k==="Escape"){const b=document.getElementById("kb-help"); if(b&&!b.hidden){e.preventDefault(); kbHelp(false);} return;}
+  if(k==="ArrowDown"||k==="j"){e.preventDefault(); kbStep(1); return;}
+  if(k==="ArrowUp"||k==="k"){e.preventDefault(); kbStep(-1); return;}
+  if(k==="n"){e.preventDefault(); kbNextOpen(); return;}
+  if(KB_R[k]){
+    if(!KB||!document.getElementById("it-"+KB)) return;
+    const st=S.a[KB]=S.a[KB]||{}; if(st.done) return;
+    e.preventDefault();
+    const [r,c]=KB_R[k]; st.r=r; if(c) st.c=c; else delete st.c;
+    save(); rerenderItem(KB); kbMark(false); return;
+  }
+  if(k==="Enter"){
+    // Enter num botão ou link focado mantém o comportamento nativo (clicar nele)
+    if(tag==="button"||tag==="a"||tag==="summary") return;
+    if(!KB) return; const el=document.getElementById("it-"+KB); if(!el) return;
+    const g=el.querySelector("button[data-grade]");
+    if(!g||g.disabled) return;
+    e.preventDefault(); g.click(); kbMark(false);
+    const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const a=document.getElementById("it-"+KB); if(a) a.scrollIntoView({block:"start",behavior:rm?"auto":"smooth"});
+  }
+});
+// clique dentro de um item o torna ativo; depois de qualquer clique, refaz o destaque (o item pode ter sido redesenhado)
+document.addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("article.item"); if(el) KB=kbId(el);
+  setTimeout(()=>kbMark(false),0);
+});
+
+if(S.f!=="all"&&!S.snap) snapshot();
+rankTable(); render();
+</script>

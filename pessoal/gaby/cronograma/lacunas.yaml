@@ -1,4 +1,4 @@
-atualizado: "2026-12-15"
+atualizado: "2026-12-17"
 prova: "2027-02-28"
 notas: |
   Ledger da Gaby (COFEN 407 TIC). Preencher após correções.
@@ -15,6 +15,7 @@ notas: |
   01/12 · Lei 9.784 foi a matéria mais insegura até agora (palavras da Gaby): 5 itens na dúvida, 4 acertados (associações e direitos coletivos P2-4, forma livre salvo lei P4-1, decidir em 30 dias P4-3, recurso intempestivo não conhecido P5-1). Pediu reforço.
   02/12 · Caderno (LGPD + criptografia): 20/27 (líquido +13), o mais baixo até agora. LGPD 14/21, criptografia 6/6. 1 erro com certeza (perfil comportamental). 13 dos 21 itens de LGPD marcados na dúvida. Teste-se 12/14 (errou 7 e 14).
   09/12 · Caderno (Lei 14.133): 12/17 (líquido +7). Modalidades e forma 1/4. 1 erro com certeza (ETP, 'ciclo de vida do projeto'). 7 itens na dúvida. Teste-se 13/14 (errou 8).
+  10/12 · Teste-se (IN SGD 94 + SLA): 13/14; errou 11 (OLA com cliente externo); na dúvida, acertou 5 (fiscal administrativo e glosa), 7 (fiscais não decidem sanções) e 13 (SLA compartilhado com o cliente). Caderno ainda sem resultado. Ela pediu reforço de SLA × OLA × UC.
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -439,3 +440,19 @@ entradas:
       - tipo: revisao
         path: pessoal/gaby/revisao/2026-12-09_lei-14133-contratacoes-tic/folha-de-estudo_lei-14133-contratacoes-tic.md
         data: "2026-12-09"
+  - id: sla-ola-uc
+    tag: esp.tic.govti
+    tema: "SLA (provedor × cliente) × OLA (interno) × UC (fornecedor externo)"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-10"
+    ultima_data: "2026-12-10"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Teste-se 10/12, item 11: errou 'O OLA é firmado com o cliente externo' (gabarito E); dúvida no item 13 (SLA compartilhado com o cliente)"
+      - "Âncora: SLA com o cliente · OLA com a casa · UC com o fornecedor."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-10_in-sgd-94_sla-ola/folha-de-estudo_in-sgd-94_sla-ola.md
+        data: "2026-12-10"

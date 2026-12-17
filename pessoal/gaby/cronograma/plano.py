@@ -40,7 +40,7 @@ DIAS = [
  ('13/12', 'disc', '1ª discursiva real: DNS (CFN 2024)', 'Tema conhecido para aprender o formato: 20–30 linhas, 3 aspectos · corrigir pelo padrão da Quadrix · lista de erros de língua (era 06/12)', 'disc.tic esp.tic.redes', None),
  ('14/12', 'nuc', 'Planejamento e controle de TIC', 'PDTIC, indicadores (KPI/KGI), relatórios gerenciais, ITIL/COBIT no nível gerencial · 15 C/E (CREFITO-17, CREF-11) (era 09/12) · véspera do simulado: dormir cedo · o P3 de fiscais saiu (já coberto em 10/12); entram PMBOK 7, valor agregado e Scrum', 'esp.tic.gestao', 'Gestão de TIC'),
  ('15/12', 'sim', 'Simulado 1 completo (diagnóstico)', '120 itens + discursiva no tempo oficial da prova, modo prova · 30 min: anotar dúvidas (correção amanhã) · P3 do dia (10 min, depois do simulado): flashcards de normalização: 1FN, 2FN e 3FN', 'basicos comp esp.tic disc.tic esp.tic.bd', None),
- ('16/12', 'ref', 'Correção do simulado 1 + Língua Portuguesa', '3 h: correção item a item, ledger de lacunas, ajuste do plano · 2 h: LP Quadrix (sintaxe, pontuação, reescrita) com itens reais · P3 do dia (20 min, dentro do horário): SQL: JOIN, GROUP BY e HAVING, 5–8 C/E', 'basicos.lp esp.tic.bd', 'LP'),
+ ('16/12', 'ref', 'Correção do simulado 1 + Língua Portuguesa', 'Correção do simulado 1 só depois de feito (diga "salve meu simulado") · LP Quadrix (sintaxe, pontuação, reescrita) com itens reais · P3 do dia (20 min, dentro do horário): SQL: JOIN, GROUP BY e HAVING, 5–8 C/E', 'basicos.lp esp.tic.bd', 'LP'),
  ('17/12', 'nuc', 'Infraestrutura 1: servidores e gestão de ativos', 'Operação de servidores Windows/Linux, AD, serviços de rede; gestão de ativos (inventário, CMDB, ciclo de vida) · 30 C/E reais', 'esp.tic.infra esp.tic.fundamentos', 'Servidores e ativos'),
  ('18/12', 'nuc', 'Infraestrutura 2: implantação, migração e continuidade', 'Implantação e migração de sistemas, integridade, backup (tipos, 3-2-1, RPO/RTO), continuidade · 30 C/E', 'esp.tic.infra esp.tic.seguranca', 'Migração e backup'),
  ('19/12', 'nuc', 'Redes + LP', '3 h: OSI/TCP-IP, IPv4/IPv6 e sub-redes, TCP×UDP, DNS/HTTP(S)/SMTP/FTP, VLAN, VPN, Wi-Fi · 30 C/E · 2 h: LP', 'esp.tic.redes basicos.lp', 'Redes'),
@@ -131,6 +131,8 @@ MATERIAIS = {
  "13/12": [("Editor da discursiva: DNS (CFN 2024)", "https://claude.ai/artifact/925V9KqnFZihwSzqJUfFT5")],
  "14/12": [("Caderno: Planejamento e controle de TIC", "https://claude.ai/artifact/4joYJeyQSm4f7aqLeRLHFn")],
  "15/12": [("Simulado 1 · P1 Básicos", "https://claude.ai/artifact/WDtu4t57LwNbYnUFbDjaEq"), ("Simulado 1 · P2 Complementares", "https://claude.ai/artifact/LDX5LZDbUcrJL4AbuPSrmw"), ("Simulado 1 · P3 Específicos", "https://claude.ai/artifact/13J5c6BmTkZ2as5EjXnAQW"), ("Simulado 1 · Discursiva", "https://claude.ai/artifact/TVZBAiCKvxZzL93mXqDcq1")],
+ "16/12": [("Caderno: Língua Portuguesa + SQL", "https://claude.ai/artifact/SxhyxjjKf8twV6uKhPGwvR")],
+ "17/12": [("Caderno: servidores e gestão de ativos", "https://claude.ai/artifact/L61phSQY1TXxKnBAi8iVY6")],
 }
 
 FERIADOS = {

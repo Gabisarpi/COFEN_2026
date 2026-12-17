@@ -64,6 +64,8 @@ Prova: **28/02/2027, tarde** · Banca: Quadrix C/E · `$P = pessoal/gaby/` · `$
 
 - **12/12 a 15/12 (gerados em 15/12):** COBIT + riscos (https://claude.ai/artifact/VnE7wsJ41kUNAHD9ozqhwq, 14 itens, 10 reais); discursiva DNS CFN 2024 (editor https://claude.ai/artifact/925V9KqnFZihwSzqJUfFT5; padrão em revisao/2026-12-13_discursiva-dns/); Planejamento e controle de TIC (https://claude.ai/artifact/4joYJeyQSm4f7aqLeRLHFn, 15 itens, 9 reais; P3 de fiscais trocado por PMBOK/EVM/Scrum); Simulado 1: P1 = CRP-SP 2025 completo (https://claude.ai/artifact/WDtu4t57LwNbYnUFbDjaEq), P2 = 20 reais mistos + 10 inéditos Cofen (https://claude.ai/artifact/LDX5LZDbUcrJL4AbuPSrmw), P3 = CFO 2024 completo (https://claude.ai/artifact/13J5c6BmTkZ2as5EjXnAQW), discursiva CRO-SP 2025 nuvem (https://claude.ai/artifact/TVZBAiCKvxZzL93mXqDcq1). Itens reais do simulado sem comentário: comentar na correção (16/12) só os errados/dúvida. Template do editor de discursiva agora salva via claude.downloads (arquivo `<pasta>_resposta.md.txt`).
 
+- **16/12 e 17/12 (gerados em 17/12):** LP + SQL (https://claude.ai/artifact/SxhyxjjKf8twV6uKhPGwvR, 27 reais: COFFITO LP #1-20 + 7 SQL) e servidores + gestão de ativos (https://claude.ai/artifact/L61phSQY1TXxKnBAi8iVY6, 33 reais). Simulado 1 ainda não feito; a correção de 16/12 aguarda. Gaby estava em 10/12 (Teste-se 13/14; lacuna SLA × OLA × UC). Proposta de reordenação (15–19/12) feita em 15/12 sem resposta.
+
 ## Pendências
 
 - [ ] Fazer a inscrição (26/11/2026 a 11/01/2027, taxa R$ 100).

@@ -1,0 +1,23 @@
+#separator:tab
+#html:false
+#tags column:3
+AD DS	Serviço de diretório do Windows Server; centraliza autenticação e autorização no domínio.	COFEN_tic infra 2026-12-17
+OU (unidade organizacional)	Organiza objetos, delega administração e recebe GPOs, dentro do mesmo domínio.	COFEN_tic infra 2026-12-17
+GPO	Política de grupo: configurações de segurança aplicadas de forma centralizada.	COFEN_tic infra 2026-12-17
+AD e DNS	O AD depende de DNS (registros SRV) para localizar os controladores de domínio.	COFEN_tic infra 2026-12-17
+Server Core	Sem interface gráfica: menos superfície de ataque, mas continua precisando de patches.	COFEN_tic infra 2026-12-17
+Gerenciador de pacotes por distribuição	Debian/Ubuntu: apt. Red Hat/Rocky/Fedora: dnf.	COFEN_tic infra 2026-12-17
+systemctl	Gerencia serviços no systemd: start, stop, restart, enable, status.	COFEN_tic infra 2026-12-17
+SELinux enforcing × permissive	Enforcing bloqueia; permissive só registra.	COFEN_tic infra 2026-12-17
+ext4 e journaling	O ext4 tem journaling (ext2 não).	COFEN_tic infra 2026-12-17
+chmod, chown, chgrp	Permissões; dono; grupo.	COFEN_tic infra 2026-12-17
+Samba: modos	Standalone (isolado), membro de domínio (autentica no AD), controlador de domínio AD.	COFEN_tic infra 2026-12-17
+MPMs do Apache	Prefork, worker, event: definem o modelo de atendimento e afetam memória e concorrência.	COFEN_tic infra 2026-12-17
+Zabbix: coleta e triggers	Coleta por agente, SNMP, IPMI, JMX, HTTP; triggers definem condições de alerta.	COFEN_tic monitoramento 2026-12-17
+SNMP trap	Notificação assíncrona do agente ao gerente, sem consulta prévia.	COFEN_tic monitoramento 2026-12-17
+Syslog × SIEM	Syslog centraliza; SIEM normaliza, correlaciona e gera alertas.	COFEN_tic monitoramento 2026-12-17
+Black-box × white-box	Black-box: sintomas de fora. White-box: métricas internas.	COFEN_tic monitoramento 2026-12-17
+Escopo da gestão de ativos de TI	Hardware, software (licenças) e serviços (nuvem, contratos), por todo o ciclo de vida.	COFEN_tic ativos 2026-12-17
+Descarte de HDs e SSDs	Exige sanitização: sobrescrita, desmagnetização ou destruição.	COFEN_tic ativos 2026-12-17
+ISO/IEC 19770	Gestão de ativos de software (SAM).	COFEN_tic ativos 2026-12-17
+BYOL	Reaproveitar na nuvem licenças já adquiridas.	COFEN_tic ativos 2026-12-17

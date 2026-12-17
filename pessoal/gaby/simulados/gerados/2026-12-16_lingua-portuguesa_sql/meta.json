@@ -1,0 +1,13 @@
+{
+ "title": "16/12 · Língua Portuguesa + SQL",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 16/12",
+ "h1": "Língua Portuguesa Quadrix (compreensão, reescrita, sintaxe, pontuação, redação oficial) e, no P3 do dia, SQL: WHERE, GROUP BY, HAVING, JOIN e NULL",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Básicos: Língua Portuguesa (compreensão, reescrita, sintaxe, pontuação, redação oficial). P3 do dia: banco de dados (SQL).</p>\n<p><b>Tamanho.</b> A correção do simulado 1, prevista para hoje, fica para quando você fizer o simulado. Este caderno cobre as 2 h de LP (os 20 itens de LP do COFFITO 2023) e o P3 de SQL (7 itens).</p>\n<p><b>Calibração (perfil).</b> Todos os 27 itens são reais da Quadrix (COFFITO 2023, CREFITO-17 2026, CRO-SP 2025, CRMV-GO 2025, IBICT 2024). Em LP, a Quadrix usa um texto e cobra compreensão e estrutura no mesmo bloco; o texto aparece no topo de cada núcleo.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-16-lp-sql-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-16_lingua-portuguesa_sql/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "basicos.lp", "peso": 1,
+ "ancoragem_acervo": "coffito_2023 #1-20; crefito17_2026 #91-94; cro_sp_2025 #81; crmv_go_2025 #87; ibict_2024 #98",
+ "respostas": "pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}
