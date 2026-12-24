@@ -1,0 +1,19 @@
+#separator:tab
+#html:false
+#tags column:3
+Cascata e mudança tardia	Fases em sequência; mudar no fim custa caro.	COFEN_tic engsw 2026-12-23
+Kanban: WIP e CFD	Limite de WIP por coluna expõe gargalos; CFD mostra o fluxo acumulado.	COFEN_tic engsw 2026-12-23
+Kanban × Scrum	Kanban: fluxo contínuo, sem sprints nem papéis obrigatórios.	COFEN_tic engsw 2026-12-23
+Funcional × não funcional	O que o sistema faz × como (qualidade e restrições).	COFEN_tic engsw 2026-12-23
+UML	Linguagem de modelagem (OMG), não de programação.	COFEN_tic engsw 2026-12-23
+Caixa-preta × caixa-branca	Especificação × estrutura interna do código.	COFEN_tic engsw 2026-12-23
+Princípios ISTQB	Presença, não ausência; exaustivo impossível; testar cedo.	COFEN_tic engsw 2026-12-23
+SOA e ESB	Serviços fracamente acoplados; ESB media, roteia e transforma.	COFEN_tic engsw 2026-12-23
+REST stateless	Cada requisição traz tudo; o servidor não guarda a sessão.	COFEN_tic engsw 2026-12-23
+git commit × push	Local × remoto.	COFEN_tic engsw 2026-12-23
+Encapsulamento × herança × polimorfismo	Esconde × recebe da mãe × mesma chamada, comportamentos diferentes.	COFEN_tic engsw 2026-12-23
+Negação do condicional	~(P → Q) ≡ P ∧ ~Q.	COFEN_tic rlm 2026-12-23
+Contrapositiva	P → Q ≡ ~Q → ~P.	COFEN_tic rlm 2026-12-23
+Mediana com n par	Média dos dois termos centrais.	COFEN_tic rlm 2026-12-23
+Pelo menos um	1 − P(nenhum).	COFEN_tic rlm 2026-12-23
+PA	aₙ = a₁ + (n−1)·r; Sₙ = n·(a₁ + aₙ)/2.	COFEN_tic rlm 2026-12-23

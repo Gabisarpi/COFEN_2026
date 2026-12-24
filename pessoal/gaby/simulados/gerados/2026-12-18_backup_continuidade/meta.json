@@ -1,0 +1,16 @@
+{
+ "title": "18/12 · Migração, backup e continuidade",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 18/12 (dia de 5 h)",
+ "h1": "Infraestrutura 2: backup, continuidade (RPO/RTO), alta disponibilidade, virtualização, armazenamento e migração",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos exclusivos do Cargo 407: implantação e migração de sistemas, integridade, backup e continuidade.</p>\n<p><b>Fontes oficiais.</b> Os itens de backup seguem a Cartilha de Segurança do CERT.br (fascículo Backup, conferido em 23/12/2026); RPO, RTO e plano de continuidade seguem o NIST SP 800-34 Rev. 1 e a ABNT NBR ISO 22301. As frases literais da fonte aparecem no campo \"Fonte\" de cada resolução.</p>\n<p><b>Calibração (perfil).</b> 19 reais Quadrix (CREFITO-17, CRF-PR, CRMV-GO, CRP-SP, CRO-SP, CREF-11) e 9 inéditos. A Quadrix tem poucos itens sobre tipos de backup e RPO/RTO no acervo; por isso esses núcleos levam mais inéditos.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-18-backup-continuidade-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-18_backup_continuidade/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.infra",
+ "peso": 1,
+ "ancoragem_acervo": "crefito17_2026 #89; cro_sp_2025 #103 #109; crf_pr_2025 #81-84 #101 #108 #110; crmv_go_2025 #84 #85 #107; crp_sp_2025 #71 #72 #107 #109 #110; cref11_2026 #115",
+ "respostas": "pessoal/gaby/respostas/2026-12-18_backup_continuidade.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

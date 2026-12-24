@@ -1,0 +1,13 @@
+{
+ "title": "21/12 · Bloco técnico em modo prova (infra, redes, segurança)",
+ "eyebrow": "COFEN 2026 · Cargo 407 · 21/12/2026 · modo prova",
+ "h1": "Bloco técnico: 39 itens reais de infraestrutura, redes e segurança, em modo prova",
+ "lede": "{N} itens Certo/Errado. Modo prova: marque tudo e clique em Entregar prova. Só depois da entrega aparecem gabarito e resolução. Cada erro anula um acerto; branco vale zero.",
+ "method_html": "<p><b>Bloco técnico do dia 21/12.</b> 39 itens reais da Quadrix ainda não vistos por você (CRP-SP 2025, COFFITO 2023, CRO-SP 2025, CREFITO-17 2026, CFN 2024), em blocos inteiros da prova original, na ordem original.</p>\n<p><b>Tempo.</b> 1h15, sem consulta. Depois, correção comigo: diga \"salve meu resultado\" e eu comento só os itens que você errar ou marcar na dúvida.</p>",
+ "key": "cofen-gaby-2026-12-21-bloco-tecnico-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-21_bloco-tecnico_modo-prova/caderno.html",
+ "pessoa": "gaby", "cargo": "tic", "eixo": "simulado", "peso": 1,
+ "modo": "prova", "numero_inicial": 1,
+ "respostas": "pessoal/gaby/respostas/2026-12-21_bloco-tecnico_modo-prova.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

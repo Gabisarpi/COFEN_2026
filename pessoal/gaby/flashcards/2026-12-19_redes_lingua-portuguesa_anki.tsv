@@ -1,0 +1,16 @@
+#separator:tab
+#html:false
+#tags column:3
+Camadas OSI	Física, enlace, rede, transporte, sessão, apresentação, aplicação.	COFEN_tic redes 2026-12-19
+Switch × roteador × hub	Switch: camada 2 (MAC). Roteador: camada 3 (IP). Hub: camada 1.	COFEN_tic redes 2026-12-19
+TCP × UDP	TCP: conexão, confiável, ordenado. UDP: sem conexão, leve.	COFEN_tic redes 2026-12-19
+Three-way handshake	SYN → SYN-ACK → ACK.	COFEN_tic redes 2026-12-19
+IPv6	128 bits, sem broadcast (multicast e anycast), cabeçalho base de 40 bytes.	COFEN_tic redes 2026-12-19
+Registros DNS	A (IPv4), AAAA (IPv6), MX (e-mail), CNAME (apelido), PTR (reverso), NS.	COFEN_tic redes 2026-12-19
+DHCP: DORA e portas	Discover, Offer, Request, Ack. Servidor UDP 67; cliente UDP 68.	COFEN_tic redes 2026-12-19
+VLAN	Separa domínios de broadcast; entre VLANs, só com roteamento. Trunk 802.1Q leva várias.	COFEN_tic redes 2026-12-19
+Faixas privadas (RFC 1918)	10.0.0.0/8 · 172.16.0.0/12 · 192.168.0.0/16.	COFEN_tic redes 2026-12-19
+PAT (NAT overload)	Vários IPs privados em um público, diferenciados pela porta.	COFEN_tic redes 2026-12-19
+IPsec AH × ESP	AH autentica e garante integridade; ESP também cifra.	COFEN_tic seguranca 2026-12-19
+WPA2 × WPA3	WPA2: AES-CCMP com PSK. WPA3: SAE. WEP é inseguro.	COFEN_tic redes 2026-12-19
+Reescrita na Quadrix	Manter correção E sentido: conectivo com a mesma relação e regência certa.	COFEN_tic lp 2026-12-19

@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>19/12 · Redes + Língua Portuguesa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: folha de respostas Quadrix — coluna única de itens com bolhas C/E, barra de placar fixa no topo, resumo e calibração no fim */
+:root{
+  --bg:#F1F4F7; --surface:#FFFFFF; --sunk:#E7ECF1; --ink:#15202B; --muted:#596675; --line:#D3DBE3;
+  --accent:#2346C8; --accent-soft:#E3E9FB;
+  --ok:#1D7546; --ok-soft:#E1F2E8; --bad:#B0302B; --bad-soft:#F9E3E1; --warn:#8F5E00; --warn-soft:#FBF0D9;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#161D26; --sunk:#1C2530; --ink:#E3E8EE; --muted:#97A3B0; --line:#2B3642;
+  --accent:#93A8FF; --accent-soft:#1F2A4D;
+  --ok:#62C690; --ok-soft:#173225; --bad:#F2817A; --bad-soft:#3A1E1D; --warn:#E3B354; --warn-soft:#352A12;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#161D26; --sunk:#1C2530; --ink:#E3E8EE; --muted:#97A3B0; --line:#2B3642;
+  --accent:#93A8FF; --accent-soft:#1F2A4D;
+  --ok:#62C690; --ok-soft:#173225; --bad:#F2817A; --bad-soft:#3A1E1D; --warn:#E3B354; --warn-soft:#352A12;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:24px;font-weight:700;line-height:1.2}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.label{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* topo */
+header.intro{display:grid;gap:14px;padding-block:36px 24px}
+header.intro .lede{color:var(--muted);max-width:62ch}
+.howto{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.howto div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+.howto b{display:block;font-family:var(--f-display);font-size:13px;margin-bottom:2px}
+
+/* barra de placar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.stat{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.stat strong{font-family:var(--f-display);font-size:20px}
+.prog{flex:1 1 140px;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;min-width:100px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* método */
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-block:20px 0}
+details.box>summary{padding:14px 16px;font-family:var(--f-display);font-weight:700;cursor:pointer}
+details.box>.body{padding:0 16px 16px;display:grid;gap:12px;font-size:15px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.n{text-align:right}
+
+/* núcleo */
+section.nuc{margin-top:44px;display:grid;gap:14px}
+.nuc-head{display:grid;gap:6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.nuc-head .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.chip.real{background:var(--accent-soft);color:var(--accent)}
+.chip.var{background:var(--warn-soft);color:var(--warn)}
+
+/* item */
+article.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:14px;min-width:0}
+article.item.c-ok{box-shadow:inset 4px 0 0 var(--ok)}
+article.item.c-bad{box-shadow:inset 4px 0 0 var(--bad)}
+article.item.c-blank{box-shadow:inset 4px 0 0 var(--muted)}
+.item-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.item-top .num{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+.cmd{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.code-box{border:1px solid var(--line);border-radius:8px;background:var(--sunk);overflow:hidden}
+.code-box>summary{list-style:none;cursor:pointer;padding:8px 12px;font:600 13px/1.3 var(--f-display);color:var(--accent);display:flex;align-items:center;gap:8px;user-select:none}
+.code-box>summary::-webkit-details-marker{display:none}
+.code-box>summary::before{content:"▸";font-size:11px;transition:transform .15s}
+.code-box[open]>summary::before{transform:rotate(90deg)}
+.code-box>summary .lang{font:600 11px/1 var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.code{margin:0;padding:0 12px 12px;overflow-x:auto;font:13px/1.45 var(--f-mono);color:var(--ink);white-space:pre;border:0;background:transparent;border-radius:0}
+.code code{font:inherit;background:none;padding:0}
+.stmt{font-size:17px;line-height:1.6}
+.sheet{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.bubbles{display:flex;gap:8px;align-items:center}
+.bub{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;font-family:var(--f-display);font-weight:800;font-size:17px;display:grid;place-items:center}
+.bub[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.bub.blank{width:auto;border-radius:22px;padding:0 14px;font-size:13px;font-weight:700}
+.conf{display:flex;gap:6px;flex-wrap:wrap}
+.conf button{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:13px}
+.conf button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.conf[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.verdict{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:600}
+.verdict .tag{padding:3px 10px;border-radius:6px;font-family:var(--f-display);font-size:14px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.blank{background:var(--sunk);color:var(--muted)}
+.res{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.res .row{display:grid;grid-template-columns:118px 1fr;gap:4px 12px}
+.res .row>span:first-child{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.res .row>*{min-width:0}
+mark{background:var(--warn-soft);color:var(--ink);padding:0 2px;border-radius:2px}
+/* "Decide o item": verde se acertou, vermelho se errou, neutro se em branco */
+mark.gat{padding:1px 4px;border-radius:3px;font-weight:600}
+mark.gat.ok{background:var(--ok-soft);color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+mark.gat.bad{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+mark.gat.blank{background:var(--sunk);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* Interface opcional: manter o modelo e suavizar somente o destaque decisivo. */
+:root[data-interface="numerica"] .bub{font-size:13px}
+:root[data-interface="numerica"] mark.gat.ok{
+  background:var(--ok-soft);background:color-mix(in srgb,var(--ok) 12%,var(--surface));
+  color:var(--ok);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,var(--line))}
+:root[data-interface="numerica"] mark.gat.bad{
+  background:var(--bad-soft);background:color-mix(in srgb,var(--bad) 12%,var(--surface));
+  color:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 30%,var(--line))}
+.res ol.passos{margin:0;padding-left:20px;display:grid;gap:4px}
+.res .ex{background:var(--sunk);border-radius:6px;padding:8px 10px}
+/* resolução detalhada (opção individual resolucao-detalhada): termos do item e conceito vizinho */
+dl.termos{margin:0;display:grid;gap:6px}
+dl.termos dt{font-weight:700}
+dl.termos dd{margin:0 0 4px;color:var(--ink)}
+.res .viz{background:var(--sunk);border-radius:6px;padding:8px 10px}
+#glossario dl.termos{grid-template-columns:minmax(0,1fr)}
+.res .lembre{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:8px 10px;font-weight:600}
+details.aula{background:var(--accent-soft);border-radius:8px;margin:6px 0 4px}
+details.aula>summary{padding:12px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--accent)}
+details.aula>div{padding:0 14px 14px;display:grid;gap:10px;font-size:15px;line-height:1.6}
+details.aula table{border-collapse:collapse;font-size:14px;width:100%}
+details.aula th,details.aula td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+details.aula .hint{font-size:13px;color:var(--muted);font-weight:400}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:6px;padding:8px 10px;font-size:14px}
+.quote{border-left:3px solid var(--accent);padding-left:10px;font-style:italic;color:var(--ink)}
+@media (max-width:520px){.res .row{grid-template-columns:1fr}}
+
+/* cartão do núcleo */
+details.card{background:var(--sunk);border-radius:8px}
+details.card>summary{padding:12px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:15px}
+details.card>div{padding:0 14px 14px;display:grid;gap:8px;font-size:15px}
+details.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+/* revisão: filtros, núcleos e refação */
+section.review{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:20px;display:grid;gap:12px;scroll-margin-top:64px}
+.review .row2{display:grid;gap:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:13px;display:inline-flex;gap:6px;align-items:baseline}
+.pill b{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--muted)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.pill[aria-pressed="true"] b{color:var(--surface)}
+.pill.hot{border-color:var(--bad)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.review .act{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.chip.try{background:var(--accent-soft);color:var(--accent)}
+.before{font-size:14px;font-weight:400;color:var(--muted)}
+.flat-head{margin-top:36px;display:grid;gap:4px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.flat-head p{font-size:14px;color:var(--muted)}
+section.flat{display:grid;gap:14px;margin-top:14px}
+
+/* resumo */
+section.sum{margin-top:56px;display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.cell strong{font-family:var(--f-display);font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.cell span{font-size:13px;color:var(--muted)}
+.cell.warn{border-color:var(--bad)}
+textarea{width:100%;min-height:140px;font-family:var(--f-mono);font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
+.toast{font-size:13px;color:var(--ok);font-weight:600}
+/* Teclado: item ativo e quadro de atalhos */
+.item.kb-active{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.kb-help{position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
+.kb-help h3{margin:0 0 8px;font-size:15px}
+.kb-help table{border-collapse:collapse;width:100%}
+.kb-help td{padding:3px 6px;vertical-align:top;border:0}
+kbd{font:600 12px/1 var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:var(--sunk)}
+/* Modo prova (meta.modo = "prova"): correção, mini-aulas e cartões só depois de "Entregar prova" */
+.prova-note{display:grid;gap:8px;margin-top:20px}
+.prova-note .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prova-note[hidden],section.review[hidden]{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="bar" role="region" aria-label="Placar">
+  <div class="in">
+    <div class="stat"><strong id="s-done">0</strong><span>/ <span id="s-total">0</span> corrigidos</span></div>
+    <div class="prog" aria-hidden="true"><i id="s-prog"></i></div>
+    <div class="stat"><span>Líquido (±1)</span><strong id="s-net">0</strong><span id="s-max" style="margin-left:4px"></span></div>
+    <button type="button" class="btn primary" id="entregar" hidden>Entregar prova</button>
+    <div class="seg" role="group" aria-label="Ordem dos itens">
+      <button id="m-block" aria-pressed="true">Por núcleo</button>
+      <button id="m-mix" aria-pressed="false">Intercalado</button>
+    </div>
+    <button type="button" class="btn" id="m-code" aria-pressed="true" title="Mostrar ou ocultar trechos de código">Código</button>
+    <a class="btn" href="#revisar" id="f-ind">Revisar</a>
+    <a class="btn" href="#resumo">Resumo</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="label">COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 19/12 (dia de 5 h)</div>
+    <h1>Redes (OSI, TCP/IP, IPv6, DNS, VLAN, NAT, VPN, Wi-Fi) e Língua Portuguesa (texto da prova do COREN-PR)</h1>
+    <p class="lede">39 itens em 6 núcleos: 39 reais do acervo e 0 variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.</p>
+    <div class="howto">
+      <div id="howto-choice"><b>1. Marque</b>C, E ou "deixaria em branco", como na folha.</div>
+      <div id="howto-confidence"><b>2. Diga a confiança</b>Certeza ou dúvida. Acerto na dúvida ainda é lacuna.</div>
+      <div id="howto-grade"><b>3. Corrija</b>Veja a palavra que decide o item, o conceito e como a banca inverte.</div>
+      <div><b>4. Exporte</b>No fim, baixe (ou copie) o resultado para <span class="mono">pessoal/gaby/respostas/</span>.</div>
+      <div><b>Teclado</b><kbd>?</kbd> mostra os atalhos: <kbd>↓</kbd>/<kbd>↑</kbd> navegam, <kbd>1</kbd>–<kbd>4</kbd> e <kbd>0</kbd> respondem, <kbd>Enter</kbd> confirma.</div>
+      <div><b>Código</b>Botão <b>Código</b> no topo mostra ou oculta todos os trechos. Em cada item, o cabeçalho do bloco abre/fecha só aquele trecho.</div>
+    </div>
+  </header>
+
+  <details class="box">
+    <summary>Como estes núcleos foram escolhidos e validados</summary>
+    <div class="body">
+<p><b>Edital.</b> Específicos: redes de computadores. Básicos: Língua Portuguesa.</p>
+<p><b>Fontes oficiais.</b> Os itens de redes trazem a RFC ou norma de referência (RFC 9293 TCP, RFC 8200 IPv6, RFC 1035 DNS, RFC 2131 DHCP, RFC 3022 NAT, RFC 4301 IPsec, IEEE 802.1Q/802.1X, ISO/IEC 7498-1) no campo "Fonte" de cada resolução.</p>
+<p><b>Calibração (perfil).</b> Todos os 39 itens são reais Quadrix. A parte de LP usa o texto da prova do COREN-PR 2024, a mais próxima do contexto do Cofen.</p>
+<div class="tbl"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class="n">Provas</th><th class="n">Itens no acervo</th></tr></thead><tbody id="rank"></tbody></table></div>
+    </div>
+  </details>
+
+  <section class="review" id="revisar" aria-labelledby="rev-t">
+    <div class="label" id="rev-t">Revisar</div>
+    <div class="row2">
+      <span style="font-size:14px;color:var(--muted)">Mostrar, pelo resultado da última tentativa:</span>
+      <div class="pills" id="f-pills" role="group" aria-label="Filtro por resultado"></div>
+    </div>
+    <div class="row2">
+      <span style="font-size:14px;color:var(--muted)">Núcleos (nenhum marcado = todos):</span>
+      <div class="pills" id="n-pills" role="group" aria-label="Filtro por núcleo"></div>
+    </div>
+    <div class="act" id="redo-box" hidden>
+      <button class="btn primary" id="redo">Refazer estes itens</button>
+      <span id="redo-txt">Os itens voltam sem resposta e sem resolução. A tentativa anterior fica guardada e entra no resumo.</span>
+      <span class="toast" id="redo-toast" hidden></span>
+    </div>
+  </section>
+
+  <section class="note prova-note" id="prova-note" hidden aria-live="polite"></section>
+
+  <main id="items"></main>
+
+  <section class="sum" id="glossario" hidden>
+    <div class="label">Glossário</div>
+    <h2>Termos dos itens que você já corrigiu</h2>
+    <p style="font-size:14px;color:var(--muted)">Cresce conforme você corrige: termos de itens ainda não respondidos não aparecem, para não entregar a resposta.</p>
+    <dl class="termos" id="glos-list"></dl>
+  </section>
+
+  <section class="sum" id="resumo">
+    <div class="label">Resumo da sessão</div>
+    <h2>Desempenho e calibração</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Núcleo</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Branco</th><th class="n">Líquido</th></tr></thead>
+      <tbody id="sum-body"></tbody>
+    </table></div>
+    <div>
+      <h3 style="margin-bottom:8px">Calibração da confiança</h3>
+      <div class="grid2">
+        <div class="cell"><strong id="k-ss">0</strong><span>Certeza e acertou: domínio</span></div>
+        <div class="cell warn"><strong id="k-se">0</strong><span>Certeza e errou: conceito errado fixado, revisar primeiro</span></div>
+        <div class="cell"><strong id="k-ds">0</strong><span>Dúvida e acertou: sorte ou intuição, ainda é lacuna</span></div>
+        <div class="cell"><strong id="k-de">0</strong><span>Dúvida e errou: lacuna conhecida</span></div>
+      </div>
+    </div>
+    <div id="redo-sum" hidden>
+      <h3 style="margin-bottom:8px">Refação</h3>
+      <div class="grid2">
+        <div class="cell"><strong id="r-up">0</strong><span>Errou ou deixou em branco antes e agora acertou</span></div>
+        <div class="cell warn"><strong id="r-still">0</strong><span>Continua errando ou em branco: revisar a resolução de novo</span></div>
+        <div class="cell"><strong id="r-keep">0</strong><span>Acertou antes e de novo (confirma o domínio se foi com certeza)</span></div>
+        <div class="cell warn"><strong id="r-down">0</strong><span>Acertou antes e agora errou: o acerto anterior era sorte</span></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Desempenho e calibração contam só a primeira tentativa de cada item, que é a medida honesta. As refações aparecem à parte.</p>
+    <p id="advice" class="note">Corrija alguns itens para ver a recomendação sobre chutar ou deixar em branco.</p>
+    <div style="display:grid;gap:8px">
+      <h3>Exportar resultado</h3>
+      <p style="font-size:14px;color:var(--muted)">Salve em <span class="mono">pessoal/gaby/respostas/2026-12-19_redes_lingua-portuguesa.yaml</span>. O download sai com <span class="mono">.txt</span> no fim (o navegador não aceita <span class="mono">.yaml</span>): tire na janela de salvar ou deixe que o Claude renomeia. A skill de diagnóstico de gaps usa esse arquivo para preencher <span class="mono">lacunas.yaml</span>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary" id="dl" hidden>Baixar arquivo</button>
+        <button class="btn primary" id="copy">Copiar resultado</button>
+        <button class="btn" id="reset">Recomeçar do zero</button>
+        <span class="toast" id="toast" hidden></span>
+      </div>
+      <div id="confirm" class="note" hidden>Isso apaga todas as respostas desta página. <button class="btn" id="reset-yes">Apagar respostas</button> <button class="btn" id="reset-no">Cancelar</button></div>
+      <textarea id="yaml" readonly aria-label="Resultado em YAML"></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+const NUC = [
+ {id:"R1",
+ t:"Modelo OSI: o que cada camada faz e onde fica cada equipamento",
+ ed:"Específicos · Redes",
+ provas:4,
+ itens:10,
+ card:["7 Aplicação (serviços ao usuário: HTTP, DNS) · 6 Apresentação (formato, cifra) · 5 Sessão (abre, mantém e encerra sessões) · 4 Transporte (fim a fim: TCP/UDP, portas) · 3 Rede (endereço IP, rotas) · 2 Enlace (MAC, quadros) · 1 Física (sinais, bits).", "Repetidor/hub: camada 1 · switch e access point: camada 2 (MAC) · roteador: camada 3 (IP).", "Gancho de baixo para cima: Física, Enlace, Rede, Transporte, Sessão, Apresentação, Aplicação = 'Faça Exercícios Regularmente, Treine Sempre Antes do Almoço'."],
+ inv:"Põem o roteador na camada 2, o switch roteando por IP, o transporte cuidando de endereço físico ou a rede codificando sinais.",
+ aula:"<p>O <b>modelo OSI</b> (ISO/IEC 7498-1) divide a comunicação em 7 camadas; cada uma presta serviço à de cima.</p><table><thead><tr><th>Camada</th><th>Faz</th><th>Exemplos</th></tr></thead><tbody><tr><td>7 Aplicação</td><td>Serviços de rede para as aplicações</td><td>HTTP, DNS, SMTP</td></tr><tr><td>6 Apresentação</td><td>Formato, compressão, cifra</td><td>TLS (em parte), codificação</td></tr><tr><td>5 Sessão</td><td>Cria, mantém e encerra sessões</td><td>Controle de diálogo</td></tr><tr><td>4 Transporte</td><td>Comunicação fim a fim entre processos, portas</td><td>TCP, UDP</td></tr><tr><td>3 Rede</td><td>Endereçamento lógico e roteamento entre redes</td><td>IP, roteador</td></tr><tr><td>2 Enlace</td><td>Quadros e endereço físico (MAC) na mesma rede</td><td>Ethernet, switch, access point</td></tr><tr><td>1 Física</td><td>Bits como sinais elétricos, ópticos ou de rádio</td><td>Cabo, repetidor, hub</td></tr></tbody></table><p>Para achar o equipamento, pergunte <b>que endereço ele lê</b>: nenhum (só amplifica sinal) = camada 1; MAC = camada 2; IP = camada 3.</p><p><b>Onde a banca pega:</b> troca de função entre camadas vizinhas (enlace × rede, transporte × enlace) e equipamento na camada errada.</p>"},
+ {id:"R2",
+ t:"TCP/IP, IPv6, DHCP e DNS",
+ ed:"Específicos · Redes",
+ provas:3,
+ itens:4,
+ card:["TCP: orientado a conexão, confiável, ordenado; mesmo assim a aplicação continua tratando seus próprios timeouts e erros de negócio.", "IPv6: endereço de 128 bits; IPsec foi concebido junto, mas o uso não é obrigatório.", "DNS: A = nome → IPv4 · AAAA = nome → IPv6 · CNAME = apelido → nome canônico · MX = servidor de e-mail. DHCP entrega IP, máscara, gateway e DNS."],
+ inv:"Dizem que o TCP dispensa qualquer tratamento na aplicação, que o CNAME aponta para IPv6 ou que o IPsec é obrigatório no IPv6.",
+ aula:"<p>Três temas que caem juntos:</p><ul><li><b>TCP</b> (RFC 9293): garante entrega, ordem e controle de fluxo entre as pontas. Mas ele não sabe se o servidor do outro lado está lento ou se a operação de negócio deu certo: a aplicação ainda precisa de timeouts e tratamento de erro próprios.</li><li><b>IPv6</b> (RFC 8200): endereços de 128 bits (contra 32 do IPv4), cabeçalho simplificado, sem broadcast. O IPsec nasceu junto com o IPv6, mas usá-lo é opção, não obrigação.</li><li><b>DNS</b> (RFC 1034/1035): registros principais — <b>A</b> (nome para IPv4), <b>AAAA</b> (nome para IPv6), <b>CNAME</b> (apelido que aponta para outro nome, o canônico), <b>MX</b> (servidor de e-mail), <b>NS</b> (servidor de nomes).</li><li><b>DHCP</b> (RFC 2131): entrega automaticamente IP, máscara, gateway e DNS.</li></ul><p><b>Onde a banca pega:</b> 'dispensadas', 'mapear diretamente a um IPv6', 'obrigatório'.</p>"},
+ {id:"R3",
+ t:"VLAN, 802.1Q, roteamento entre VLANs e NAT/PAT",
+ ed:"Específicos · Redes",
+ provas:3,
+ itens:6,
+ card:["VLAN: segmentação lógica da rede física; cada VLAN é um domínio de broadcast separado (menos broadcast, mais segurança). Não aumenta banda.", "802.1Q: marca (tag) os quadros com o número da VLAN, permitindo várias VLANs num mesmo enlace tronco.", "Entre VLANs só com roteamento (roteador ou switch de camada 3). PAT: muitos hosts internos compartilham um IP público, diferenciados pela porta."],
+ inv:"Dizem que VLAN soma banda, que VLANs se falam sem roteador, que roteador opera na camada 2 ou que no PAT cada host ganha um IP público.",
+ aula:"<p>Uma <b>VLAN</b> divide um switch (ou vários) em redes lógicas separadas. No Coren, a VLAN 10 pode ser a dos servidores, a 20 a do atendimento e a 30 a das câmeras: cada uma é um <b>domínio de broadcast</b> próprio, o que reduz tráfego desnecessário e isola setores.</p><ul><li><b>802.1Q</b>: padrão IEEE que insere uma etiqueta (tag) no quadro Ethernet dizendo a que VLAN ele pertence. Assim, um único cabo entre dois switches (porta <b>tronco</b>) carrega várias VLANs.</li><li><b>Entre VLANs</b>: como são redes diferentes, a comunicação exige <b>roteamento</b> (roteador ou switch de camada 3). O roteador trabalha na camada 3, com endereços IP.</li><li><b>Agregação de links</b> (LACP) é que junta cabos para somar banda, não a VLAN.</li><li><b>NAT/PAT</b>: o PAT (NAT com sobrecarga) faz muitos hosts internos saírem pela internet com <b>um mesmo IP público</b>, diferenciando as conexões pela porta.</li></ul><p><b>Onde a banca pega:</b> VLAN 'aumenta a largura de banda', 'sem necessidade de roteador', 'cada host recebe um IP público'.</p>"},
+ {id:"R4",
+ t:"VPN, IPsec e Wi-Fi corporativo",
+ ed:"Específicos · Redes e segurança",
+ provas:3,
+ itens:5,
+ card:["VPN: túnel cifrado sobre rede pública; protege o tráfego em trânsito, mas não substitui a segurança dos hosts.", "IPsec: confidencialidade, integridade e autenticação; modos túnel (pacote inteiro) e transporte (só a carga). Atua na camada de rede, não na de aplicação.", "WPA2/WPA3-Enterprise: autenticação individual (802.1X com RADIUS), sem uma chave única compartilhada por todos."],
+ inv:"Põem a VPN na camada de aplicação mascarando MAC, dizem que ela dispensa outros controles ou que o modo Enterprise tem a mesma limitação da chave compartilhada.",
+ aula:"<p>A <b>VPN</b> cria um túnel cifrado por cima da internet: o servidor do Coren em casa ou a regional se ligam à sede como se estivessem na rede interna.</p><ul><li><b>IPsec</b> (RFC 4301): protege na <b>camada de rede</b>, com confidencialidade, integridade e autenticação. No modo <b>túnel</b>, cifra o pacote inteiro e põe um cabeçalho novo (típico entre sites); no modo <b>transporte</b>, cifra só a carga (típico entre dois hosts).</li><li><b>OpenVPN</b> usa TLS e certificados, sobre UDP ou TCP.</li><li>A VPN protege o <b>caminho</b>. Se o computador do servidor estiver infectado, o malware entra pelo túnel. Antivírus, atualização e controle de acesso continuam necessários.</li></ul><p><b>Wi-Fi corporativo</b>: no modo <i>Personal</i> (PSK), todos usam a mesma senha; se alguém sai, troca-se a senha de todos. No modo <b>Enterprise</b> (802.1X + RADIUS), cada usuário entra com a própria credencial, que pode ser revogada sozinha.</p><p><b>Onde a banca pega:</b> 'mascarando o endereço MAC', 'elimina a necessidade de controles', 'mesma limitação da chave única'.</p>"},
+ {id:"LP1",
+ t:"LP · Texto (cuidados paliativos): compreensão",
+ ed:"Básicos · Língua Portuguesa",
+ provas:1,
+ itens:5,
+ cmd:"Texto para os itens de 1 a 15. O aumento da expectativa de vida e da incidência de doenças crônicas, como o câncer, é responsável por grande parte dos óbitos em todo o mundo. Dados da Global Cancer Statistics de 2020 mostram que ocorreram naquele ano 19,3 milhões de novos casos e quase 10 milhões de óbitos decorrentes dessa patologia. Por ser crônico-degenerativo, o câncer evolui lentamente em alguns casos e de forma rápida em outros, constituindo-se como a segunda maior causa de morte no Brasil, atrás somente de doenças cardiovasculares. Fatores inerentes ao câncer, como dor, sofrimento e morte, evidenciam a importância da qualidade do cuidado prestado ao paciente quanto às suas necessidades físicas, psicológicas, sociais e espirituais. Estima-se que cerca de 20 milhões de pessoas precisem de cuidados paliativos no fim da vida em todo o mundo; entretanto, ainda se carece de profissionais bem qualificados para lidar com essa demanda, que se tornou um dos grandes assuntos da saúde pública. Nesta perspectiva, “cuidado paliativo” é a assistência que visa proporcionar qualidade de vida ao paciente e à sua família, de modo a buscar atenuar problemas e sintomas com tratamentos que têm por objetivo aliviar o sofrimento. Torna-se, portanto, fundamental o cuidado humanizado, integral e individual não só do enfermo, mas também de seus familiares em período de luto, para que este seja vivenciado e acompanhado por profissionais. Cuidados paliativos promovem qualidade de vida a pacientes acometidos por doença que não responde a tratamento, ou seja, sem possibilidades terapêuticas. Essa abordagem busca proporcionar bem-estar a doentes e familiares, prevenindo e aliviando sofrimento ao identificar, avaliar e tratar dor e outros problemas de natureza física, psicossocial e espiritual. Para mitigar sintomas relacionados ao quadro clínico do paciente, o cuidado paliativo se apresenta como elemento fundamental na ampliação da assistência e na melhora da sua qualidade, sem violar direitos e objetivos do enfermo, cuja autonomia, valores e desejos devem ser considerados no planejamento e na concretização do cuidado. Com base nas ideias do texto, julgue os itens que se seguem.",
+ card:["Números do texto: câncer é a SEGUNDA maior causa de morte no Brasil, atrás das cardiovasculares.", "Cuidado paliativo: para o paciente e para a família, inclusive no luto.", "Inferência não pode criar o que o texto não diz (ex.: quem faz o cuidado espiritual)."],
+ inv:"Trocam a posição do câncer no ranking ou inventam quem presta o cuidado espiritual.",
+ aula:"<p>Neste texto da COREN-PR (o mais próximo do contexto do Cofen), a Quadrix cobra compreensão literal e inferência:</p><ul><li>Confira <b>números e posições</b>: o câncer é a <b>segunda</b> maior causa de morte no Brasil.</li><li>Confira <b>a quem se dirige</b> o cuidado: paciente <b>e</b> família.</li><li><b>Inferir</b> é tirar uma conclusão que o texto autoriza. Se o texto fala em sofrimento 'espiritual', mas não diz quem cuida dele, afirmar que devem ser 'líderes religiosos' é extrapolar.</li></ul><p><b>Onde a banca pega:</b> trocar 'segunda' por 'maior' e inferências que o texto não sustenta.</p>"},
+ {id:"LP2",
+ t:"LP · Texto (cuidados paliativos): tipologia, concordância, acentuação, crase e conectivos",
+ ed:"Básicos · Língua Portuguesa",
+ provas:1,
+ itens:10,
+ cmd:"Texto para os itens de 1 a 15. O aumento da expectativa de vida e da incidência de doenças crônicas, como o câncer, é responsável por grande parte dos óbitos em todo o mundo. Dados da Global Cancer Statistics de 2020 mostram que ocorreram naquele ano 19,3 milhões de novos casos e quase 10 milhões de óbitos decorrentes dessa patologia. Por ser crônico-degenerativo, o câncer evolui lentamente em alguns casos e de forma rápida em outros, constituindo-se como a segunda maior causa de morte no Brasil, atrás somente de doenças cardiovasculares. Fatores inerentes ao câncer, como dor, sofrimento e morte, evidenciam a importância da qualidade do cuidado prestado ao paciente quanto às suas necessidades físicas, psicológicas, sociais e espirituais. Estima-se que cerca de 20 milhões de pessoas precisem de cuidados paliativos no fim da vida em todo o mundo; entretanto, ainda se carece de profissionais bem qualificados para lidar com essa demanda, que se tornou um dos grandes assuntos da saúde pública. Nesta perspectiva, “cuidado paliativo” é a assistência que visa proporcionar qualidade de vida ao paciente e à sua família, de modo a buscar atenuar problemas e sintomas com tratamentos que têm por objetivo aliviar o sofrimento. Torna-se, portanto, fundamental o cuidado humanizado, integral e individual não só do enfermo, mas também de seus familiares em período de luto, para que este seja vivenciado e acompanhado por profissionais. Cuidados paliativos promovem qualidade de vida a pacientes acometidos por doença que não responde a tratamento, ou seja, sem possibilidades terapêuticas. Essa abordagem busca proporcionar bem-estar a doentes e familiares, prevenindo e aliviando sofrimento ao identificar, avaliar e tratar dor e outros problemas de natureza física, psicossocial e espiritual. Para mitigar sintomas relacionados ao quadro clínico do paciente, o cuidado paliativo se apresenta como elemento fundamental na ampliação da assistência e na melhora da sua qualidade, sem violar direitos e objetivos do enfermo, cuja autonomia, valores e desejos devem ser considerados no planejamento e na concretização do cuidado. Com base nas ideias do texto, julgue os itens que se seguem.",
+ card:["Concordância: 'O aumento … é responsável' (núcleo singular). 'Falta profissionais' é erro: o certo é 'faltam profissionais'.", "'Ocorreram casos' = 'houve casos' (haver impessoal). 'Têm' (plural) é obrigatório: concorda com 'tratamentos'.", "Crase antes de palavra no plural sem artigo ('a pacientes') é erro. 'Para + infinitivo' = finalidade. 'Cuja' = posse; não troca por 'ao qual'."],
+ inv:"Põem o verbo no plural com núcleo singular, tornam facultativo o 'têm' plural ou leem finalidade como causa.",
+ aula:"<p>Os itens de estrutura deste texto cobram o pacote clássico da Quadrix:</p><ul><li><b>Concordância com o núcleo</b>: em 'O aumento da expectativa de vida e da incidência de doenças … é responsável', o sujeito é 'O aumento' (singular); 'e' liga os complementos. Pôr 'são responsáveis' é erro.</li><li><b>Faltar</b> é pessoal: 'faltam profissionais'. Trocar 'ainda se carece de profissionais' por 'ainda falta profissionais' erra a concordância.</li><li><b>Haver = existir/ocorrer</b>: 'ocorreram 19 milhões de casos' = 'houve 19 milhões de casos'.</li><li><b>Têm × tem</b>: o circunflexo marca o plural ('tratamentos que têm'); não é facultativo.</li><li><b>Crase</b>: 'a pacientes' (plural, sem artigo) não leva acento grave. Se fosse 'às pacientes', com artigo plural, levaria.</li><li><b>Conectivos</b>: 'não só… mas também' = adição; 'para + infinitivo' = finalidade (não causa).</li><li><b>Cuja</b>: pronome relativo de posse ('o enfermo, cuja autonomia…' = a autonomia do enfermo). 'Ao qual' não expressa posse.</li><li><b>Tipologia</b>: texto que apresenta dados e conceitos sem defender tese é <b>informativo</b> (expositivo).</li></ul><p><b>Onde a banca pega:</b> concordância com o termo mais próximo, 'facultativo' e troca de relação lógica.</p>"},
+];
+const ITENS = [
+{n:"R1",
+ src:"CFN 2024 · PAE TI Suporte Técnico (407) · item 77",
+ real:1,
+ gab:"E",
+ txt:"A camada de transporte do modelo OSI define os protocolos de endereçamento físico para a comunicação entre dispositivos em uma mesma rede.",
+ gat:"transporte ... endereçamento físico",
+ exp:"Endereço físico (MAC) e comunicação dentro da mesma rede são da camada de enlace (2). A camada de transporte (4) cuida da comunicação fim a fim entre processos, com portas, controle de fluxo e, no TCP, confiabilidade. Por isso o item é E.",
+ peg:"Troca de camada.",
+ inv:"'A camada de enlace do modelo OSI trata do endereçamento físico para a comunicação entre dispositivos de uma mesma rede.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"CFN 2024 · PAE TI Suporte Técnico (407) · item 78",
+ real:1,
+ gab:"C",
+ txt:"No modelo OSI, a camada de aplicação é responsável por fornecer serviços de rede diretamente às aplicações dos usuários finais, por exemplo, a navegação na web.",
+ gat:"aplicação ... serviços de rede diretamente às aplicações",
+ exp:"A camada de aplicação é a que fica 'de frente' para os programas: oferece os serviços de rede que eles usam, como HTTP para a navegação web, SMTP para e-mail e DNS para resolução de nomes. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'A camada de aplicação é responsável pela transmissão de bits pelo meio físico.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"CFN 2024 · PAE TI Suporte Técnico (407) · item 79",
+ real:1,
+ gab:"C",
+ txt:"Um repetidor, um dos equipamentos utilizados em redes de computadores, opera na camada física do modelo OSI e amplifica sinais de rede para permitir maiores distâncias de transmissão.",
+ gat:"repetidor ... camada física ... amplifica sinais",
+ exp:"O repetidor não lê endereço nenhum: recebe o sinal enfraquecido e o regenera para que chegue mais longe. Por trabalhar só com sinais e bits, fica na camada física (1). Por isso o item é C.",
+ peg:"C de equipamento × camada.",
+ inv:"'O repetidor opera na camada de rede, encaminhando pacotes com base em endereços IP.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores.",
+ lembre:"Que endereço ele lê? Nenhum = 1 · MAC = 2 · IP = 3."},
+{n:"R1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 76",
+ real:1,
+ gab:"E",
+ txt:"Um roteador opera na camada de enlace (camada 2) do modelo OSI e utiliza os endereços MAC para encaminhar frames.",
+ gat:"roteador opera na camada de enlace",
+ exp:"O roteador encaminha pacotes entre redes diferentes com base no endereço IP, o que é função da camada de rede (3). Quem usa endereço MAC para encaminhar quadros é o switch, na camada de enlace (2). Por isso o item é E.",
+ peg:"Equipamento na camada errada.",
+ inv:"'Um roteador opera na camada de rede do modelo OSI e encaminha pacotes com base em endereços IP.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 77",
+ real:1,
+ gab:"C",
+ txt:"No modelo OSI, a camada de sessão é responsável pela criação, pelo gerenciamento e pelo término de sessões de comunicação entre aplicações.",
+ gat:"sessão ... criação, gerenciamento e término de sessões",
+ exp:"É exatamente a função da camada de sessão (5): estabelecer, manter e encerrar o diálogo entre aplicações, inclusive com pontos de sincronização. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'A camada de sessão é responsável pelo roteamento de pacotes entre redes distintas.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 78",
+ real:1,
+ gab:"E",
+ txt:"A camada de rede do modelo OSI é responsável pela codificação e pela decodificação de dados em sinais apropriados para transmissão física.",
+ gat:"rede ... codificação e decodificação de dados em sinais",
+ exp:"Transformar dados em sinais elétricos, ópticos ou de rádio é tarefa da camada física (1). A camada de rede (3) faz o endereçamento lógico (IP) e escolhe as rotas entre redes. Por isso o item é E.",
+ peg:"Troca de camada.",
+ inv:"'A camada física é responsável pela conversão dos bits em sinais apropriados para a transmissão no meio.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 76",
+ real:1,
+ gab:"E",
+ txt:"Um switch que opere exclusivamente na camada de enlace realiza o encaminhamento do tráfego com base nos endereços IP constantes do pacote.",
+ gat:"switch ... exclusivamente na camada de enlace ... com base nos endereços IP",
+ exp:"Um switch de camada 2 encaminha os quadros com base no endereço MAC de destino, consultando a sua tabela de endereços. Encaminhar por endereço IP é roteamento, feito na camada 3 (roteador ou switch de camada 3). Por isso o item é E.",
+ peg:"Contradição interna (camada 2 × IP).",
+ inv:"'Um switch que opera exclusivamente na camada de enlace encaminha os quadros com base nos endereços MAC.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 78",
+ real:1,
+ gab:"E",
+ txt:"Na arquitetura OSI, compete à camada de enlace definir as rotas e encaminhar pacotes entre redes distintas com base em algoritmos de roteamento.",
+ gat:"enlace definir as rotas",
+ exp:"Definir rotas e encaminhar pacotes entre redes distintas, com algoritmos de roteamento, é a camada de rede (3). A camada de enlace (2) cuida da entrega de quadros dentro do mesmo enlace, com endereço MAC e detecção de erros. Por isso o item é E.",
+ peg:"Troca de camada vizinha.",
+ inv:"'Na arquitetura OSI, compete à camada de rede definir as rotas e encaminhar pacotes entre redes distintas.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R1",
+ src:"CREF-11 2026 · Analista de Suporte em TI (407) · item 78",
+ real:1,
+ gab:"C",
+ txt:"No modelo OSI, um access point opera, primordialmente, na camada de enlace, atuando como uma ponte de dados (bridge) que converte os quadros de redes sem fio (padrão IEEE 802.11) em quadros de redes cabeadas (padrão IEEE 802.3), e vice-versa.",
+ gat:"access point ... camada de enlace ... ponte",
+ exp:"O access point liga a rede sem fio (802.11) à rede cabeada (802.3) convertendo os quadros de um padrão para o outro, como uma ponte (bridge). Trabalha com endereços MAC, na camada de enlace. Por isso o item é C.",
+ peg:"C de equipamento × camada.",
+ inv:"'O access point opera na camada de rede, roteando pacotes IP entre redes sem fio e cabeadas.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores; IEEE 802.11."},
+{n:"R2",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 75",
+ real:1,
+ gab:"E",
+ txt:"Como o TCP provê mecanismos de confiabilidade e de ordenação, aplicações que o utilizam ficam dispensadas de implementar tratamento próprio para timeout, indisponibilidade do par remoto ou do controle de sessão em nível lógico.",
+ gat:"ficam dispensadas de implementar tratamento próprio para timeout",
+ exp:"O TCP garante entrega e ordem dos bytes entre as pontas, mas não sabe se o servidor do outro lado travou, se a resposta demora demais para o usuário ou se a operação de negócio deu errado. A aplicação continua precisando de timeouts e tratamento de erros próprios. Por isso o item é E.",
+ peg:"Absolutização ('dispensadas').",
+ inv:"'Embora o TCP ofereça confiabilidade e ordenação, as aplicações ainda precisam tratar timeouts e falhas de negócio.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc9293\">RFC 9293 (TCP)</a>."},
+{n:"R2",
+ src:"CREF-11 2026 · Analista de Suporte em TI (407) · item 81",
+ real:1,
+ gab:"E",
+ txt:"O registro do tipo CNAME (canonical name) no banco de dados de uma zona DNS serve para mapear diretamente um nome de domínio a um endereço IPv6, substituindo o uso do registro do tipo AAAA em infraestruturas que implementam a pilha dupla (dual-stack).",
+ gat:"CNAME ... mapear diretamente um nome de domínio a um endereço IPv6",
+ exp:"O registro CNAME cria um apelido: aponta um nome para outro nome, o canônico (ex.: www.coren.br → servidor1.coren.br). Quem liga nome a endereço IPv6 é o registro AAAA; a IPv4, o registro A. Por isso o item é E.",
+ peg:"Troca de registro.",
+ inv:"'O registro AAAA mapeia um nome de domínio a um endereço IPv6, e o CNAME define um apelido para outro nome.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc1035\">RFC 1035 (DNS)</a>.",
+ quote:"RFC 1035, sobre CNAME: “the canonical or primary name for the owner”.",
+ lembre:"A = IPv4 · AAAA = IPv6 · CNAME = apelido · MX = e-mail."},
+{n:"R2",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 77",
+ real:1,
+ gab:"C",
+ txt:"O IPv6 amplia o espaço de endereçamento e foi concebido com suporte a mecanismos de segurança na camada de rede, entre eles o IPsec, sem que isso implique o seu emprego obrigatório em toda comunicação.",
+ gat:"IPv6 ... IPsec, sem que isso implique",
+ exp:"O IPv6 usa endereços de 128 bits e foi projetado já prevendo o IPsec. Mas o uso de IPsec no IPv6 não é obrigatório: a RFC 6434 rebaixou o requisito de 'deve' para 'deveria'. O item diz exatamente isso. Por isso o item é C.",
+ peg:"C com ressalva.",
+ inv:"'O IPv6 torna obrigatório o uso de IPsec em todas as comunicações.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc8200\">RFC 8200 (IPv6)</a>; <a href=\"https://www.rfc-editor.org/rfc/rfc6434\">RFC 6434 (requisitos de nós IPv6)</a>.",
+ lembre:"IPv6: 128 bits; IPsec previsto, não obrigatório."},
+{n:"R2",
+ src:"CFN 2024 · PAE TI Suporte Técnico (407) · item 81",
+ real:1,
+ gab:"C",
+ txt:"O DHCP é responsável por atribuir, dinamicamente, endereços IP, máscaras de sub-rede e outras configurações de rede aos dispositivos de uma rede local.",
+ gat:"DHCP ... endereços IP, máscaras ... outras configurações",
+ exp:"O DHCP entrega automaticamente ao dispositivo que entra na rede o endereço IP, a máscara, o gateway padrão, os servidores DNS e outras opções, por tempo determinado (concessão). Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'O DHCP traduz nomes de domínio em endereços IP.' (E — isso é o DNS)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc2131\">RFC 2131 (DHCP)</a>."},
+{n:"R3",
+ src:"CFN 2024 · PAE TI Suporte Técnico (407) · item 80",
+ real:1,
+ gab:"E",
+ txt:"A VLAN tem como propósito aumentar a largura de banda da rede. Para isso, ela combina várias conexões físicas em uma única virtual.",
+ gat:"VLAN ... aumentar a largura de banda ... combina várias conexões",
+ exp:"A VLAN segmenta logicamente a rede, separando domínios de broadcast. Juntar várias conexões físicas numa lógica para somar banda é agregação de links (link aggregation, LACP/802.3ad). O item descreve outra tecnologia. Por isso o item é E.",
+ peg:"Troca de tecnologia.",
+ inv:"'A VLAN tem como propósito segmentar logicamente a rede, criando domínios de broadcast separados.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; IEEE 802.1Q (VLAN) e IEEE 802.1AX (agregação de links)."},
+{n:"R3",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 86",
+ real:1,
+ gab:"C",
+ txt:"A implementação de VLANs em switches gerenciáveis permite a segmentação lógica da rede física, reduzindo domínios de broadcast e aumentando a segurança e a organização do tráfego interno.",
+ gat:"segmentação lógica ... reduzindo domínios de broadcast",
+ exp:"Cada VLAN é um domínio de broadcast separado: um broadcast da VLAN do atendimento não chega à VLAN dos servidores. Isso diminui o tráfego inútil e isola setores, o que melhora a segurança e a organização. Por isso o item é C.",
+ peg:"C de benefício.",
+ inv:"'As VLANs ampliam o domínio de broadcast, fazendo que todos os dispositivos recebam todos os broadcasts da rede física.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; IEEE 802.1Q."},
+{n:"R3",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 89",
+ real:1,
+ gab:"C",
+ txt:"Em switches gerenciáveis, o protocolo IEEE 802.1Q é utilizado para marcação (tagging) de quadros ethernet, permitindo o transporte de múltiplas VLANs por uma única interface trunk.",
+ gat:"802.1Q ... marcação (tagging)",
+ exp:"O IEEE 802.1Q insere no quadro Ethernet uma etiqueta de 4 bytes com o número da VLAN (VLAN ID de 12 bits, até 4.094 VLANs). Com isso, um único enlace tronco entre switches transporta quadros de várias VLANs. Por isso o item é C.",
+ peg:"C de padrão.",
+ inv:"'O protocolo 802.1Q é utilizado para autenticação de dispositivos na rede sem fio.' (E — isso é o 802.1X)",
+ fonte:"Gabarito definitivo da Quadrix; IEEE 802.1Q.",
+ lembre:"802.1Q = tag de VLAN · 802.1X = autenticação de porta."},
+{n:"R3",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 87",
+ real:1,
+ gab:"E",
+ txt:"Roteadores operam predominantemente na camada de enlace do modelo OSI, sendo responsáveis por encaminhar quadros ethernet entre VLANs distintas sem necessidade de configuração adicional.",
+ gat:"Roteadores operam predominantemente na camada de enlace",
+ exp:"Roteadores trabalham na camada de rede (3), com endereços IP. Para que hosts de VLANs distintas conversem, é preciso justamente esse roteamento (roteador ou switch de camada 3, com interfaces ou subinterfaces por VLAN). Por isso o item é E.",
+ peg:"Camada errada.",
+ inv:"'A comunicação entre VLANs distintas exige roteamento, feito por roteador ou switch de camada 3.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; ISO/IEC 7498-1 (modelo OSI); Tanenbaum, Redes de Computadores."},
+{n:"R3",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 74",
+ real:1,
+ gab:"E",
+ txt:"Em redes segmentadas com VLANs, dispositivos pertencentes a VLANs diferentes podem se comunicar diretamente sem a necessidade de um roteador ou camada de roteamento configurada.",
+ gat:"VLANs diferentes podem se comunicar diretamente sem ... roteador",
+ exp:"VLANs diferentes são redes lógicas diferentes, em geral com sub-redes IP distintas. Sem uma camada de roteamento, os quadros de uma não chegam à outra: é exatamente o isolamento que a VLAN cria. Por isso o item é E.",
+ peg:"Negação do isolamento.",
+ inv:"'Dispositivos de VLANs diferentes só se comunicam por meio de roteamento entre VLANs.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; IEEE 802.1Q."},
+{n:"R3",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 88",
+ real:1,
+ gab:"E",
+ txt:"Em ambientes corporativos que utilizam NAT dinâmico (PAT – Port Address Translation), cada host interno recebe, obrigatoriamente, um endereço IP público exclusivo durante toda a sessão de comunicação, garantindo rastreabilidade direta e eliminando a necessidade de mapeamento por portas TCP/UDP.",
+ gat:"PAT ... cada host interno recebe, obrigatoriamente, um endereço IP público",
+ exp:"No PAT (NAT com sobrecarga), muitos hosts internos compartilham um único endereço público; o roteador diferencia as conexões pela porta de origem. Dar um IP público a cada host seria NAT estático um para um, e esgotaria os endereços. Por isso o item é E.",
+ peg:"Inversão do mecanismo.",
+ inv:"'No PAT, vários hosts internos compartilham um mesmo endereço IP público, diferenciados pelas portas.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc3022\">RFC 3022 (NAT tradicional)</a>.",
+ ex:"Os 80 computadores do Coren navegam com o mesmo IP público da operadora; o roteador sabe de quem é cada resposta pela porta."},
+{n:"R4",
+ src:"CREF-11 2026 · Analista de Suporte em TI (407) · item 82",
+ real:1,
+ gab:"C",
+ txt:"A VPN cria um túnel virtual criptografado sob a infraestrutura de rede pública (Internet), garantindo a confidencialidade e a integridade dos dados trafegados, por meio da cifragem dos pacotes entre o dispositivo do usuário e o gateway da organização.",
+ gat:"túnel virtual criptografado ... confidencialidade e a integridade",
+ exp:"A VPN cria, por cima da internet, um túnel cifrado entre as pontas. Os dados viajam protegidos contra leitura (confidencialidade) e alteração (integridade) no caminho. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'A VPN transmite os dados em texto claro, apenas ocultando o endereço de destino.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc4301\">RFC 4301 (IPsec)</a>."},
+{n:"R4",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 79",
+ real:1,
+ gab:"C",
+ txt:"A VPN protege o tráfego em trânsito no túnel estabelecido sobre rede pública, sem eliminar, por si só, a necessidade de controles de segurança nos hosts das extremidades.",
+ gat:"sem eliminar, por si só, a necessidade de controles de segurança nos hosts",
+ exp:"A VPN protege o caminho. Se a máquina do servidor estiver infectada ou desatualizada, o malware viaja pelo mesmo túnel cifrado até a rede da sede. Antivírus, atualizações, firewall de host e controle de acesso continuam necessários. Por isso o item é C.",
+ peg:"C com ressalva.",
+ inv:"'O uso de VPN dispensa controles de segurança nos dispositivos dos usuários remotos.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; NIST SP 800-46 Rev. 2 (teletrabalho e acesso remoto)."},
+{n:"R4",
+ src:"CREF-11 2026 · Analista de Suporte em TI (407) · item 83",
+ real:1,
+ gab:"E",
+ txt:"A VPN atua na camada de aplicação mascarando o endereço MAC das estações de trabalho dos funcionários, o que impede que provedores de Internet residenciais apliquem técnicas de traffic shaping sob o tráfego de dados da empresa.",
+ gat:"atua na camada de aplicação mascarando o endereço MAC",
+ exp:"As VPNs mais comuns atuam na camada de rede (IPsec) ou usam TLS (OpenVPN, SSL VPN). E o endereço MAC nem sai da rede local: ele é trocado a cada salto, então o provedor de internet não o vê de qualquer forma. O item mistura camada e endereço errados. Por isso o item é E.",
+ peg:"Camada e endereço trocados.",
+ inv:"'A VPN baseada em IPsec atua na camada de rede, cifrando os pacotes IP trafegados pela internet.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc4301\">RFC 4301 (IPsec)</a>."},
+{n:"R4",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 80",
+ real:1,
+ gab:"E",
+ txt:"Em redes WLAN corporativas, a adoção de WPA2-Enterprise ou WPA3-Enterprise mantém a mesma limitação operacional do uso de chave pré-compartilhada única, uma vez que a autenticação permanece necessariamente compartilhada entre os usuários.",
+ gat:"WPA2-Enterprise ... mesma limitação ... chave pré-compartilhada única",
+ exp:"A diferença do modo Enterprise é justamente não usar uma chave única: cada usuário se autentica com a própria credencial (802.1X, com servidor RADIUS), que pode ser revogada individualmente. A limitação da chave compartilhada é do modo Personal (PSK). Por isso o item é E.",
+ peg:"Igualação indevida.",
+ inv:"'No WPA2-Enterprise e no WPA3-Enterprise, a autenticação é individual, por 802.1X, sem chave pré-compartilhada única.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; IEEE 802.1X; Wi-Fi Alliance (WPA3).",
+ lembre:"Personal = uma senha para todos · Enterprise = cada um com a sua (802.1X)."},
+{n:"R4",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 90",
+ real:1,
+ gab:"C",
+ txt:"VPNs com base em IPsec fornecem confidencialidade, integridade e autenticação dos dados transmitidos, podendo operar nos modos túnel e transporte, conforme o cenário de interconexão entre redes.",
+ gat:"IPsec ... modos túnel e transporte",
+ exp:"O IPsec oferece confidencialidade (ESP), integridade e autenticação (AH e ESP), e funciona em dois modos: túnel, que encapsula e protege o pacote inteiro (comum entre sites), e transporte, que protege só a carga (comum entre dois hosts). Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'O IPsec opera exclusivamente no modo transporte, sem possibilidade de encapsular o pacote IP inteiro.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.rfc-editor.org/rfc/rfc4301\">RFC 4301 (IPsec)</a>."},
+{n:"LP1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 1",
+ real:1,
+ gab:"E",
+ txt:"Dados de pesquisa realizada pela empresa Global Cancer Statistics mostram que, no ano de 2020, o câncer constituiu-se na maior causa de morte no Brasil, estando à frente de doenças cardiovasculares nesse quesito.",
+ gat:"maior causa de morte no Brasil",
+ exp:"O texto diz que o câncer é 'a segunda maior causa de morte no Brasil, atrás somente de doenças cardiovasculares'. Além disso, o dado do Brasil não vem atribuído à Global Cancer Statistics. Por isso o item é E.",
+ peg:"Troca de posição.",
+ inv:"'O câncer constitui-se como a segunda maior causa de morte no Brasil, atrás das doenças cardiovasculares.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 2",
+ real:1,
+ gab:"C",
+ txt:"O número de profissionais bem qualificados para prestar cuidados paliativos no mundo ainda é insuficiente.",
+ gat:"ainda é insuficiente",
+ exp:"O texto afirma que 'ainda se carece de profissionais bem qualificados para lidar com essa demanda'. Carecer = faltar: o número é insuficiente. Por isso o item é C.",
+ peg:"C de paráfrase.",
+ inv:"'O texto afirma que já há profissionais qualificados em número suficiente para os cuidados paliativos.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 3",
+ real:1,
+ gab:"C",
+ txt:"O câncer é uma doença que evolui de maneira não uniforme entre os pacientes.",
+ gat:"evolui de maneira não uniforme",
+ exp:"O texto diz que o câncer 'evolui lentamente em alguns casos e de forma rápida em outros'. 'De maneira não uniforme' resume essa variação. Por isso o item é C.",
+ peg:"C de paráfrase.",
+ inv:"'Segundo o texto, o câncer evolui sempre de forma rápida.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 4",
+ real:1,
+ gab:"C",
+ txt:"De acordo com o texto, os cuidados paliativos devem ser direcionados tanto ao enfermo quanto a seus familiares.",
+ gat:"tanto ao enfermo quanto a seus familiares",
+ exp:"O texto define o cuidado paliativo como assistência 'ao paciente e à sua família' e fala em cuidado 'não só do enfermo, mas também de seus familiares em período de luto'. Por isso o item é C.",
+ peg:"C de compreensão.",
+ inv:"'Os cuidados paliativos dirigem-se exclusivamente ao paciente.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP1",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 5",
+ real:1,
+ gab:"E",
+ txt:"A partir da leitura do último parágrafo do texto, é correto inferir que o alívio ao sofrimento espiritual do paciente deve ser realizado por meio de líderes religiosos, tais como padres, monges e pais de santo.",
+ gat:"por meio de líderes religiosos",
+ exp:"O texto cita o sofrimento espiritual entre os problemas a tratar, mas não diz quem deve tratá-lo. Afirmar que devem ser líderes religiosos é acrescentar informação. Inferência precisa estar autorizada pelo texto. Por isso o item é E.",
+ peg:"Extrapolação.",
+ inv:"'O texto inclui o sofrimento espiritual entre os problemas abordados pelos cuidados paliativos.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 6",
+ real:1,
+ gab:"C",
+ txt:"O texto tem caráter essencialmente informativo.",
+ gat:"caráter essencialmente informativo",
+ exp:"O texto apresenta dados (casos, óbitos), define cuidado paliativo e explica seus objetivos, sem defender tese contra outra. É um texto expositivo-informativo. Por isso o item é C.",
+ peg:"C de tipologia.",
+ inv:"'O texto é essencialmente narrativo, por relatar a história de um paciente.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 7",
+ real:1,
+ gab:"E",
+ txt:"O primeiro período do texto, “O aumento da expectativa de vida e da incidência de doenças crônicas, como o câncer, é responsável por grande parte dos óbitos em todo o mundo” (linhas de 1 a 3), poderia ser reescrito, mantendo-se a correção gramatical e as ideias originais do texto, da seguinte forma: O aumento da expectativa de vida e da incidência de doenças crônicas (como o câncer) são responsáveis por grande parte das mortes no mundo todo.",
+ gat:"são responsáveis",
+ exp:"O sujeito é 'O aumento' (núcleo no singular); 'da expectativa de vida e da incidência de doenças crônicas' são complementos desse núcleo. O verbo concorda com o núcleo: 'é responsável'. A reescrita com 'são' erra a concordância. Por isso o item é E.",
+ peg:"Erro de concordância na reescrita.",
+ inv:"'O aumento da expectativa de vida e da incidência de doenças crônicas (como o câncer) é responsável por grande parte das mortes no mundo todo.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla).",
+ lembre:"Concorde com o núcleo do sujeito, não com o termo mais próximo."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 8",
+ real:1,
+ gab:"C",
+ txt:"A forma verbal “ocorreram” (linha 4) poderia ser substituída no texto, mantendo-se seu sentido original e sua correção gramatical, por houve.",
+ gat:"ocorreram ... houve",
+ exp:"'Ocorreram 19,3 milhões de novos casos' tem sujeito ('casos') e por isso vai ao plural. 'Haver' no sentido de ocorrer é impessoal e fica no singular: 'houve 19,3 milhões de novos casos'. Sentido e correção mantidos. Por isso o item é C.",
+ peg:"C de substituição.",
+ inv:"A substituição por 'houveram' manteria a correção (E).",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 9",
+ real:1,
+ gab:"C",
+ txt:"O sentido da forma verbal “evidenciam” (linha 12) no texto é colocam em evidência, destacam.",
+ gat:"evidenciam ... colocam em evidência, destacam",
+ exp:"Evidenciar é tornar evidente, pôr em destaque. No trecho, dor, sofrimento e morte 'evidenciam a importância da qualidade do cuidado', ou seja, a destacam. Por isso o item é C.",
+ peg:"C de vocabulário.",
+ inv:"'O sentido de evidenciam no texto é escondem.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 10",
+ real:1,
+ gab:"E",
+ txt:"Na linha 17, a substituição da expressão “se carece” por falta, com a concomitante omissão da preposição “de”, manteria a correção gramatical e a coerência do texto.",
+ gat:"falta ... omissão da preposição",
+ exp:"Sem a preposição, 'profissionais bem qualificados' vira o sujeito de 'faltar', que é verbo pessoal: o certo seria 'ainda faltam profissionais'. Com 'falta' no singular, a concordância fica errada. Por isso o item é E.",
+ peg:"Erro de concordância.",
+ inv:"'… ainda faltam profissionais bem qualificados para lidar com essa demanda …' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla).",
+ lembre:"Faltar concorda com o que falta: faltam profissionais."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 11",
+ real:1,
+ gab:"E",
+ txt:"É facultativo o emprego do acento circunflexo na palavra “têm” (linha 23).",
+ gat:"facultativo ... “têm”",
+ exp:"Em 'tratamentos que têm por objetivo', o sujeito de 'têm' é 'que', que retoma 'tratamentos' (plural). O acento circunflexo marca a 3ª pessoa do plural de 'ter' e é obrigatório. Por isso o item é E.",
+ peg:"Acento obrigatório.",
+ inv:"'O acento circunflexo em têm é obrigatório, pois marca o plural, em concordância com tratamentos.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla).",
+ lembre:"tem (ele) · têm (eles)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 12",
+ real:1,
+ gab:"C",
+ txt:"No trecho “não só do enfermo, mas também de seus familiares em período de luto” (linhas 26 e 27), a expressão “não só... mas também” expressa uma adição.",
+ gat:"não só... mas também ... adição",
+ exp:"'Não só… mas também' é um par correlativo aditivo: soma o enfermo e os familiares como destinatários do cuidado. Por isso o item é C.",
+ peg:"C de conectivo.",
+ inv:"'A expressão não só… mas também expressa oposição.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 13",
+ real:1,
+ gab:"C",
+ txt:"O emprego do sinal indicativo de crase no “a” que antecede a palavra “pacientes” (linha 30) acarretaria incorreção gramatical ao trecho.",
+ gat:"crase ... “pacientes” ... incorreção",
+ exp:"Em 'qualidade de vida a pacientes', a palavra está no plural e sem artigo (sentido genérico). O acento grave exigiria a preposição 'a' + o artigo 'a'; como o artigo plural seria 'as', 'à pacientes' é erro. Por isso o item é C.",
+ peg:"C de crase proibida.",
+ inv:"'O emprego do acento grave antes de pacientes é obrigatório.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla).",
+ lembre:"'a' singular diante de palavra no plural = sem crase."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 14",
+ real:1,
+ gab:"E",
+ txt:"A oração “Para mitigar sintomas relacionados ao quadro clínico do paciente” (linhas 36 e 37) expressa a causa da ideia imediatamente a seguir.",
+ gat:"expressa a causa",
+ exp:"'Para mitigar sintomas…' é uma oração reduzida de infinitivo introduzida por 'para': expressa finalidade (o objetivo do cuidado paliativo), não causa. Por isso o item é E.",
+ peg:"Troca de relação lógica.",
+ inv:"'A oração Para mitigar sintomas relacionados ao quadro clínico do paciente expressa finalidade.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla)."},
+{n:"LP2",
+ src:"COREN-PR 2024 · Analista de TI (402) · item 15",
+ real:1,
+ gab:"E",
+ txt:"O pronome “cuja” (linha 40) poderia ser substituído no texto, mantendo-se seu sentido original e sua correção gramatical, por ao qual.",
+ gat:"cuja ... ao qual",
+ exp:"'Cuja' é relativo de posse: 'o enfermo, cuja autonomia… deve ser considerada' = a autonomia do enfermo. 'Ao qual' não expressa posse e ainda exigiria outra regência. A troca quebra sentido e correção. Por isso o item é E.",
+ peg:"Troca de pronome relativo.",
+ inv:"'O pronome cuja estabelece relação de posse entre enfermo e autonomia.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Gramática normativa (Bechara, Cegalla).",
+ lembre:"cujo/cuja = de quem (posse)."},
+];
+
+ITENS.forEach((it,i)=>{ const k=ITENS.slice(0,i+1).filter(x=>x.n===it.n).length; it.id=it.n+"-"+k; });
+
+const KEY="cofen-gaby-2026-12-19-redes-lp-v1";
+const PESO=1;
+const INTERFACE="classica";
+// MODO "prova" (meta.modo): sem correção item a item; correção, mini-aulas e cartões abrem só em "Entregar prova".
+// INICIO (meta.numero_inicial): número do primeiro item na folha, para a numeração contínua do simulado (P2 41, P3 81).
+const MODO="estudo";
+const INICIO=1;
+document.documentElement.dataset.interface=INTERFACE;
+if(INTERFACE==="numerica"){
+  document.getElementById("howto-choice").innerHTML=`<b>1. Escolha</b>${PESO}++ = C com certeza · ${PESO}+ = C com dúvida · ${PESO}-- = E com certeza · ${PESO}- = E com dúvida · 0 = branco.`;
+  document.getElementById("howto-confidence").innerHTML=MODO==="prova"?"<b>2. Revise</b>Até a entrega, você pode mudar a seleção quantas vezes quiser."
+    :"<b>2. Confirme</b>O botão &gt;&gt;&gt; confirma e abre a correção. Antes disso, você pode mudar a seleção.";
+}
+if(MODO==="prova") document.getElementById("howto-grade").innerHTML="<b>3. Entregue</b>Responda tudo e clique em <b>Entregar prova</b>, no topo. Só então abrem a correção, as mini-aulas e os cartões; itens sem resposta contam como branco.";
+// S.a[id] = {r, c, done, prev:[{r,c}]}: tentativa atual + anteriores (refação). S.f = filtro, S.nucs = núcleos marcados,
+// S.snap = ids da lista filtrada, congelada até a pessoa trocar o filtro (senão o item some ao ser corrigido).
+let S={a:{},mode:"block",f:"all",nucs:[],snap:null,showCode:false};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+if(S.showCode===undefined) S.showCode=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+// modo prova ainda não entregue (S.entregue fica salvo com as respostas)
+const provaAtiva=()=>MODO==="prova"&&!S.entregue;
+// número fixo de cada item na ordem "por núcleo", a partir de INICIO (usado no modo prova)
+const NUM={};
+(()=>{let k=INICIO-1; NUC.forEach(n=>ITENS.filter(i=>i.n===n.id).forEach(i=>{NUM[i.id]=++k;}));})();
+function applyCodeVisibility(){
+  const b=$("#m-code"); if(!b) return;
+  b.setAttribute("aria-pressed",String(!!S.showCode));
+  b.textContent=S.showCode?"Código: expandido":"Código: recolhido";
+  document.querySelectorAll("details.code-box").forEach(d=>{d.open=!!S.showCode;});
+}
+
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const nucOf=id=>NUC.find(n=>n.id===id);
+const pts=ok=>ok?PESO:-PESO;
+
+// tentativas corrigidas, da primeira à última
+function att(id){const st=S.a[id]||{}; const a=(st.prev||[]).slice(); if(st.done) a.push({r:st.r,c:st.c}); return a;}
+function cat(it,t){ if(!t) return "n"; if(t.r==="B") return "b"; const ok=t.r===it.gab; return ok?(t.c==="s"?"ss":"ds"):(t.c==="s"?"se":"de"); }
+const lastCat=it=>{const a=att(it.id); return cat(it,a[a.length-1]);};
+const res=(it,t)=>t.r==="B"?"branco":(t.r===it.gab?"acerto":"erro");
+const FILTROS=[["all","Todos"],["rev","Para revisar"],["se","Errei com certeza"],["de","Errei na dúvida"],["ds","Acertei na dúvida"],["b","Em branco"],["n","Não respondidos"]];
+const PRI={se:0,de:1,ds:2,b:3,ss:4,n:5};
+const inNuc=it=>!S.nucs.length||S.nucs.includes(it.n);
+const naFiltro=(it,f)=>f==="all"||(f==="rev"?["se","de","ds","b"].includes(lastCat(it)):lastCat(it)===f);
+
+function rankTable(){
+  $("#rank").innerHTML=NUC.map(n=>`<tr><td><b>${n.id}</b> ${n.t}</td><td>${n.ed}</td><td class="n">${n.provas}</td><td class="n">${n.itens}</td></tr>`).join("");
+}
+
+function codeBox(code, lang){
+  if(!code) return "";
+  const open=S.showCode?" open":"";
+  const lab=lang?` <span class="lang">${esc(lang)}</span>`:"";
+  return `<details class="code-box"${open}><summary>Trecho de código${lab}</summary><pre class="code"><code>${esc(code)}</code></pre></details>`;
+}
+// Código sempre no item (próprio ou herdado do núcleo), para o toggle existir antes de marcar C/E.
+// No modo "por núcleo", o cmd compartilhado fica só no cabeçalho do núcleo (sharedCmd).
+function itemCtx(it, opts={}){
+  const n=nucOf(it.n)||{};
+  let h="";
+  if(it.cmd) h+=`<p class="cmd">${esc(it.cmd)}</p>`;
+  else if(!opts.sharedCmd && n.cmd) h+=`<p class="cmd">${esc(n.cmd)}</p>`;
+  h+=codeBox(it.code||n.code||"", it.lang||n.lang||"");
+  return h;
+}
+function nucCtx(n){
+  if(!n.cmd) return "";
+  return `<div class="nuc-ctx" style="display:grid;gap:10px;margin:4px 0 8px"><p class="cmd">${esc(n.cmd)}</p></div>`;
+}
+function itemHTML(it,idx,opts={}){
+  const st=S.a[it.id]||{};
+  const done=!!st.done;
+  const prev=st.prev||[];
+  const cls=done?(st.r==="B"?"c-blank":(st.r===it.gab?"c-ok":"c-bad")):"";
+  const pr=(v)=>st.r===v?"true":"false";
+  const cf=(v)=>st.c===v?"true":"false";
+  const canGrade=st.r&&(st.r==="B"||st.c);
+  const sharedCmd=!!opts.sharedCmd;
+  let verdict="",res_="";
+  if(done){
+    const t=st.r==="B"?`<span class="tag blank">Em branco · 0</span>`:(st.r===it.gab?`<span class="tag ok">Acertou · +${PESO}</span>`:`<span class="tag bad">Errou · −${PESO}</span>`);
+    // a tentativa anterior só aparece depois de corrigir a atual, para não entregar o gabarito
+    const antes=prev.length?`<span class="before">Antes: ${prev.map(p=>({acerto:"acertou",erro:"errou",branco:"em branco"})[res(it,p)]+(p.c?` (${p.c==="s"?"certeza":"dúvida"})`:"")).join(" → ")}</span>`:"";
+    verdict=`<div class="verdict">${t}<span>Gabarito: <b>${it.gab==="C"?"Certo":"Errado"}</b></span>${st.c?`<span class="chip">${st.c==="s"?"com certeza":"na dúvida"}</span>`:""}${antes}</div>`;
+    res_=`<div class="res">
+      <div class="row"><span>Decide o item</span><div><mark class="gat ${st.r==="B"?"blank":(st.r===it.gab?"ok":"bad")}">${it.gat}</mark></div></div>
+      ${it.termos?`<div class="row"><span>O que é</span><div>${termosHTML(it.termos)}</div></div>`:""}
+      <div class="row"><span>Conceito</span><div>${it.exp}</div></div>
+      ${it.viz?`<div class="row"><span>Vizinho</span><div class="viz">${it.viz}</div></div>`:""}
+      ${it.passo?`<div class="row"><span>Passo a passo</span><div><ol class="passos">${it.passo.split(" | ").map(x=>`<li>${x}</li>`).join("")}</ol></div></div>`:""}
+      ${it.ex?`<div class="row"><span>Exemplo</span><div class="ex">${it.ex}</div></div>`:""}
+      ${it.quote?`<div class="row"><span>Texto do provedor</span><div class="quote">${it.quote}</div></div>`:""}
+      <div class="row"><span>Pegadinha</span><div>${it.peg}</div></div>
+      <div class="row"><span>Como inverte</span><div>${it.inv}</div></div>
+      ${it.lembre?`<div class="row"><span>Para lembrar</span><div class="lembre">${it.lembre}</div></div>`:""}
+      ${parHTML(it)}
+      ${it.nota?`<div class="note"><b>Atenção ao gabarito.</b> ${it.nota}</div>`:""}
+      <div class="row"><span>Fonte</span><div style="font-size:14px">${it.fonte}</div></div>
+    </div>`;
+  }
+  const tent=prev.length?`<span class="chip try">${prev.length+1}ª tentativa</span>`:"";
+  const ctx=itemCtx(it,{sharedCmd});
+  return `<article class="item ${cls}" id="it-${it.id}" data-shared-cmd="${sharedCmd?"1":"0"}">
+    <div class="item-top"><span class="num">${idx}</span><span class="chip">${it.n}</span><span class="chip ${it.real?"real":"var"}">${it.real?"Real":"Variação"}</span>${tent}<span>${it.real?it.src:it.src.replace("Variação inédita","Inédita")}</span></div>
+    ${ctx}
+    <p class="stmt">${esc(it.txt)}</p>
+    ${done?verdict:`<div class="sheet">
+      ${INTERFACE==="numerica"?`<div class="bubbles" role="group" aria-label="Resposta e confiança">
+        <button class="bub" data-id="${it.id}" data-r="C" data-c="s" aria-pressed="${st.r==="C"&&st.c==="s"}" aria-label="Certo, com certeza" title="Certo, com certeza">${PESO}++</button>
+        <button class="bub" data-id="${it.id}" data-r="C" data-c="d" aria-pressed="${st.r==="C"&&st.c==="d"}" aria-label="Certo, com dúvida" title="Certo, com dúvida">${PESO}+</button>
+        <button class="bub" data-id="${it.id}" data-r="E" data-c="s" aria-pressed="${st.r==="E"&&st.c==="s"}" aria-label="Errado, com certeza" title="Errado, com certeza">${PESO}--</button>
+        <button class="bub" data-id="${it.id}" data-r="E" data-c="d" aria-pressed="${st.r==="E"&&st.c==="d"}" aria-label="Errado, com dúvida" title="Errado, com dúvida">${PESO}-</button>
+        <button class="bub" data-id="${it.id}" data-r="B" aria-pressed="${pr("B")}" aria-label="Deixaria em branco" title="Deixaria em branco">0</button>
+      </div>
+      ${provaAtiva()?"":`<button class="btn primary" data-grade="${it.id}" aria-label="Confirmar resposta e abrir correção" title="Confirmar resposta e abrir correção" ${canGrade?"":"disabled"}>&gt;&gt;&gt;</button>`}`:`
+      <div class="bubbles" role="group" aria-label="Resposta">
+        <button class="bub" data-id="${it.id}" data-r="C" aria-pressed="${pr("C")}" aria-label="Certo">C</button>
+        <button class="bub" data-id="${it.id}" data-r="E" aria-pressed="${pr("E")}" aria-label="Errado">E</button>
+        <button class="bub blank" data-id="${it.id}" data-r="B" aria-pressed="${pr("B")}">Em branco</button>
+      </div>
+      <div class="conf" role="group" aria-label="Confiança" aria-disabled="${st.r==="B"?"true":"false"}">
+        <button data-id="${it.id}" data-c="s" aria-pressed="${cf("s")}">Tenho certeza</button>
+        <button data-id="${it.id}" data-c="d" aria-pressed="${cf("d")}">Estou em dúvida</button>
+      </div>
+      ${provaAtiva()?"":`<button class="btn primary" data-grade="${it.id}" ${canGrade?"":"disabled"}>Corrigir</button>`}`}
+    </div>`}
+    ${res_}
+  </article>`;
+}
+
+// Par mínimo: só aparece quando os DOIS itens já foram corrigidos, para não entregar o gabarito do outro.
+const parOf=it=>it.par||(ITENS.find(x=>x.par===it.id)||{}).id;
+function parHTML(it){
+  const pid=parOf(it); if(!pid) return "";
+  const o=ITENS.find(x=>x.id===pid); const so=S.a[pid];
+  if(!o||!so||!so.done) return "";
+  return `<div class="row"><span>Par mínimo</span><div>Item ${o.id} (${o.gab==="C"?"Certo":"Errado"}): “${esc(o.txt)}” · muda <mark>${o.gat}</mark></div></div>`;
+}
+
+function aulaHTML(n,dica){
+  if(!n.aula||provaAtiva()) return "";
+  return `<details class="aula"><summary>Entenda o assunto · ${n.id}${dica?` <span class="hint">(se ainda não estudou o tema, leia antes; se já estudou, responda primeiro para medir)</span>`:""}</summary><div>${n.aula}</div></details>`;
+}
+function cardHTML(n,comAula=true){
+  if(provaAtiva()) return "";
+  return `${comAula?aulaHTML(n,false):""}<details class="card"><summary>Cartão de revisão · ${n.id}</summary><div>
+    <ul>${n.card.map(c=>`<li>${c}</li>`).join("")}</ul>
+    <p><b>Como a banca inverte:</b> ${n.inv}</p></div></details>`;
+}
+
+function shuffled(){
+  // intercala por núcleo com ordem fixa (semente), para que a ordem não mude a cada visita
+  let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const a=ITENS.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// lista filtrada, em ordem de prioridade: errou com certeza, errou na dúvida, acertou na dúvida, branco
+function snapshot(){
+  if(S.f==="all"){S.snap=null;return;}
+  S.snap=ITENS.filter(it=>inNuc(it)&&naFiltro(it,S.f))
+    .sort((a,b)=>PRI[lastCat(a)]-PRI[lastCat(b)]||ITENS.indexOf(a)-ITENS.indexOf(b)).map(it=>it.id);
+}
+
+function render(){
+  if(provaAtiva()){S.mode="block";S.f="all";S.snap=null;S.nucs=[];}
+  const box=$("#items"); let h=""; let k=0;
+  if(S.f!=="all"&&S.snap){
+    const lista=S.snap.map(id=>ITENS.find(x=>x.id===id)).filter(Boolean);
+    const nome=FILTROS.find(f=>f[0]===S.f)[1];
+    h+=`<div class="flat-head"><div class="label">Revisão${S.nucs.length?" · "+S.nucs.join(", "):""}</div><h2>${nome}: ${lista.length} ${lista.length===1?"item":"itens"}</h2>
+      <p>${S.f==="rev"?"Ordem: primeiro os erros com certeza, depois os erros na dúvida, os acertos na dúvida e os brancos.":"Na ordem do material."} A lista fica fixa enquanto você revisa; clique de novo no filtro para atualizá-la.</p></div><section class="flat">`;
+    if(!lista.length) h+=`<p class="note">Nenhum item neste filtro.</p>`;
+    lista.forEach(it=>{k++;h+=itemHTML(it,k);});
+    const ns=NUC.filter(n=>lista.some(it=>it.n===n.id));
+    if(ns.length) h+=`<h3 style="margin-top:12px">Cartões de revisão</h3>`+ns.map(n=>cardHTML(n)).join("");
+    h+=`</section>`;
+  }else if(S.mode==="block"){
+    NUC.filter(n=>!S.nucs.length||S.nucs.includes(n.id)).forEach(n=>{
+      const sharedCmd=!!n.cmd;
+      h+=`<section class="nuc" id="${n.id}"><div class="nuc-head"><div class="label">${n.id} · edital ${n.ed}</div><h2>${n.t}</h2>
+        <div class="meta"><span>Aparece em <b>${n.provas}</b> provas</span><span><b>${n.itens}</b> itens no acervo</span></div></div>${aulaHTML(n,true)}${nucCtx(n)}`;
+      ITENS.filter(i=>i.n===n.id).forEach(it=>{k++;h+=itemHTML(it,MODO==="prova"?NUM[it.id]:k,{sharedCmd});});
+      h+=cardHTML(n,false)+`</section>`;
+    });
+  }else{
+    h+=`<section class="nuc"><div class="nuc-head"><div class="label">Modo intercalado</div><h2>Todos os núcleos misturados</h2>
+      <div class="meta"><span>Como na prova: o assunto muda a cada item. Use depois de passar uma vez por núcleo.</span></div></div>`;
+    shuffled().filter(inNuc).forEach(it=>{k++;h+=itemHTML(it,k);});
+    h+=`<h3 style="margin-top:12px">Cartões de revisão</h3>`+NUC.filter(n=>!S.nucs.length||S.nucs.includes(n.id)).map(n=>cardHTML(n)).join("")+`</section>`;
+  }
+  box.innerHTML=h;
+  const flat=S.f!=="all";
+  $("#m-block").setAttribute("aria-pressed",!flat&&S.mode==="block");
+  $("#m-mix").setAttribute("aria-pressed",!flat&&S.mode==="mix");
+  applyCodeVisibility();
+  stats();
+}
+
+function pills(){
+  const cnt={}; FILTROS.forEach(f=>cnt[f[0]]=ITENS.filter(it=>inNuc(it)&&naFiltro(it,f[0])).length);
+  $("#f-pills").innerHTML=FILTROS.map(([v,l])=>`<button class="pill${(v==="se"&&cnt.se)?" hot":""}" data-f="${v}" aria-pressed="${S.f===v}">${l} <b>${cnt[v]}</b></button>`).join("");
+  $("#n-pills").innerHTML=NUC.map(n=>{const e=ITENS.filter(it=>it.n===n.id&&["se","de"].includes(lastCat(it))).length;
+    return `<button class="pill" data-nuc="${n.id}" aria-pressed="${S.nucs.includes(n.id)}" title="${n.t.replace(/"/g,"&quot;")}">${n.id}${e?` <b>${e} erro${e>1?"s":""}</b>`:""}</button>`;}).join("");
+  const vis=S.snap||[]; const refaz=vis.filter(id=>S.a[id]&&S.a[id].done).length;
+  $("#redo-box").hidden=S.f==="all";
+  $("#redo").disabled=!refaz;
+  $("#redo").textContent=refaz?`Refazer ${refaz} ${refaz===1?"item":"itens"}`:"Nada para refazer";
+  const ind=$("#f-ind"); ind.textContent=S.f==="all"&&!S.nucs.length?"Revisar":`Filtro: ${FILTROS.find(f=>f[0]===S.f)[1]}${S.nucs.length?" · "+S.nucs.join(", "):""}`;
+}
+
+function termosHTML(t){
+  return `<dl class="termos">${String(t).split(" || ").map(x=>{const p=x.split(" :: ");return `<dt>${p[0]}</dt><dd>${p.slice(1).join(" :: ")}</dd>`;}).join("")}</dl>`;
+}
+function glossario(){
+  const box=document.getElementById("glossario"); if(!box) return;
+  const vistos=new Map();
+  ITENS.forEach(it=>{ if(!it.termos||!(S.a[it.id]&&S.a[it.id].done)) return;
+    String(it.termos).split(" || ").forEach(x=>{const p=x.split(" :: "); const k=p[0].replace(/<[^>]+>/g,"").trim().toLowerCase(); if(!vistos.has(k)) vistos.set(k,[p[0],p.slice(1).join(" :: ")]);});
+  });
+  const arr=[...vistos.values()].sort((a,b)=>a[0].replace(/<[^>]+>/g,"").localeCompare(b[0].replace(/<[^>]+>/g,""),"pt"));
+  box.hidden=!arr.length;
+  document.getElementById("glos-list").innerHTML=arr.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("");
+}
+function stats(){glossario();
+  // desempenho e calibração: só a PRIMEIRA tentativa de cada item
+  let done=0,net=0; const per={}; const cal={ss:0,se:0,ds:0,de:0}; const rf={up:0,still:0,keep:0,down:0};
+  NUC.forEach(n=>per[n.id]={c:0,e:0,b:0});
+  ITENS.forEach(it=>{const a=att(it.id); if(!a.length) return; done++;
+    const f=a[0];
+    if(f.r==="B") per[it.n].b++;
+    else{const ok=f.r===it.gab; net+=pts(ok); per[it.n][ok?"c":"e"]++; cal[(f.c==="s"?"s":"d")+(ok?"s":"e")]++;}
+    if(a.length>1){const r0=res(it,a[0])==="acerto", r1=res(it,a[a.length-1])==="acerto";
+      rf[r0?(r1?"keep":"down"):(r1?"up":"still")]++;}
+  });
+  const max=ITENS.length*PESO;
+  $("#s-done").textContent=done; $("#s-total").textContent=ITENS.length; $("#s-net").textContent=(net>0?"+":"")+net;
+  $("#s-max").textContent=`/ ${max}`;
+  $("#s-prog").style.width=(done/ITENS.length*100)+"%";
+  $("#sum-body").innerHTML=NUC.map(n=>{const p=per[n.id];const l=(p.c-p.e)*PESO;return `<tr><td><b>${n.id}</b> ${n.t}</td><td class="n">${p.c}</td><td class="n">${p.e}</td><td class="n">${p.b}</td><td class="n"><b>${l>0?"+":""}${l}</b></td></tr>`}).join("");
+  $("#k-ss").textContent=cal.ss; $("#k-se").textContent=cal.se; $("#k-ds").textContent=cal.ds; $("#k-de").textContent=cal.de;
+  const nr=rf.up+rf.still+rf.keep+rf.down; $("#redo-sum").hidden=!nr;
+  $("#r-up").textContent=rf.up; $("#r-still").textContent=rf.still; $("#r-keep").textContent=rf.keep; $("#r-down").textContent=rf.down;
+  const dt=cal.ds+cal.de;
+  let adv;
+  if(done<8) adv="Corrija pelo menos 8 itens para a recomendação sobre chutar ou deixar em branco.";
+  else if(dt<4) adv=`Poucos itens respondidos na dúvida (${dt}) para medir. Continue registrando a confiança.`;
+  else{const p=cal.ds/dt; const pct=Math.round(p*100);
+    adv=p>0.5?`Na dúvida você acertou ${pct}% (${cal.ds} de ${dt}). Acima de 50%, responder ainda dá saldo positivo, porque cada erro anula um acerto. Mesmo assim, revise esses núcleos.`
+      :`Na dúvida você acertou ${pct}% (${cal.ds} de ${dt}). Com 50% ou menos, chutar dá saldo zero ou negativo: nesses núcleos, deixe em branco até revisar.`;}
+  if(cal.se>0) adv+=` Você errou ${cal.se} item(ns) com certeza: são conceitos fixados errado, o ponto mais caro na prova. Revise esses primeiro (filtro "Errei com certeza").`;
+  $("#advice").textContent=adv;
+  $("#yaml").value=yaml();
+  pills();
+  provaUI();
+}
+
+function yaml(){
+  const d=new Date().toISOString().slice(0,10);
+  const conf=t=>t.r==="B"?"na":(t.c==="s"?"certeza":"duvida");
+  let y=`material: pessoal/gaby/simulados/gerados/2026-12-19_redes_lingua-portuguesa/caderno.html\npessoa: gaby\ncargo: tic\ndata: "${d}"\neixo: esp.tic.redes\nitens:\n`;
+  ITENS.forEach(it=>{const a=att(it.id); if(!a.length) return; const f=a[0];
+    y+=`  - id: ${it.id}\n    origem: "${it.real?it.src:"variacao_inedita"}"\n    resposta: ${f.r}\n    gabarito: ${it.gab}\n    confianca: ${conf(f)}\n    resultado: ${res(it,f)}\n    gatilho: "${it.gat.replace(/"/g,"'")}"\n`;
+    if(a.length>1){y+=`    refacao:\n`; a.slice(1).forEach(t=>{y+=`      - {resposta: ${t.r}, confianca: ${conf(t)}, resultado: ${res(it,t)}}\n`;});}
+  });
+  return y;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="entregar"){provaConfirm(true);return;}
+  if(b.id==="entregar-sim"){entregar();return;}
+  if(b.id==="entregar-nao"){provaConfirm(false);return;}
+  if(b.dataset.r){const id=b.dataset.id; S.a[id]=S.a[id]||{}; S.a[id].r=b.dataset.r; if(b.dataset.r==="B") delete S.a[id].c; else if(INTERFACE==="numerica"&&b.dataset.c) S.a[id].c=b.dataset.c; save(); rerenderItem(id);}
+  else if(b.dataset.c){const id=b.dataset.id; S.a[id]=S.a[id]||{}; S.a[id].c=b.dataset.c; save(); rerenderItem(id);}
+  else if(b.dataset.grade){const id=b.dataset.grade; S.a[id].done=true; save(); rerenderItem(id);
+    const pid=parOf(ITENS.find(x=>x.id===id)); if(pid&&S.a[pid]&&S.a[pid].done) rerenderItem(pid);
+    stats();}
+  else if(b.dataset.f){S.f=b.dataset.f; snapshot(); save(); render(); $("#items").scrollIntoView({block:"start"});}
+  else if(b.dataset.nuc){const n=b.dataset.nuc; S.nucs=S.nucs.includes(n)?S.nucs.filter(x=>x!==n):S.nucs.concat(n); snapshot(); save(); render();}
+});
+function rerenderItem(id){
+  const el=document.getElementById("it-"+id); if(!el) return;
+  const it=ITENS.find(x=>x.id===id);
+  const idx=el.querySelector(".num").textContent;
+  const sharedCmd=el.dataset.sharedCmd==="1";
+  el.outerHTML=itemHTML(it,idx,{sharedCmd});
+  applyCodeVisibility();
+  provaUI();
+}
+$("#m-block").onclick=()=>{S.mode="block";S.f="all";S.snap=null;save();render();};
+$("#m-mix").onclick=()=>{S.mode="mix";S.f="all";S.snap=null;save();render();};
+$("#m-code").onclick=()=>{
+  S.showCode=!S.showCode; save();
+  applyCodeVisibility();
+};
+$("#redo").onclick=()=>{
+  let n=0;
+  (S.snap||[]).forEach(id=>{const st=S.a[id]; if(!st||!st.done) return;
+    S.a[id]={prev:(st.prev||[]).concat({r:st.r,c:st.c})}; n++;});
+  save(); render();
+  const t=$("#redo-toast"); t.textContent=`${n} ${n===1?"item pronto":"itens prontos"} para refazer.`; t.hidden=false; setTimeout(()=>t.hidden=true,3000);
+  $("#items").scrollIntoView({block:"start"});
+};
+$("#copy").onclick=()=>{
+  const t=$("#yaml").value; const toast=$("#toast");
+  navigator.clipboard.writeText(t).then(()=>{toast.textContent="Resultado copiado.";toast.hidden=false;setTimeout(()=>toast.hidden=true,2500);})
+  .catch(()=>{const ta=$("#yaml");ta.focus();ta.select();toast.textContent="Texto selecionado: use Ctrl+C.";toast.hidden=false;});
+};
+// Baixar arquivo: só no artifact publicado com capabilities {downloads:true}; aberto do disco, o botão fica oculto.
+(async()=>{
+  try{
+    if(!window.claude||!claude.use) return;
+    const dl=await claude.use("downloads"); if(!dl) return;
+    const arq="pessoal/gaby/respostas/2026-12-19_redes_lingua-portuguesa.yaml".split("/").pop()+".txt";
+    const b=$("#dl"); b.hidden=false;
+    b.onclick=async()=>{
+      const toast=$("#toast"); b.disabled=true;
+      try{ await dl.save({filename:arq,data:yaml()}); toast.textContent="Arquivo pronto: "+arq; }
+      catch(e){ const c=e&&e.code;
+        toast.textContent=c==="declined"?"Download cancelado.":c==="rate_limited"?"Já há uma confirmação aberta.":"Download indisponível aqui: use Copiar resultado.";
+        if(c!=="declined"&&c!=="rate_limited") b.hidden=true; }
+      b.disabled=false; toast.hidden=false; setTimeout(()=>toast.hidden=true,3500);
+    };
+  }catch(e){}
+})();
+$("#reset").onclick=()=>{$("#confirm").hidden=false;};
+$("#reset-no").onclick=()=>{$("#confirm").hidden=true;};
+$("#reset-yes").onclick=()=>{S.a={};S.f="all";S.snap=null;S.entregue=false;PROVA_CONF=false;save();$("#confirm").hidden=true;render();};
+
+// ===== Modo prova =====
+// Antes da entrega: sem botão de corrigir, sem mini-aula e sem cartão; filtros e modo intercalado fechados.
+// "Entregar prova" confirma tudo de uma vez: sem resposta = branco; C/E sem confiança (interface clássica) = dúvida.
+let PROVA_CONF=false;
+function provaUI(){
+  const note=$("#prova-note"), btn=$("#entregar"); if(!note||!btn) return;
+  const ativa=provaAtiva();
+  $("#revisar").hidden=ativa; $("#f-ind").hidden=ativa; $("#m-mix").disabled=ativa;
+  if(MODO!=="prova"){note.hidden=true; btn.hidden=true; return;}
+  const tot=ITENS.length, resp=ITENS.filter(it=>S.a[it.id]&&S.a[it.id].r).length;
+  btn.hidden=!ativa; btn.textContent=`Entregar prova (${resp}/${tot})`;
+  note.hidden=false;
+  if(!ativa){
+    note.innerHTML=`<p><b>Prova entregue.</b> A correção, as mini-aulas e os cartões estão abertos. Placar, calibração e export usam as respostas da entrega; refações aparecem à parte.</p>`;
+    return;
+  }
+  let h=`<p><b>Modo prova.</b> Itens ${INICIO} a ${INICIO+tot-1}. Respondidos: <b>${resp}</b> de ${tot}. A correção, as mini-aulas e os cartões só abrem depois da entrega; até lá, dá para mudar qualquer resposta.</p>`;
+  if(PROVA_CONF){
+    const vazio=tot-resp;
+    const semConf=ITENS.filter(it=>{const st=S.a[it.id]; return st&&st.r&&st.r!=="B"&&!st.c;}).length;
+    h+=`<p>Entregar agora? ${vazio?`<b>${vazio}</b> ${vazio===1?"item sem resposta conta":"itens sem resposta contam"} como branco. `:""}${semConf?`<b>${semConf}</b> ${semConf===1?"item sem confiança marcada fica registrado":"itens sem confiança marcada ficam registrados"} como dúvida. `:""}Depois da entrega, as respostas não mudam.</p>
+      <div class="act"><button class="btn primary" id="entregar-sim">Confirmar entrega</button><button class="btn" id="entregar-nao">Continuar respondendo</button></div>`;
+  }
+  note.innerHTML=h;
+}
+function provaConfirm(on){
+  PROVA_CONF=on; provaUI();
+  if(on) $("#prova-note").scrollIntoView({block:"center"});
+}
+function entregar(){
+  ITENS.forEach(it=>{
+    const st=S.a[it.id]=S.a[it.id]||{}; if(st.done) return;
+    if(!st.r){st.r="B"; delete st.c;}
+    else if(st.r!=="B"&&!st.c) st.c="d";
+    st.done=true;
+  });
+  S.entregue=true; PROVA_CONF=false; save(); render();
+  $("#prova-note").scrollIntoView({block:"start"});
+}
+
+// ===== Teclado =====
+// ↓/j ↑/k: item seguinte/anterior · 1 2 3 4: C certeza, C dúvida, E certeza, E dúvida · 0: branco
+// Enter: confirma e abre a correção, sem sair do item · n: próximo não respondido · ?: atalhos · Esc: fecha o quadro.
+// Não age em campos de texto, com Ctrl/Alt/Meta, nem em item já corrigido (respostas não mudam depois de confirmar).
+let KB=null;
+const kbItems=()=>[...document.querySelectorAll("article.item")];
+const kbId=el=>el.id.slice(3);
+function kbMark(scroll){
+  document.querySelectorAll("article.item.kb-active").forEach(el=>el.classList.remove("kb-active"));
+  if(!KB) return; const el=document.getElementById("it-"+KB); if(!el){KB=null;return;}
+  el.classList.add("kb-active");
+  if(scroll){const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});}
+}
+function kbGo(el){ if(!el) return; KB=kbId(el); kbMark(true); }
+function kbStep(d){
+  const l=kbItems(); if(!l.length) return;
+  const i=l.findIndex(el=>kbId(el)===KB);
+  kbGo(i<0?l[d>0?0:l.length-1]:l[Math.min(l.length-1,Math.max(0,i+d))]);
+}
+function kbNextOpen(){
+  const l=kbItems(); if(!l.length) return;
+  const i=Math.max(-1,l.findIndex(el=>kbId(el)===KB));
+  const ord=l.slice(i+1).concat(l.slice(0,i+1));
+  // no modo prova, "não respondido" = ainda sem marcação (nada fica corrigido antes da entrega)
+  const el=ord.find(el=>{const st=S.a[kbId(el)]; return provaAtiva()?!(st&&st.r):!(st&&st.done);});
+  if(el) kbGo(el);
+}
+function kbHelp(show){
+  let box=document.getElementById("kb-help");
+  if(!box){
+    box=document.createElement("div"); box.id="kb-help"; box.className="kb-help"; box.hidden=true;
+    box.setAttribute("role","dialog"); box.setAttribute("aria-label","Atalhos de teclado");
+    const r1=INTERFACE==="numerica"?[`${PESO}++`,`${PESO}+`,`${PESO}--`,`${PESO}-`]:["C com certeza","C com dúvida","E com certeza","E com dúvida"];
+    box.innerHTML=`<h3>Atalhos de teclado</h3><table>
+      <tr><td><kbd>↓</kbd> <kbd>j</kbd></td><td>próximo item</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>k</kbd></td><td>item anterior</td></tr>
+      <tr><td><kbd>1</kbd></td><td>${r1[0]}</td></tr><tr><td><kbd>2</kbd></td><td>${r1[1]}</td></tr>
+      <tr><td><kbd>3</kbd></td><td>${r1[2]}</td></tr><tr><td><kbd>4</kbd></td><td>${r1[3]}</td></tr>
+      <tr><td><kbd>0</kbd></td><td>em branco</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>confirmar e abrir a correção (o item continua ativo)</td></tr>
+      <tr><td><kbd>n</kbd></td><td>ir ao próximo não respondido</td></tr>
+      <tr><td><kbd>?</kbd> <kbd>Esc</kbd></td><td>mostrar/ocultar este quadro</td></tr></table>`;
+    document.body.appendChild(box);
+  }
+  box.hidden=show===undefined?!box.hidden:!show;
+}
+const KB_R={"1":["C","s"],"2":["C","d"],"3":["E","s"],"4":["E","d"],"0":["B",null]};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing) return;
+  const t=e.target, tag=(t.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea"||tag==="select"||t.isContentEditable) return;
+  const k=e.key;
+  if(k==="?"){e.preventDefault(); kbHelp(); return;}
+  if(k==="Escape"){const b=document.getElementById("kb-help"); if(b&&!b.hidden){e.preventDefault(); kbHelp(false);} return;}
+  if(k==="ArrowDown"||k==="j"){e.preventDefault(); kbStep(1); return;}
+  if(k==="ArrowUp"||k==="k"){e.preventDefault(); kbStep(-1); return;}
+  if(k==="n"){e.preventDefault(); kbNextOpen(); return;}
+  if(KB_R[k]){
+    if(!KB||!document.getElementById("it-"+KB)) return;
+    const st=S.a[KB]=S.a[KB]||{}; if(st.done) return;
+    e.preventDefault();
+    const [r,c]=KB_R[k]; st.r=r; if(c) st.c=c; else delete st.c;
+    save(); rerenderItem(KB); kbMark(false); return;
+  }
+  if(k==="Enter"){
+    // Enter num botão ou link focado mantém o comportamento nativo (clicar nele)
+    if(tag==="button"||tag==="a"||tag==="summary") return;
+    if(!KB) return; const el=document.getElementById("it-"+KB); if(!el) return;
+    const g=el.querySelector("button[data-grade]");
+    if(!g||g.disabled) return;
+    e.preventDefault(); g.click(); kbMark(false);
+    const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const a=document.getElementById("it-"+KB); if(a) a.scrollIntoView({block:"start",behavior:rm?"auto":"smooth"});
+  }
+});
+// clique dentro de um item o torna ativo; depois de qualquer clique, refaz o destaque (o item pode ter sido redesenhado)
+document.addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("article.item"); if(el) KB=kbId(el);
+  setTimeout(()=>kbMark(false),0);
+});
+
+if(S.f!=="all"&&!S.snap) snapshot();
+rankTable(); render();
+</script>

@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<meta charset="utf-8">
+<title>23/12 · Engenharia de software + RLM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&display=swap">
+<style>
+/* Layout: folha de respostas Quadrix — coluna única de itens com bolhas C/E, barra de placar fixa no topo, resumo e calibração no fim */
+:root{
+  --bg:#F1F4F7; --surface:#FFFFFF; --sunk:#E7ECF1; --ink:#15202B; --muted:#596675; --line:#D3DBE3;
+  --accent:#2346C8; --accent-soft:#E3E9FB;
+  --ok:#1D7546; --ok-soft:#E1F2E8; --bad:#B0302B; --bad-soft:#F9E3E1; --warn:#8F5E00; --warn-soft:#FBF0D9;
+  --f-display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --f-body:"IBM Plex Sans","Segoe UI",Roboto,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0F141A; --surface:#161D26; --sunk:#1C2530; --ink:#E3E8EE; --muted:#97A3B0; --line:#2B3642;
+  --accent:#93A8FF; --accent-soft:#1F2A4D;
+  --ok:#62C690; --ok-soft:#173225; --bad:#F2817A; --bad-soft:#3A1E1D; --warn:#E3B354; --warn-soft:#352A12;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F141A; --surface:#161D26; --sunk:#1C2530; --ink:#E3E8EE; --muted:#97A3B0; --line:#2B3642;
+  --accent:#93A8FF; --accent-soft:#1F2A4D;
+  --ok:#62C690; --ok-soft:#173225; --bad:#F2817A; --bad-soft:#3A1E1D; --warn:#E3B354; --warn-soft:#352A12;
+  color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+.wrap{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--f-display);text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,5vw,40px);font-weight:800;letter-spacing:-.01em;line-height:1.1}
+h2{font-size:24px;font-weight:700;line-height:1.2}
+h3{font-size:17px;font-weight:700}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.92em}
+.label{font-family:var(--f-display);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+a{color:var(--accent)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,summary:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+/* topo */
+header.intro{display:grid;gap:14px;padding-block:36px 24px}
+header.intro .lede{color:var(--muted);max-width:62ch}
+.howto{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.howto div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:14px}
+.howto b{display:block;font-family:var(--f-display);font-size:13px;margin-bottom:2px}
+
+/* barra de placar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
+.bar .in{max-width:820px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.stat{display:flex;align-items:baseline;gap:6px;font-variant-numeric:tabular-nums}
+.stat strong{font-family:var(--f-display);font-size:20px}
+.prog{flex:1 1 140px;height:6px;border-radius:3px;background:var(--sunk);overflow:hidden;min-width:100px}
+.prog i{display:block;height:100%;background:var(--accent);width:0;transition:width .3s}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{background:transparent;border:0;padding:6px 10px;font-size:13px}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface)}
+.btn{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font-size:13px}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--surface);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+
+/* método */
+details.box{background:var(--surface);border:1px solid var(--line);border-radius:8px;margin-block:20px 0}
+details.box>summary{padding:14px 16px;font-family:var(--f-display);font-weight:700;cursor:pointer}
+details.box>.body{padding:0 16px 16px;display:grid;gap:12px;font-size:15px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:700}
+td.n{text-align:right}
+
+/* núcleo */
+section.nuc{margin-top:44px;display:grid;gap:14px}
+.nuc-head{display:grid;gap:6px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.nuc-head .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--muted)}
+.chip{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.chip.real{background:var(--accent-soft);color:var(--accent)}
+.chip.var{background:var(--warn-soft);color:var(--warn)}
+
+/* item */
+article.item{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:14px;min-width:0}
+article.item.c-ok{box-shadow:inset 4px 0 0 var(--ok)}
+article.item.c-bad{box-shadow:inset 4px 0 0 var(--bad)}
+article.item.c-blank{box-shadow:inset 4px 0 0 var(--muted)}
+.item-top{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:13px;color:var(--muted)}
+.item-top .num{font-family:var(--f-mono);font-weight:600;color:var(--ink)}
+.cmd{font-size:15px;line-height:1.5;color:var(--muted);margin:0}
+.code-box{border:1px solid var(--line);border-radius:8px;background:var(--sunk);overflow:hidden}
+.code-box>summary{list-style:none;cursor:pointer;padding:8px 12px;font:600 13px/1.3 var(--f-display);color:var(--accent);display:flex;align-items:center;gap:8px;user-select:none}
+.code-box>summary::-webkit-details-marker{display:none}
+.code-box>summary::before{content:"▸";font-size:11px;transition:transform .15s}
+.code-box[open]>summary::before{transform:rotate(90deg)}
+.code-box>summary .lang{font:600 11px/1 var(--f-mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.code{margin:0;padding:0 12px 12px;overflow-x:auto;font:13px/1.45 var(--f-mono);color:var(--ink);white-space:pre;border:0;background:transparent;border-radius:0}
+.code code{font:inherit;background:none;padding:0}
+.stmt{font-size:17px;line-height:1.6}
+.sheet{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center}
+.bubbles{display:flex;gap:8px;align-items:center}
+.bub{width:44px;height:44px;border-radius:50%;border:2px solid var(--ink);background:transparent;font-family:var(--f-display);font-weight:800;font-size:17px;display:grid;place-items:center}
+.bub[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+.bub.blank{width:auto;border-radius:22px;padding:0 14px;font-size:13px;font-weight:700}
+.conf{display:flex;gap:6px;flex-wrap:wrap}
+.conf button{border:1px solid var(--line);background:transparent;border-radius:6px;padding:6px 10px;font-size:13px}
+.conf button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);color:var(--accent);font-weight:600}
+.conf[aria-disabled="true"]{opacity:.4;pointer-events:none}
+.verdict{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;font-weight:600}
+.verdict .tag{padding:3px 10px;border-radius:6px;font-family:var(--f-display);font-size:14px}
+.tag.ok{background:var(--ok-soft);color:var(--ok)} .tag.bad{background:var(--bad-soft);color:var(--bad)} .tag.blank{background:var(--sunk);color:var(--muted)}
+.res{display:grid;gap:10px;border-top:1px dashed var(--line);padding-top:12px;font-size:15px}
+.res .row{display:grid;grid-template-columns:118px 1fr;gap:4px 12px}
+.res .row>span:first-child{font-family:var(--f-display);font-weight:700;font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.res .row>*{min-width:0}
+mark{background:var(--warn-soft);color:var(--ink);padding:0 2px;border-radius:2px}
+/* "Decide o item": verde se acertou, vermelho se errou, neutro se em branco */
+mark.gat{padding:1px 4px;border-radius:3px;font-weight:600}
+mark.gat.ok{background:var(--ok-soft);color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+mark.gat.bad{background:var(--bad-soft);color:var(--bad);box-shadow:inset 0 0 0 1px var(--bad)}
+mark.gat.blank{background:var(--sunk);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+/* Interface opcional: manter o modelo e suavizar somente o destaque decisivo. */
+:root[data-interface="numerica"] .bub{font-size:13px}
+:root[data-interface="numerica"] mark.gat.ok{
+  background:var(--ok-soft);background:color-mix(in srgb,var(--ok) 12%,var(--surface));
+  color:var(--ok);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 30%,var(--line))}
+:root[data-interface="numerica"] mark.gat.bad{
+  background:var(--bad-soft);background:color-mix(in srgb,var(--bad) 12%,var(--surface));
+  color:var(--bad);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--bad) 30%,var(--line))}
+.res ol.passos{margin:0;padding-left:20px;display:grid;gap:4px}
+.res .ex{background:var(--sunk);border-radius:6px;padding:8px 10px}
+/* resolução detalhada (opção individual resolucao-detalhada): termos do item e conceito vizinho */
+dl.termos{margin:0;display:grid;gap:6px}
+dl.termos dt{font-weight:700}
+dl.termos dd{margin:0 0 4px;color:var(--ink)}
+.res .viz{background:var(--sunk);border-radius:6px;padding:8px 10px}
+#glossario dl.termos{grid-template-columns:minmax(0,1fr)}
+.res .lembre{background:var(--accent-soft);color:var(--ink);border-radius:6px;padding:8px 10px;font-weight:600}
+details.aula{background:var(--accent-soft);border-radius:8px;margin:6px 0 4px}
+details.aula>summary{padding:12px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:15px;color:var(--accent)}
+details.aula>div{padding:0 14px 14px;display:grid;gap:10px;font-size:15px;line-height:1.6}
+details.aula table{border-collapse:collapse;font-size:14px;width:100%}
+details.aula th,details.aula td{border:1px solid var(--line);padding:4px 8px;text-align:left;vertical-align:top}
+details.aula .hint{font-size:13px;color:var(--muted);font-weight:400}
+.note{background:var(--warn-soft);color:var(--ink);border-radius:6px;padding:8px 10px;font-size:14px}
+.quote{border-left:3px solid var(--accent);padding-left:10px;font-style:italic;color:var(--ink)}
+@media (max-width:520px){.res .row{grid-template-columns:1fr}}
+
+/* cartão do núcleo */
+details.card{background:var(--sunk);border-radius:8px}
+details.card>summary{padding:12px 14px;cursor:pointer;font-family:var(--f-display);font-weight:700;font-size:15px}
+details.card>div{padding:0 14px 14px;display:grid;gap:8px;font-size:15px}
+details.card ul{margin:0;padding-left:18px;display:grid;gap:4px}
+
+/* revisão: filtros, núcleos e refação */
+section.review{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px;margin-top:20px;display:grid;gap:12px;scroll-margin-top:64px}
+.review .row2{display:grid;gap:6px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 11px;font-size:13px;display:inline-flex;gap:6px;align-items:baseline}
+.pill b{font-family:var(--f-mono);font-size:12px;font-weight:600;color:var(--muted)}
+.pill[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--surface)}
+.pill[aria-pressed="true"] b{color:var(--surface)}
+.pill.hot{border-color:var(--bad)}
+.pill:disabled{opacity:.4;cursor:not-allowed}
+.review .act{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:14px;color:var(--muted)}
+.chip.try{background:var(--accent-soft);color:var(--accent)}
+.before{font-size:14px;font-weight:400;color:var(--muted)}
+.flat-head{margin-top:36px;display:grid;gap:4px;padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.flat-head p{font-size:14px;color:var(--muted)}
+section.flat{display:grid;gap:14px;margin-top:14px}
+
+/* resumo */
+section.sum{margin-top:56px;display:grid;gap:16px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.cell{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px}
+.cell strong{font-family:var(--f-display);font-size:26px;display:block;font-variant-numeric:tabular-nums}
+.cell span{font-size:13px;color:var(--muted)}
+.cell.warn{border-color:var(--bad)}
+textarea{width:100%;min-height:140px;font-family:var(--f-mono);font-size:12px;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:10px}
+.toast{font-size:13px;color:var(--ok);font-weight:600}
+/* Teclado: item ativo e quadro de atalhos */
+.item.kb-active{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.kb-help{position:fixed;right:16px;bottom:16px;z-index:50;max-width:min(360px,calc(100vw - 32px));background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:14px 16px;box-shadow:0 8px 28px rgba(0,0,0,.25);font-size:14px}
+.kb-help h3{margin:0 0 8px;font-size:15px}
+.kb-help table{border-collapse:collapse;width:100%}
+.kb-help td{padding:3px 6px;vertical-align:top;border:0}
+kbd{font:600 12px/1 var(--f-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:2px 5px;background:var(--sunk)}
+/* Modo prova (meta.modo = "prova"): correção, mini-aulas e cartões só depois de "Entregar prova" */
+.prova-note{display:grid;gap:8px;margin-top:20px}
+.prova-note .act{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.prova-note[hidden],section.review[hidden]{display:none}
+@media (prefers-reduced-motion: reduce){*{transition:none!important}}
+</style>
+
+<div class="bar" role="region" aria-label="Placar">
+  <div class="in">
+    <div class="stat"><strong id="s-done">0</strong><span>/ <span id="s-total">0</span> corrigidos</span></div>
+    <div class="prog" aria-hidden="true"><i id="s-prog"></i></div>
+    <div class="stat"><span>Líquido (±1)</span><strong id="s-net">0</strong><span id="s-max" style="margin-left:4px"></span></div>
+    <button type="button" class="btn primary" id="entregar" hidden>Entregar prova</button>
+    <div class="seg" role="group" aria-label="Ordem dos itens">
+      <button id="m-block" aria-pressed="true">Por núcleo</button>
+      <button id="m-mix" aria-pressed="false">Intercalado</button>
+    </div>
+    <button type="button" class="btn" id="m-code" aria-pressed="true" title="Mostrar ou ocultar trechos de código">Código</button>
+    <a class="btn" href="#revisar" id="f-ind">Revisar</a>
+    <a class="btn" href="#resumo">Resumo</a>
+  </div>
+</div>
+
+<div class="wrap">
+  <header class="intro">
+    <div class="label">COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 23/12</div>
+    <h1>Engenharia de software (processos, requisitos e UML, testes, SOA/REST, Git e POO) + Raciocínio lógico (lógica, estatística, probabilidade, PA)</h1>
+    <p class="lede">44 itens em 11 núcleos: 41 reais do acervo e 3 variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.</p>
+    <div class="howto">
+      <div id="howto-choice"><b>1. Marque</b>C, E ou "deixaria em branco", como na folha.</div>
+      <div id="howto-confidence"><b>2. Diga a confiança</b>Certeza ou dúvida. Acerto na dúvida ainda é lacuna.</div>
+      <div id="howto-grade"><b>3. Corrija</b>Veja a palavra que decide o item, o conceito e como a banca inverte.</div>
+      <div><b>4. Exporte</b>No fim, baixe (ou copie) o resultado para <span class="mono">pessoal/gaby/respostas/</span>.</div>
+      <div><b>Teclado</b><kbd>?</kbd> mostra os atalhos: <kbd>↓</kbd>/<kbd>↑</kbd> navegam, <kbd>1</kbd>–<kbd>4</kbd> e <kbd>0</kbd> respondem, <kbd>Enter</kbd> confirma.</div>
+      <div><b>Código</b>Botão <b>Código</b> no topo mostra ou oculta todos os trechos. Em cada item, o cabeçalho do bloco abre/fecha só aquele trecho.</div>
+    </div>
+  </header>
+
+  <details class="box">
+    <summary>Como estes núcleos foram escolhidos e validados</summary>
+    <div class="body">
+<p><b>Edital.</b> Específicos: engenharia de software. Básicos: raciocínio lógico-matemático. Scrum fica para a P3 de 24/12.</p>
+<p><b>Fontes oficiais.</b> SWEBOK v4 (IEEE), programa oficial ISTQB CTFL 4.0, especificação UML 2.5.1 da OMG, Official Kanban Guide, dissertação de Fielding (REST, cap. 5) e documentação do Git e do GitLab.</p>
+<p><b>Calibração (perfil).</b> 41 reais Quadrix (CREFITO-17, CREF-11, CRMV-GO, CRP-SP, CRF-PR, COREN-PR, COFFITO) e 3 inéditos. Em RLM, blocos completos de enunciado próprio.</p>
+<div class="tbl"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class="n">Provas</th><th class="n">Itens no acervo</th></tr></thead><tbody id="rank"></tbody></table></div>
+    </div>
+  </details>
+
+  <section class="review" id="revisar" aria-labelledby="rev-t">
+    <div class="label" id="rev-t">Revisar</div>
+    <div class="row2">
+      <span style="font-size:14px;color:var(--muted)">Mostrar, pelo resultado da última tentativa:</span>
+      <div class="pills" id="f-pills" role="group" aria-label="Filtro por resultado"></div>
+    </div>
+    <div class="row2">
+      <span style="font-size:14px;color:var(--muted)">Núcleos (nenhum marcado = todos):</span>
+      <div class="pills" id="n-pills" role="group" aria-label="Filtro por núcleo"></div>
+    </div>
+    <div class="act" id="redo-box" hidden>
+      <button class="btn primary" id="redo">Refazer estes itens</button>
+      <span id="redo-txt">Os itens voltam sem resposta e sem resolução. A tentativa anterior fica guardada e entra no resumo.</span>
+      <span class="toast" id="redo-toast" hidden></span>
+    </div>
+  </section>
+
+  <section class="note prova-note" id="prova-note" hidden aria-live="polite"></section>
+
+  <main id="items"></main>
+
+  <section class="sum" id="glossario" hidden>
+    <div class="label">Glossário</div>
+    <h2>Termos dos itens que você já corrigiu</h2>
+    <p style="font-size:14px;color:var(--muted)">Cresce conforme você corrige: termos de itens ainda não respondidos não aparecem, para não entregar a resposta.</p>
+    <dl class="termos" id="glos-list"></dl>
+  </section>
+
+  <section class="sum" id="resumo">
+    <div class="label">Resumo da sessão</div>
+    <h2>Desempenho e calibração</h2>
+    <div class="tbl"><table>
+      <thead><tr><th>Núcleo</th><th class="n">Certos</th><th class="n">Errados</th><th class="n">Branco</th><th class="n">Líquido</th></tr></thead>
+      <tbody id="sum-body"></tbody>
+    </table></div>
+    <div>
+      <h3 style="margin-bottom:8px">Calibração da confiança</h3>
+      <div class="grid2">
+        <div class="cell"><strong id="k-ss">0</strong><span>Certeza e acertou: domínio</span></div>
+        <div class="cell warn"><strong id="k-se">0</strong><span>Certeza e errou: conceito errado fixado, revisar primeiro</span></div>
+        <div class="cell"><strong id="k-ds">0</strong><span>Dúvida e acertou: sorte ou intuição, ainda é lacuna</span></div>
+        <div class="cell"><strong id="k-de">0</strong><span>Dúvida e errou: lacuna conhecida</span></div>
+      </div>
+    </div>
+    <div id="redo-sum" hidden>
+      <h3 style="margin-bottom:8px">Refação</h3>
+      <div class="grid2">
+        <div class="cell"><strong id="r-up">0</strong><span>Errou ou deixou em branco antes e agora acertou</span></div>
+        <div class="cell warn"><strong id="r-still">0</strong><span>Continua errando ou em branco: revisar a resolução de novo</span></div>
+        <div class="cell"><strong id="r-keep">0</strong><span>Acertou antes e de novo (confirma o domínio se foi com certeza)</span></div>
+        <div class="cell warn"><strong id="r-down">0</strong><span>Acertou antes e agora errou: o acerto anterior era sorte</span></div>
+      </div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">Desempenho e calibração contam só a primeira tentativa de cada item, que é a medida honesta. As refações aparecem à parte.</p>
+    <p id="advice" class="note">Corrija alguns itens para ver a recomendação sobre chutar ou deixar em branco.</p>
+    <div style="display:grid;gap:8px">
+      <h3>Exportar resultado</h3>
+      <p style="font-size:14px;color:var(--muted)">Salve em <span class="mono">pessoal/gaby/respostas/2026-12-23_eng-software_rlm.yaml</span>. O download sai com <span class="mono">.txt</span> no fim (o navegador não aceita <span class="mono">.yaml</span>): tire na janela de salvar ou deixe que o Claude renomeia. A skill de diagnóstico de gaps usa esse arquivo para preencher <span class="mono">lacunas.yaml</span>.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+        <button class="btn primary" id="dl" hidden>Baixar arquivo</button>
+        <button class="btn primary" id="copy">Copiar resultado</button>
+        <button class="btn" id="reset">Recomeçar do zero</button>
+        <span class="toast" id="toast" hidden></span>
+      </div>
+      <div id="confirm" class="note" hidden>Isso apaga todas as respostas desta página. <button class="btn" id="reset-yes">Apagar respostas</button> <button class="btn" id="reset-no">Cancelar</button></div>
+      <textarea id="yaml" readonly aria-label="Resultado em YAML"></textarea>
+    </div>
+  </section>
+</div>
+
+<script>
+const NUC = [
+ {id:"E1",
+ t:"Processos: cascata e Kanban",
+ ed:"Específicos · Engenharia de software (processos)",
+ provas:2,
+ itens:5,
+ card:["Cascata: fases em sequência; mudança tardia de requisito custa caro.", "Kanban: visualizar o fluxo, limitar o WIP por coluna (expõe gargalo) e medir. CFD (diagrama de fluxo cumulativo) mostra gargalos e tendências."],
+ inv:"Dizem que, na cascata, mudar requisito no fim custa pouco, ou que o Kanban tem sprints e papéis obrigatórios.",
+ aula:"<p><b>Modelo em cascata</b>: requisitos → projeto → implementação → testes → implantação, cada fase depois da anterior. É previsível, mas descobrir um requisito errado na fase de testes obriga a refazer tudo para trás: o custo da mudança cresce ao longo do projeto.</p><p><b>Kanban</b> é um método de fluxo:</p><ol><li><b>Visualizar</b> o trabalho num quadro (colunas como A fazer, Fazendo, Feito; cada cartão é um item).</li><li><b>Limitar o WIP</b> (trabalho em andamento) por coluna: quando a coluna lota, ninguém puxa mais trabalho, e o gargalo fica visível.</li><li><b>Gerenciar e medir o fluxo</b>: lead time, vazão e o <b>CFD</b>, gráfico de faixas acumuladas por coluna, em que uma faixa que engorda indica gargalo.</li></ol><p>O Kanban não prescreve sprints nem papéis como os do Scrum.</p><p><b>Onde a banca pega:</b> 'impacto reduzido' de mudança tardia na cascata e confundir Kanban com Scrum.</p>"},
+ {id:"E2",
+ t:"Requisitos e UML",
+ ed:"Específicos · Engenharia de software (requisitos e modelagem)",
+ provas:3,
+ itens:5,
+ card:["Funcional: o que o sistema faz (emitir certidão). Não funcional: como, com qual qualidade e restrição (responder em 2 s, LGPD, disponibilidade).", "UML é linguagem de modelagem, não de programação. Caso de uso: serviços vistos pelos atores; atividades: fluxo de um processo."],
+ inv:"Trocam funcional por não funcional ou chamam a UML de linguagem de programação.",
+ aula:"<p><b>Requisitos</b> dizem o que construir:</p><table><thead><tr><th>Tipo</th><th>Pergunta</th><th>Exemplo no Cofen</th></tr></thead><tbody><tr><td><b>Funcional</b></td><td>O que o sistema faz?</td><td>Emitir certidão de regularidade</td></tr><tr><td><b>Não funcional</b></td><td>Como, com que qualidade e restrição?</td><td>Certidão gerada em até 3 s; acessível (eMAG); aderente à LGPD</td></tr></tbody></table><p><b>UML</b> (Unified Modeling Language, mantida pela OMG) é uma linguagem de <b>modelagem</b> visual: desenha o sistema, não o executa. Diagramas que mais caem:</p><ul><li><b>Casos de uso</b>: atores (profissional, fiscal) e os serviços que o sistema lhes oferece, sem mostrar como é implementado.</li><li><b>Atividades</b>: fluxo de controle de um processo, de atividade em atividade, com decisões e paralelismo (parecido com fluxograma).</li><li><b>Classes</b>: estrutura estática; <b>sequência</b>: troca de mensagens no tempo.</li></ul><p><b>Onde a banca pega:</b> 'UML é linguagem de programação' e requisito de desempenho chamado de funcional.</p>"},
+ {id:"E3",
+ t:"Testes de software",
+ ed:"Específicos · Engenharia de software (testes)",
+ provas:1,
+ itens:5,
+ card:["Caixa-preta: casos pela especificação, sem olhar o código. Caixa-branca: casos pela estrutura interna (caminhos, condições).", "Teste unitário isola a unidade e pode usar dublês (mocks, stubs). Early testing: testar desde o início barateia a correção."],
+ inv:"Dizem que teste unitário não pode usar mock, que caixa-preta exige ver o código ou que testar cedo encarece.",
+ aula:"<p>Dois jeitos de desenhar casos de teste:</p><table><thead><tr><th></th><th>Caixa-preta (funcional)</th><th>Caixa-branca (estrutural)</th></tr></thead><tbody><tr><td>Base</td><td>Especificação: entradas e saídas esperadas</td><td>Código: caminhos, decisões, laços</td></tr><tr><td>Técnicas</td><td>Partição de equivalência, valor-limite, tabela de decisão</td><td>Cobertura de comandos e de decisões</td></tr></tbody></table><p><b>Níveis</b>: unitário (a menor parte testável, como uma função), integração, sistema e aceitação. No <b>unitário</b>, é normal trocar o banco ou a API real por <b>dublês</b> (mock, stub, fake) para testar a unidade isolada.</p><p>Princípios do ISTQB: <b>testar cedo</b> (early testing) reduz custo, porque defeito achado no requisito é muito mais barato que defeito em produção; testes mostram a presença de defeitos, não a ausência; teste exaustivo é impossível.</p><p><b>Onde a banca pega:</b> 'não deve empregar dublês' e trocar caixa-preta por caixa-branca.</p>"},
+ {id:"E4",
+ t:"Arquitetura e integração: SOA, ESB e REST",
+ ed:"Específicos · Engenharia de software (arquitetura)",
+ provas:2,
+ itens:6,
+ card:["SOA: serviços fracamente acoplados e reutilizáveis. ESB: barramento que media, roteia e transforma mensagens (fim do ponto a ponto).", "REST: recursos por URI, métodos HTTP padrão (interface uniforme) e stateless: o servidor não guarda estado do cliente entre requisições."],
+ inv:"Dizem que o serviço deve ser acoplado ao cliente, que no ESB os serviços falam direto entre si ou que o REST guarda estado no servidor.",
+ aula:"<p><b>SOA</b> (arquitetura orientada a serviços) quebra os sistemas em serviços com contrato bem definido (por exemplo, 'consultar inscrição'), <b>fracamente acoplados</b> e <b>reutilizáveis</b> por várias aplicações.</p><p>Com muitos serviços, a ligação ponto a ponto vira um emaranhado. O <b>ESB</b> (Enterprise Service Bus) é o barramento no meio: recebe a mensagem, <b>roteia</b>, <b>transforma</b> formatos (XML ↔ JSON), converte protocolos e monitora.</p><p><b>REST</b> (Roy Fielding, 2000) é o estilo arquitetural das APIs web:</p><ul><li>cada recurso tem uma <b>URI</b> (<code>/profissionais/123</code>);</li><li><b>interface uniforme</b>: GET lê, POST cria, PUT substitui, DELETE apaga;</li><li><b>stateless</b>: cada requisição traz tudo o que é preciso; o servidor não guarda a sessão do cliente entre requisições.</li></ul><p><b>Onde a banca pega:</b> 'diretamente acoplado', 'ponto a ponto' no ESB e 'o servidor mantém o estado' no REST.</p>"},
+ {id:"E5",
+ t:"Git e orientação a objetos",
+ ed:"Específicos · Engenharia de software (versionamento e POO)",
+ provas:2,
+ itens:4,
+ card:["git commit grava no repositório local; git push envia ao remoto. GitLab: repositório + CI/CD + issues + permissões.", "Encapsulamento esconde a implementação. Herança: a filha herda da mãe. Polimorfismo: mesma chamada, comportamento diferente conforme o objeto."],
+ inv:"Dizem que o commit vai direto ao remoto ou chamam herança de polimorfismo.",
+ aula:"<p><b>Git</b> é distribuído: cada pessoa tem o repositório completo.</p><ol><li><code>git add</code>: põe a alteração na área de preparação;</li><li><code>git commit</code>: grava um ponto da história no repositório <b>local</b>;</li><li><code>git push</code>: envia os commits ao <b>remoto</b> (GitHub, GitLab); <code>git pull</code> traz.</li></ol><p>O <b>GitLab</b> junta repositórios Git, pipelines de CI/CD, issues e permissões por grupo e projeto.</p><p><b>Orientação a objetos</b>, os três pilares que a banca troca:</p><ul><li><b>Encapsulamento</b>: esconder os detalhes internos e expor só a interface (atributos privados, métodos públicos).</li><li><b>Herança</b>: a classe filha recebe atributos e métodos da classe mãe.</li><li><b>Polimorfismo</b>: a mesma mensagem (<code>calcularAnuidade()</code>) produz comportamentos diferentes conforme a classe do objeto, por exemplo pela sobrescrita.</li></ul><p><b>Onde a banca pega:</b> commit 'direto no remoto' e a definição de herança com o nome de polimorfismo.</p>"},
+ {id:"L1",
+ t:"RLM · Condicional: negação e equivalência",
+ ed:"Básicos · Raciocínio lógico",
+ provas:1,
+ itens:3,
+ cmd:"Acerca da proposição “Se a borboleta saiu do casulo, então a águia pousou no ninho”, julgue os itens a seguir.",
+ card:["P → Q só é falsa com P verdadeira e Q falsa.", "Negação de P → Q: P e não Q. Equivalente: não Q → não P (contrapositiva) e também não P ou Q."],
+ inv:"Negam o condicional com outro condicional ou com 'não P e Q'.",
+ aula:"<p>O condicional <b>Se P, então Q</b> é uma promessa: só é quebrada quando P acontece e Q não.</p><table><thead><tr><th>P</th><th>Q</th><th>P → Q</th></tr></thead><tbody><tr><td>V</td><td>V</td><td>V</td></tr><tr><td><b>V</b></td><td><b>F</b></td><td><b>F</b></td></tr><tr><td>F</td><td>V</td><td>V</td></tr><tr><td>F</td><td>F</td><td>V</td></tr></tbody></table><ul><li><b>Negação</b>: ~(P → Q) ≡ <b>P ∧ ~Q</b> ('mantém o primeiro E nega o segundo').</li><li><b>Equivalentes</b>: ~Q → ~P (contrapositiva: inverte e nega) e ~P ∨ Q.</li></ul><p><b>Onde a banca pega:</b> trocar a negação pela recíproca (Q → P) ou negar os dois lados.</p>"},
+ {id:"L2",
+ t:"RLM · Quantificadores e dedução",
+ ed:"Básicos · Raciocínio lógico",
+ provas:1,
+ itens:3,
+ cmd:"Admitindo-se a veracidade das proposições “Todo advogado é doutor”, “Paula é advogada” e “Felipe é doutor”, julgue os itens de 28 a 30.",
+ card:["'Todo A é D' + 'x é A' ⇒ x é D. 'Todo A é D' + 'y é D' não diz nada sobre y ser A.", "Disjunção com uma parte verdadeira é verdadeira; condicional com consequente verdadeiro é verdadeiro."],
+ inv:"Concluem que quem é D é A (falácia do consequente).",
+ aula:"<p>Desenhe: o conjunto dos <b>advogados</b> dentro do conjunto dos <b>doutores</b>.</p><ul><li>Quem está no círculo de dentro está no de fora: se Paula é advogada, Paula é doutora.</li><li>Quem está no de fora pode ou não estar no de dentro: Felipe ser doutor <b>não</b> permite concluir se é advogado.</li></ul><p>Depois, use as tabelas-verdade:</p><ul><li><b>P ∨ Q</b> é verdadeira se ao menos uma parte for verdadeira.</li><li><b>P → Q</b> com Q verdadeira é sempre verdadeira, seja qual for P.</li><li>'Todo A é D' equivale a 'se é A, então é D', e à contrapositiva 'se não é D, então não é A'.</li></ul><p><b>Onde a banca pega:</b> pedir 'necessariamente verdadeira' quando depende de algo indeterminado, ou dizer 'não necessariamente' quando a tabela garante.</p>"},
+ {id:"L3",
+ t:"RLM · Verdade e mentira",
+ ed:"Básicos · Raciocínio lógico",
+ provas:1,
+ itens:3,
+ cmd:"Amanda, Bárbara e Carolina são três irmãs. Sabe-se que cada uma delas sempre diz a verdade ou sempre mente. Em certa ocasião, Amanda afirmou que Bárbara estava mentindo. Em seguida, Bárbara disse que Carolina estava mentindo. Por fim, Carolina afirmou que Amanda e Bárbara estavam mentindo. Com base nessa situação hipotética, julgue os itens a seguir.",
+ card:["Suponha que uma pessoa fala a verdade e siga as consequências; se der contradição, ela mente.", "Quem diz 'X está mentindo' tem sempre tipo oposto ao de X."],
+ inv:"—",
+ aula:"<p>Em problemas de 'sempre diz a verdade ou sempre mente', <b>teste hipóteses</b>:</p><ol><li>Escolha a pessoa com mais ligações e suponha que ela fala a verdade.</li><li>Tudo o que ela diz passa a ser verdade; o que um mentiroso diz passa a ser falso.</li><li>Se aparecer contradição, a hipótese cai: ela mente. Refaça a partir daí.</li></ol><p>Atalho: se A diz 'B mente', A e B são de tipos <b>opostos</b> (se A é honesto, B mente; se A mente, B é honesto).</p><p>Atenção à frase com <b>'e'</b>: 'A e B mentem' só é verdadeira se os dois mentem; basta um honesto para ela ser falsa.</p><p><b>Onde a banca pega:</b> no 'e' de quem acusa dois ao mesmo tempo.</p>"},
+ {id:"L4",
+ t:"RLM · Estatística descritiva",
+ ed:"Básicos · Raciocínio lógico (estatística)",
+ provas:1,
+ itens:4,
+ cmd:"Gael registrou, ao longo de 12 dias, quantas jujubas comeu por dia. As anotações (em jujubas/dia) foram: 6; 5; 7; 4; 2; 6; 5; 3; 7; 6; 5; e 4. Com base nessa situação hipotética e acerca dos dados apresentados, julgue os itens a seguir.",
+ card:["Média = soma ÷ quantidade. Mediana: ordene; com n par, média dos dois do meio.", "Moda: valor(es) mais frequente(s); pode haver mais de uma (bimodal). Amplitude = maior − menor."],
+ inv:"Dizem que um conjunto bimodal 'não tem moda' ou somam 1 à amplitude.",
+ aula:"<p>Quatro medidas, sempre na mesma ordem de trabalho:</p><ol><li><b>Ordene</b> os dados (quase tudo depende disso).</li><li><b>Média</b>: some tudo e divida pela quantidade.</li><li><b>Mediana</b>: o valor do meio. Com quantidade <b>par</b>, é a média dos dois centrais (com 12 dados, o 6º e o 7º).</li><li><b>Moda</b>: o valor que mais se repete. Se dois empatam no topo, o conjunto é <b>bimodal</b>; ele tem moda, só que duas. Sem moda (amodal) é quando nenhum valor se repete mais que os outros.</li><li><b>Amplitude</b>: maior valor menos o menor.</li></ol><p><b>Onde a banca pega:</b> conjunto bimodal tratado como 'sem moda' e mediana com n par.</p>"},
+ {id:"L5",
+ t:"RLM · Probabilidade de eventos independentes",
+ ed:"Básicos · Raciocínio lógico (probabilidade)",
+ provas:1,
+ itens:3,
+ cmd:"Marcelo é chapeiro iniciante. Em cada hambúrguer preparado, a probabilidade de ele queimar o hambúrguer é de 20%, e os resultados podem ser considerados independentes de um hambúrguer para outro. Com base nessas informações, julgue os itens seguintes.",
+ card:["Independentes: multiplique. 'Exatamente um' em dois: p(1−p) × 2 (duas ordens).", "'Pelo menos um' = 1 − P(nenhum)."],
+ inv:"Esquecem de multiplicar pelas ordens possíveis ou somam probabilidades em vez de usar o complementar.",
+ aula:"<p>Eventos <b>independentes</b>: o resultado de um não muda o do outro, então as probabilidades se <b>multiplicam</b>.</p><p>Com p = probabilidade de 'sucesso' em cada tentativa:</p><ul><li><b>Todos</b> em n tentativas: pⁿ.</li><li><b>Exatamente um</b> em duas: há duas ordens (sim-não e não-sim), então 2 × p × (1 − p).</li><li><b>Pelo menos um</b> em n: é mais fácil calcular o contrário: 1 − (1 − p)ⁿ.</li></ul><p>Exemplo: impressora que falha em 10% das impressões. Duas falhas seguidas: 0,1 × 0,1 = 1%. Ao menos uma falha em duas: 1 − 0,9² = 19%.</p><p><b>Onde a banca pega:</b> 'exatamente um' sem multiplicar pelas ordens.</p>"},
+ {id:"L6",
+ t:"RLM · Progressão aritmética",
+ ed:"Básicos · Raciocínio lógico (sequências)",
+ provas:1,
+ itens:3,
+ cmd:"Paula, que é advogada, está estudando um Vade Mecum com 2.616 páginas. Como costuma grifar todas as páginas que lê, ela registrou a quantidade de páginas grifadas por dia. No primeiro dia, grifou 63 páginas e, em cada dia seguinte, grifou 4 páginas a mais do que no dia anterior. Com base nessa situação hipotética e no padrão mantido até a conclusão da leitura do livro, julgue os itens a seguir.",
+ card:["Termo geral: aₙ = a₁ + (n − 1)·r.", "Soma: Sₙ = n·(a₁ + aₙ)/2."],
+ inv:"Usam n em vez de n − 1 no termo geral.",
+ aula:"<p>Na <b>progressão aritmética (PA)</b>, cada termo é o anterior mais uma razão fixa r.</p><ul><li><b>Termo geral</b>: aₙ = a₁ + (n − 1)·r. O '−1' é porque o primeiro termo ainda não recebeu nenhuma razão.</li><li><b>Soma dos n primeiros</b>: Sₙ = n · (a₁ + aₙ) / 2 (o primeiro mais o último, vezes a quantidade, dividido por 2).</li></ul><p>Exemplo: um servidor atende 10 pessoas no 1º dia e 2 a mais a cada dia. No 5º dia: 10 + 4·2 = 18. Nos 5 dias: 5·(10 + 18)/2 = 70.</p><p><b>Onde a banca pega:</b> errar o termo (usar n·r) e, com isso, a soma.</p>"},
+];
+const ITENS = [
+{n:"E1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 96",
+ real:1,
+ gab:"E",
+ txt:"No modelo em cascata, alterações relevantes de requisitos tendem a produzir impacto reduzido quando identificadas em fases avançadas, em razão da previsibilidade e da flexibilidade inerentes ao processo.",
+ gat:"impacto reduzido quando identificadas em fases avançadas",
+ exp:"Na cascata, cada fase parte do resultado da anterior. Um requisito que muda na fase de testes obriga a refazer requisitos, projeto e código: o impacto é grande, não reduzido. A previsibilidade da cascata vem justamente de congelar os requisitos cedo. Por isso o item é E.",
+ peg:"Inversão de efeito.",
+ inv:"'No modelo em cascata, mudanças de requisitos identificadas em fases avançadas tendem a gerar alto custo de retrabalho.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.computer.org/education/bodies-of-knowledge/software-engineering\">SWEBOK v4 (IEEE Computer Society)</a> (Software Engineering Process)."},
+{n:"E1",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 97",
+ real:1,
+ gab:"C",
+ txt:"No método Kanban, a limitação do trabalho em andamento (WIP) constitui mecanismo central para evidenciar gargalos e favorecer a melhoria do fluxo de trabalho.",
+ gat:"limitação do trabalho em andamento (WIP)",
+ exp:"Limitar o WIP é o mecanismo central do Kanban: com um teto por coluna, o trabalho que se acumula antes de uma etapa mostra onde está o gargalo, e a equipe termina antes de começar mais. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'No Kanban, o limite de WIP é opcional e não influencia a identificação de gargalos.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://kanban.university/kanban-guide/\">The Official Kanban Guide (Kanban University)</a>."},
+{n:"E1",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 96",
+ real:1,
+ gab:"C",
+ txt:"No método Kanban, os cartões representam tarefas, e seu movimento pelo quadro limita o WIP (work in progress), sendo possível definir limites por coluna para evitar sobrecarga da equipe.",
+ gat:"limites por coluna",
+ exp:"No quadro Kanban, cada cartão é um item de trabalho e se move pelas colunas conforme avança. Os limites de WIP são definidos por coluna (por exemplo, no máximo 3 em 'Em análise'), o que evita sobrecarga. Por isso o item é C.",
+ peg:"C de aplicação.",
+ inv:"'No Kanban, o limite de WIP é único para o quadro todo, não podendo ser definido por coluna.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://kanban.university/kanban-guide/\">The Official Kanban Guide (Kanban University)</a>."},
+{n:"E1",
+ src:"Variação inédita",
+ real:0,
+ gab:"E",
+ txt:"O método Kanban exige a organização do trabalho em sprints de duração fixa e a definição dos papéis de Product Owner e Scrum Master.",
+ gat:"exige ... sprints de duração fixa e ... papéis",
+ exp:"Sprints de duração fixa, Product Owner e Scrum Master são do Scrum. O Kanban é um método de fluxo contínuo: não prescreve iterações nem papéis, e pode ser aplicado sobre o processo que a equipe já tem. Por isso o item é E.",
+ peg:"Troca de método vizinho (Kanban × Scrum).",
+ inv:"'O Kanban trabalha com fluxo contínuo e não prescreve sprints nem papéis específicos.' (C)",
+ fonte:"<a href=\"https://kanban.university/kanban-guide/\">The Official Kanban Guide (Kanban University)</a>."},
+{n:"E1",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 97",
+ real:1,
+ gab:"C",
+ txt:"Em Kanban, o CFD (Cumulative Flow Diagram) é utilizado para visualizar o fluxo de trabalho ao longo do tempo, permitindo identificar gargalos e tendências de desempenho da equipe.",
+ gat:"CFD (Cumulative Flow Diagram)",
+ exp:"O CFD mostra, ao longo do tempo, quantos itens estão acumulados em cada etapa do quadro. Uma faixa que engorda indica gargalo; a inclinação mostra a vazão. Por isso o item é C.",
+ peg:"C de ferramenta.",
+ inv:"'O CFD é usado no Kanban apenas para registrar o desempenho individual de cada membro.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://kanban.university/kanban-guide/\">The Official Kanban Guide (Kanban University)</a>."},
+{n:"E2",
+ src:"CREF-11 2026 · Analista de Suporte em TI (407) · item 97",
+ real:1,
+ gab:"C",
+ txt:"Na engenharia de requisitos, os requisitos funcionais descrevem as ações, os comportamentos e os serviços específicos que um sistema deve executar, enquanto os requisitos não funcionais definem as propriedades, os critérios de qualidade e as restrições de operação do sistema.",
+ gat:"requisitos funcionais descrevem as ações",
+ exp:"Requisito funcional diz o que o sistema faz (serviços, comportamentos). Requisito não funcional diz como: qualidade (desempenho, segurança, usabilidade) e restrições de operação. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'Requisitos funcionais definem critérios de qualidade, como tempo de resposta e disponibilidade.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.computer.org/education/bodies-of-knowledge/software-engineering\">SWEBOK v4 (IEEE Computer Society)</a> (Software Requirements)."},
+{n:"E2",
+ src:"COREN-PR 2024 · Analista de TI · item 86",
+ real:1,
+ gab:"E",
+ txt:"UML é uma linguagem de programação orientada a objetos utilizada para implementar sistemas de software.",
+ gat:"linguagem de programação",
+ exp:"A UML é uma linguagem de modelagem visual, padronizada pela OMG, para especificar, visualizar e documentar sistemas. Não é linguagem de programação: não se implementa sistema em UML. Por isso o item é E.",
+ peg:"Troca de natureza.",
+ inv:"'A UML é uma linguagem de modelagem utilizada para especificar, visualizar e documentar sistemas.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.omg.org/spec/UML/\">OMG, especificação UML 2.5.1</a>.",
+ lembre:"UML desenha; Java, Python e C# implementam."},
+{n:"E2",
+ src:"COREN-PR 2024 · Analista de TI · item 87",
+ real:1,
+ gab:"C",
+ txt:"O diagrama de atividades é utilizado para modelar o fluxo de atividades ou os processos de negócios, mostrando o fluxo de controle de uma atividade para outra.",
+ gat:"diagrama de atividades ... fluxo de controle",
+ exp:"O diagrama de atividades modela o fluxo de um processo, de atividade em atividade, com decisões, junções e paralelismo. Serve tanto para processos de negócio quanto para a lógica de uma operação. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'O diagrama de atividades representa a estrutura estática de classes e seus atributos.' (E — isso é o diagrama de classes)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.omg.org/spec/UML/\">OMG, especificação UML 2.5.1</a>."},
+{n:"E2",
+ src:"Variação inédita",
+ real:0,
+ gab:"E",
+ txt:"A exigência de que o sistema de emissão de certidões do Cofen responda às consultas em, no máximo, três segundos constitui requisito funcional.",
+ gat:"responda ... em, no máximo, três segundos ... requisito funcional",
+ exp:"Emitir certidão é o que o sistema faz: requisito funcional. Responder em até três segundos é como ele deve fazer: critério de desempenho, que é requisito não funcional. Por isso o item é E.",
+ peg:"Troca de conceito vizinho.",
+ inv:"'O tempo máximo de resposta de três segundos é requisito não funcional de desempenho.' (C)",
+ fonte:"<a href=\"https://www.computer.org/education/bodies-of-knowledge/software-engineering\">SWEBOK v4 (IEEE Computer Society)</a> (Software Requirements)."},
+{n:"E2",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 99",
+ real:1,
+ gab:"C",
+ txt:"Na modelagem de um portal de agendamento, o diagrama de casos de uso é adequado para representar, sob a ótica de atores externos, os serviços oferecidos pelo sistema, sem explicitar a lógica interna de implementação.",
+ gat:"diagrama de casos de uso ... ótica de atores externos",
+ exp:"O diagrama de casos de uso mostra os atores (pessoas ou sistemas externos) e os serviços que o sistema oferece a eles, sem detalhar como são implementados. Num portal de agendamento: paciente → agendar consulta, cancelar consulta. Por isso o item é C.",
+ peg:"C de aplicação.",
+ inv:"'O diagrama de casos de uso detalha a lógica interna de implementação de cada serviço.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.omg.org/spec/UML/\">OMG, especificação UML 2.5.1</a>."},
+{n:"E3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 98",
+ real:1,
+ gab:"C",
+ txt:"Nos testes de caixa-preta, a elaboração de casos de teste pode basear-se na especificação funcional esperada do sistema, independentemente do conhecimento da estrutura interna do código.",
+ gat:"caixa-preta ... especificação funcional",
+ exp:"No teste de caixa-preta, os casos saem da especificação (entradas e saídas esperadas), sem olhar o código. Técnicas típicas: partição de equivalência e valor-limite. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'No teste de caixa-preta, os casos de teste são derivados da estrutura interna do código.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/\">ISTQB CTFL 4.0 (programa oficial)</a> (técnicas caixa-preta)."},
+{n:"E3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 100",
+ real:1,
+ gab:"E",
+ txt:"Um teste unitário, por avaliar a menor unidade testável de software, não deve empregar objetos simulados ou dublês de teste para isolar dependências externas, sob pena de descaracterizar a sua natureza.",
+ gat:"não deve empregar objetos simulados ou dublês",
+ exp:"Isolar a unidade é justamente o que pede o teste unitário, e os dublês (mocks, stubs, fakes) são a forma usual de substituir banco, rede ou outras classes. Usá-los não descaracteriza o teste; é boa prática. Por isso o item é E.",
+ peg:"Inversão de boa prática.",
+ inv:"'Em testes unitários, dublês de teste podem ser usados para isolar a unidade de suas dependências externas.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/\">ISTQB CTFL 4.0 (programa oficial)</a>.",
+ lembre:"Unitário = unidade isolada; mock é o isolante."},
+{n:"E3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 101",
+ real:1,
+ gab:"C",
+ txt:"Nos testes de caixa-branca, os casos de teste são elaborados com base no conhecimento da estrutura interna e da lógica de implementação do componente avaliado.",
+ gat:"caixa-branca ... estrutura interna",
+ exp:"No teste de caixa-branca (estrutural), os casos são desenhados a partir do código: caminhos, decisões e condições, medindo a cobertura de comandos e de decisões. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'No teste de caixa-branca, o testador ignora a lógica interna do componente.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/\">ISTQB CTFL 4.0 (programa oficial)</a> (técnicas caixa-branca)."},
+{n:"E3",
+ src:"Variação inédita",
+ real:0,
+ gab:"E",
+ txt:"Pelo princípio dos testes exaustivos, adotado pelo ISTQB, um conjunto de testes bem planejado é capaz de demonstrar a ausência de defeitos no software.",
+ gat:"demonstrar a ausência de defeitos",
+ exp:"O ISTQB afirma o contrário em dois princípios: testes mostram a presença de defeitos, não a ausência; e teste exaustivo é impossível, salvo em casos triviais. Por isso se prioriza por risco. Por isso o item é E.",
+ peg:"Inversão de princípio.",
+ inv:"'Segundo o ISTQB, testes mostram a presença de defeitos, mas não provam a sua ausência.' (C)",
+ fonte:"<a href=\"https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/\">ISTQB CTFL 4.0 (programa oficial)</a> (sete princípios de teste)."},
+{n:"E3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 102",
+ real:1,
+ gab:"C",
+ txt:"De acordo com o princípio do early testing, o planejamento das atividades de teste deve ter início nas fases iniciais do desenvolvimento, o que tende a reduzir o custo e o esforço de correção de defeitos.",
+ gat:"early testing ... fases iniciais",
+ exp:"Pelo princípio do teste antecipado, as atividades de teste começam cedo, já na revisão de requisitos. Defeito encontrado no requisito custa muito menos para corrigir que o mesmo defeito em produção. Por isso o item é C.",
+ peg:"C de princípio.",
+ inv:"'Pelo early testing, o planejamento de testes começa apenas após a conclusão do código.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/\">ISTQB CTFL 4.0 (programa oficial)</a> (sete princípios de teste)."},
+{n:"E4",
+ src:"CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 116",
+ real:1,
+ gab:"E",
+ txt:"Na SOA, cada serviço deve estar diretamente acoplado à sua respectiva aplicação cliente para reduzir a complexidade da arquitetura.",
+ gat:"diretamente acoplado",
+ exp:"A SOA busca o oposto: serviços fracamente acoplados, com contrato definido, que várias aplicações podem reutilizar. Acoplar o serviço a um cliente aumenta a dependência e reduz o reúso. Por isso o item é E.",
+ peg:"Inversão de princípio.",
+ inv:"'Na SOA, os serviços são fracamente acoplados aos clientes que os consomem.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; The Open Group, SOA Source Book."},
+{n:"E4",
+ src:"CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 117",
+ real:1,
+ gab:"C",
+ txt:"Na arquitetura orientada a serviços (SOA), os serviços são projetados para serem fracamente acoplados e reutilizáveis, permitindo a integração entre diferentes aplicações e plataformas.",
+ gat:"fracamente acoplados e reutilizáveis",
+ exp:"Baixo acoplamento e reúso são princípios centrais da SOA: o serviço expõe um contrato e pode ser consumido por sistemas e plataformas diferentes. Por isso o item é C.",
+ peg:"C de princípio.",
+ inv:"'Na SOA, os serviços são projetados para uso exclusivo de uma aplicação.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; The Open Group, SOA Source Book."},
+{n:"E4",
+ src:"CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 118",
+ real:1,
+ gab:"C",
+ txt:"Um ESB atua como mediador entre serviços em uma arquitetura SOA, possibilitando roteamento, transformação de mensagens e integração com diferentes protocolos.",
+ gat:"ESB atua como mediador ... roteamento, transformação",
+ exp:"O ESB fica entre os serviços: recebe mensagens, decide o destino (roteamento), converte formatos e protocolos e integra sistemas heterogêneos. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'O ESB apenas armazena as mensagens, sem roteá-las ou transformá-las.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; The Open Group, SOA Source Book."},
+{n:"E4",
+ src:"CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 119",
+ real:1,
+ gab:"E",
+ txt:"Em uma arquitetura com ESB, os serviços comunicam-se diretamente entre si de forma ponto a ponto, o que garante maior desempenho e simplicidade no controle de mensagens.",
+ gat:"comunicam-se diretamente entre si de forma ponto a ponto",
+ exp:"O ESB existe justamente para acabar com a teia de ligações ponto a ponto: os serviços falam com o barramento, que media a comunicação. Por isso o item é E.",
+ peg:"Inversão de finalidade.",
+ inv:"'Em uma arquitetura com ESB, os serviços se comunicam por meio do barramento, que media as mensagens.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; The Open Group, SOA Source Book."},
+{n:"E4",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 98",
+ real:1,
+ gab:"C",
+ txt:"RESTful segue o princípio de uniform interface, no qual os recursos são representados por URIs e acessados por métodos HTTP padrão (GET, POST, PUT, DELETE), garantindo consistência e padronização.",
+ gat:"uniform interface ... URIs ... métodos HTTP padrão",
+ exp:"Interface uniforme é uma das restrições do REST: recursos identificados por URIs e manipulados por um conjunto padrão de operações, que na web são os métodos HTTP. Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'No REST, cada API define verbos próprios, sem usar os métodos HTTP padrão.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm\">Fielding (2000), cap. 5: REST</a>."},
+{n:"E4",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 99",
+ real:1,
+ gab:"E",
+ txt:"APIs RESTful são stateless, o que significa que o servidor mantém o estado de cada cliente entre as requisições para otimizar a performance.",
+ gat:"servidor mantém o estado",
+ exp:"Stateless significa o contrário: cada requisição traz toda a informação necessária, e o servidor não guarda o contexto da sessão do cliente entre requisições. Isso facilita escalar (qualquer servidor atende qualquer requisição). Por isso o item é E.",
+ peg:"Inversão de definição.",
+ inv:"'Nas APIs RESTful stateless, cada requisição contém toda a informação necessária, sem estado de sessão no servidor.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm\">Fielding (2000), cap. 5: REST</a>.",
+ quote:"Fielding (2000), seção 5.1.3: cada requisição deve conter toda a informação necessária, e o estado da sessão fica inteiramente no cliente."},
+{n:"E5",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 104",
+ real:1,
+ gab:"E",
+ txt:"No Git, o comando commit registra alterações diretamente no repositório remoto, dispensando a necessidade de sincronização posterior com servidores externos.",
+ gat:"commit registra alterações diretamente no repositório remoto",
+ exp:"O commit grava no repositório local. Para o remoto, é preciso o git push (e o pull para trazer as mudanças dos outros). Por isso o item é E.",
+ peg:"Troca de comando vizinho (commit × push).",
+ inv:"'No Git, o commit registra as alterações no repositório local, e o push as envia ao remoto.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://git-scm.com/docs\">Documentação oficial do Git</a> (git-commit, git-push).",
+ lembre:"commit = salvar em casa · push = mandar para a nuvem."},
+{n:"E5",
+ src:"CRF-PR 2025 · Analista de Sistemas (400) · item 105",
+ real:1,
+ gab:"C",
+ txt:"O GitLab fornece recursos integrados como repositórios Git, pipelines de CI/CD, controle de issues e gerenciamento de permissões por projeto e grupo.",
+ gat:"GitLab ... CI/CD ... issues",
+ exp:"O GitLab é uma plataforma DevOps que reúne repositórios Git, pipelines de integração e entrega contínuas, issues e controle de permissões por projeto e grupo. Por isso o item é C.",
+ peg:"C de recurso.",
+ inv:"'O GitLab hospeda repositórios, mas não oferece pipelines de CI/CD.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; <a href=\"https://docs.gitlab.com/\">Documentação do GitLab</a>."},
+{n:"E5",
+ src:"COREN-PR 2024 · Analista de TI · item 81",
+ real:1,
+ gab:"C",
+ txt:"O encapsulamento, na POO, é definido como a capacidade de esconder detalhes internos de implementação de uma classe.",
+ gat:"esconder detalhes internos",
+ exp:"Encapsulamento é esconder a implementação interna da classe (atributos privados) e expor só uma interface controlada (métodos públicos). Por isso o item é C.",
+ peg:"C de definição.",
+ inv:"'O encapsulamento permite o acesso direto e não controlado aos atributos de outras classes.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Booch, Object-Oriented Analysis and Design."},
+{n:"E5",
+ src:"COREN-PR 2024 · Analista de TI · item 82",
+ real:1,
+ gab:"E",
+ txt:"Na POO, polimorfismo é a capacidade de uma classe derivada de herdar métodos e propriedades de uma classe base.",
+ gat:"polimorfismo é a capacidade ... herdar",
+ exp:"Herdar métodos e propriedades da classe base é a definição de herança. Polimorfismo é a mesma mensagem produzir comportamentos diferentes conforme a classe do objeto, por exemplo por sobrescrita. Por isso o item é E.",
+ peg:"Troca de conceito vizinho.",
+ inv:"'Na POO, herança é a capacidade de uma classe derivada herdar métodos e propriedades de uma classe base.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Booch, Object-Oriented Analysis and Design."},
+{n:"L1",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 28",
+ real:1,
+ gab:"E",
+ txt:"A negação dessa proposição é “A borboleta não saiu do casulo e a águia pousou no ninho”.",
+ gat:"negação ... não saiu do casulo e a águia pousou",
+ exp:"A negação de P → Q é P ∧ ~Q: a borboleta saiu do casulo e a águia não pousou no ninho. O item nega o primeiro e mantém o segundo, o contrário. Por isso o item é E.",
+ peg:"Negação trocada.",
+ inv:"'A negação é: A borboleta saiu do casulo e a águia não pousou no ninho.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica proposicional.",
+ passo:"P = a borboleta saiu do casulo; Q = a águia pousou no ninho | ~(P → Q) ≡ P ∧ ~Q | O item traz ~P ∧ Q → E"},
+{n:"L1",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 29",
+ real:1,
+ gab:"C",
+ txt:"A proposição é logicamente equivalente a “Se a águia não pousou no ninho, então a borboleta não saiu do casulo”.",
+ gat:"Se a águia não pousou ... então a borboleta não saiu",
+ exp:"Inverter a ordem e negar os dois lados dá a contrapositiva (~Q → ~P), que é sempre equivalente ao condicional original. Por isso o item é C.",
+ peg:"C de equivalência.",
+ inv:"'É equivalente a: Se a águia pousou no ninho, então a borboleta saiu do casulo.' (E — recíproca)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica proposicional."},
+{n:"L1",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 30",
+ real:1,
+ gab:"C",
+ txt:"Essa proposição é falsa apenas quando a proposição “A borboleta saiu do casulo” for verdadeira e a proposição “A águia pousou no ninho” for falsa.",
+ gat:"falsa apenas quando",
+ exp:"O condicional só é falso na linha V → F: antecedente verdadeiro e consequente falso. Em todas as outras combinações, é verdadeiro. Por isso o item é C.",
+ peg:"C de tabela-verdade.",
+ inv:"'É falsa quando a borboleta não saiu do casulo.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica proposicional."},
+{n:"L2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 28",
+ real:1,
+ gab:"C",
+ txt:"A proposição “Paula é doutora ou Felipe é advogado” é necessariamente verdadeira.",
+ gat:"Paula é doutora ou Felipe é advogado",
+ exp:"Todo advogado é doutor e Paula é advogada, então Paula é doutora. Numa disjunção, basta uma parte verdadeira, então a frase é necessariamente verdadeira, seja Felipe advogado ou não. Por isso o item é C.",
+ peg:"C de dedução.",
+ inv:"'A proposição \"Felipe é advogado\" é necessariamente verdadeira.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica de argumentação.",
+ passo:"Todo advogado é doutor + Paula é advogada ⇒ Paula é doutora (V) | Felipe é advogado: indeterminado | V ∨ ? = V → necessariamente verdadeira"},
+{n:"L2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 29",
+ real:1,
+ gab:"E",
+ txt:"A proposição “Se Felipe é advogado, então Paula é doutora” não é necessariamente verdadeira.",
+ gat:"não é necessariamente verdadeira",
+ exp:"O consequente 'Paula é doutora' é verdadeiro (deduzido acima). Um condicional com consequente verdadeiro é sempre verdadeiro, qualquer que seja o antecedente. Logo a frase é necessariamente verdadeira, e o item diz o contrário. Por isso o item é E.",
+ peg:"C contraintuitivo virado em E.",
+ inv:"'A proposição \"Se Felipe é advogado, então Paula é doutora\" é necessariamente verdadeira.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica proposicional.",
+ passo:"Q = Paula é doutora = V | P → V é sempre V | Logo é necessariamente verdadeira → o item, que nega isso, é E"},
+{n:"L2",
+ src:"COFFITO 2023 · Analista de TI (403) · item 30",
+ real:1,
+ gab:"C",
+ txt:"As proposições “Todo advogado é doutor” e “Se não é doutor, então não é advogado” são equivalentes.",
+ gat:"Se não é doutor, então não é advogado",
+ exp:"'Todo advogado é doutor' equivale a 'se é advogado, então é doutor'. A contrapositiva, 'se não é doutor, então não é advogado', é equivalente. Por isso o item é C.",
+ peg:"C de equivalência.",
+ inv:"'São equivalentes \"Todo advogado é doutor\" e \"Todo doutor é advogado\".' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica de argumentação."},
+{n:"L3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 23",
+ real:1,
+ gab:"E",
+ txt:"Amanda sempre diz a verdade.",
+ gat:"Amanda sempre diz a verdade",
+ exp:"Teste: se Amanda falasse a verdade, Bárbara mentiria; então Carolina falaria a verdade e Amanda e Bárbara mentiriam, contradizendo a hipótese. Logo Amanda mente. Por isso o item é E.",
+ peg:"Cálculo.",
+ inv:"'Amanda sempre mente.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica de argumentação.",
+ passo:"Hipótese: Amanda (A) verdade ⇒ Bárbara (B) mente | B mente ⇒ 'Carolina (C) mente' é falso ⇒ C diz a verdade | C verdade ⇒ A e B mentem ⇒ A mente: contradição | Logo A mente"},
+{n:"L3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 24",
+ real:1,
+ gab:"C",
+ txt:"Bárbara sempre diz a verdade.",
+ gat:"Bárbara sempre diz a verdade",
+ exp:"Amanda mente, então é falso que Bárbara mente: Bárbara diz a verdade. Conferindo: Bárbara diz que Carolina mente, então Carolina mente; Carolina disse que A e B mentem, o que é falso porque B é honesta. Tudo fecha. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'Bárbara sempre mente.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica de argumentação.",
+ passo:"A mente ⇒ 'B mente' é falso ⇒ B verdade | B verdade ⇒ C mente | C mente ⇒ 'A e B mentem' deve ser falso: B é honesta, ok"},
+{n:"L3",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 25",
+ real:1,
+ gab:"C",
+ txt:"Carolina sempre mente.",
+ gat:"Carolina sempre mente",
+ exp:"Como Bárbara fala a verdade e disse que Carolina mente, Carolina mente. E a frase de Carolina ('A e B mentem') é de fato falsa, porque Bárbara é honesta. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'Carolina sempre diz a verdade.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Lógica de argumentação."},
+{n:"L4",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 21",
+ real:1,
+ gab:"C",
+ txt:"A média diária de jujubas consumidas foi de 5 jujubas.",
+ gat:"média diária ... 5",
+ exp:"Somando os 12 valores: 6+5+7+4+2+6+5+3+7+6+5+4 = 60. Dividindo por 12, a média é 5. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'A média diária foi de 6 jujubas.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Estatística descritiva.",
+ passo:"Soma = 60 | n = 12 | Média = 60 ÷ 12 = 5"},
+{n:"L4",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 22",
+ real:1,
+ gab:"C",
+ txt:"A mediana do consumo diário de jujubas foi de 5 jujubas.",
+ gat:"mediana ... 5",
+ exp:"Ordenando: 2, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7. Com 12 valores, a mediana é a média do 6º e do 7º: (5 + 5)/2 = 5. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'A mediana foi de 5,5 jujubas.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Estatística descritiva.",
+ passo:"Ordenar: 2, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7 | como n é um número par, use o 6º e o 7º termos = 5 e 5 | Mediana = 5"},
+{n:"L4",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 23",
+ real:1,
+ gab:"E",
+ txt:"O conjunto de consumos diários de jujubas não possui moda.",
+ gat:"não possui moda",
+ exp:"Contando: o 5 aparece 3 vezes e o 6 também aparece 3 vezes, mais que qualquer outro valor. O conjunto é bimodal (modas 5 e 6). Ele tem moda, duas. Por isso o item é E.",
+ peg:"Conceito trocado (bimodal × amodal).",
+ inv:"'O conjunto é bimodal, com modas 5 e 6.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Estatística descritiva.",
+ passo:"Frequências: 2→1, 3→1, 4→2, 5→3, 6→3, 7→2 | Maior frequência = 3, para 5 e 6 | Bimodal"},
+{n:"L4",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 24",
+ real:1,
+ gab:"E",
+ txt:"A amplitude do conjunto de dados é igual a 7.",
+ gat:"amplitude ... 7",
+ exp:"Amplitude é maior valor menos o menor: 7 − 2 = 5. O 7 é o maior valor, não a amplitude. Por isso o item é E.",
+ peg:"Cálculo.",
+ inv:"'A amplitude do conjunto é igual a 5.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Estatística descritiva."},
+{n:"L5",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 25",
+ real:1,
+ gab:"C",
+ txt:"A probabilidade de Marcelo queimar dois hambúrgueres seguidos é de 4%.",
+ gat:"dois hambúrgueres seguidos é de 4%",
+ exp:"Eventos independentes: multiplica. 0,2 × 0,2 = 0,04 = 4%. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'A probabilidade de queimar dois seguidos é de 40%.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Probabilidade.",
+ passo:"P(queimar) = 0,2 | Dois seguidos: 0,2 × 0,2 = 0,04 = 4%"},
+{n:"L5",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 26",
+ real:1,
+ gab:"E",
+ txt:"Em dois hambúrgueres, a probabilidade de Marcelo queimar exatamente um é de 16%.",
+ gat:"exatamente um é de 16%",
+ exp:"Exatamente um em dois pode ocorrer em duas ordens: queima-acerta ou acerta-queima. Cada uma tem 0,2 × 0,8 = 0,16; juntas, 0,32 = 32%. Os 16% são só uma ordem. Por isso o item é E.",
+ peg:"Cálculo (esquecer as ordens).",
+ inv:"'Em dois hambúrgueres, a probabilidade de queimar exatamente um é de 32%.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Probabilidade.",
+ passo:"Ordem 1: Q, não Q = 0,2 × 0,8 = 0,16 | Ordem 2: não Q, Q = 0,8 × 0,2 = 0,16 | Total = 0,32 = 32%"},
+{n:"L5",
+ src:"CRMV-GO 2025 · Analista Adm. – TI (400) · item 27",
+ real:1,
+ gab:"E",
+ txt:"Em três hambúrgueres, a probabilidade de ele queimar pelo menos um é superior a 50%.",
+ gat:"pelo menos um é superior a 50%",
+ exp:"Pelo menos um = 1 − P(nenhum). Não queimar nenhum dos três: 0,8³ = 0,512. Então 1 − 0,512 = 0,488 = 48,8%, que é inferior a 50%. Por isso o item é E.",
+ peg:"Cálculo.",
+ inv:"'Em três hambúrgueres, a probabilidade de queimar pelo menos um é inferior a 50%.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Probabilidade.",
+ passo:"P(não queimar) = 0,8 | Nenhum em 3: 0,8³ = 0,512 | Pelo menos um: 1 − 0,512 = 0,488 = 48,8% < 50%"},
+{n:"L6",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 17",
+ real:1,
+ gab:"C",
+ txt:"No décimo dia de estudo, Paula grifará 99 páginas.",
+ gat:"décimo dia ... 99",
+ exp:"PA com a₁ = 63 e r = 4. a₁₀ = 63 + 9 × 4 = 63 + 36 = 99. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'No décimo dia, Paula grifará 103 páginas.' (E — usou 10 × 4)",
+ fonte:"Gabarito definitivo da Quadrix; Progressões.",
+ passo:"a₁ = 63; r = 4 | a₁₀ = a₁ + (10 − 1)·r = 63 + 36 | a₁₀ = 99"},
+{n:"L6",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 18",
+ real:1,
+ gab:"E",
+ txt:"Ao final dos 12 primeiros dias de estudo, Paula terá grifado 1.032 páginas.",
+ gat:"12 primeiros dias ... 1.032",
+ exp:"a₁₂ = 63 + 11 × 4 = 107. S₁₂ = 12 × (63 + 107)/2 = 6 × 170 = 1.020 páginas, não 1.032. Por isso o item é E.",
+ peg:"Cálculo.",
+ inv:"'Ao final dos 12 primeiros dias, Paula terá grifado 1.020 páginas.' (C)",
+ fonte:"Gabarito definitivo da Quadrix; Progressões.",
+ passo:"a₁₂ = 63 + 11·4 = 107 | S₁₂ = 12·(63 + 107)/2 | S₁₂ = 6·170 = 1.020 ≠ 1.032"},
+{n:"L6",
+ src:"CREFITO-17 2026 · Analista de TI (402) · item 19",
+ real:1,
+ gab:"C",
+ txt:"Mantido esse padrão, ao final de 24 dias, Paula terá grifado exatamente as 2.616 páginas do Vade Mecum.",
+ gat:"24 dias ... exatamente as 2.616",
+ exp:"a₂₄ = 63 + 23 × 4 = 155. S₂₄ = 24 × (63 + 155)/2 = 12 × 218 = 2.616: exatamente o total do livro. Por isso o item é C.",
+ peg:"Cálculo.",
+ inv:"'Ao final de 24 dias, faltarão páginas a grifar.' (E)",
+ fonte:"Gabarito definitivo da Quadrix; Progressões.",
+ passo:"a₂₄ = 63 + 23·4 = 155 | S₂₄ = 24·(63 + 155)/2 | S₂₄ = 12·218 = 2.616"},
+];
+
+ITENS.forEach((it,i)=>{ const k=ITENS.slice(0,i+1).filter(x=>x.n===it.n).length; it.id=it.n+"-"+k; });
+
+const KEY="cofen-gaby-2026-12-23-engsw-rlm-v1";
+const PESO=1;
+const INTERFACE="classica";
+// MODO "prova" (meta.modo): sem correção item a item; correção, mini-aulas e cartões abrem só em "Entregar prova".
+// INICIO (meta.numero_inicial): número do primeiro item na folha, para a numeração contínua do simulado (P2 41, P3 81).
+const MODO="estudo";
+const INICIO=1;
+document.documentElement.dataset.interface=INTERFACE;
+if(INTERFACE==="numerica"){
+  document.getElementById("howto-choice").innerHTML=`<b>1. Escolha</b>${PESO}++ = C com certeza · ${PESO}+ = C com dúvida · ${PESO}-- = E com certeza · ${PESO}- = E com dúvida · 0 = branco.`;
+  document.getElementById("howto-confidence").innerHTML=MODO==="prova"?"<b>2. Revise</b>Até a entrega, você pode mudar a seleção quantas vezes quiser."
+    :"<b>2. Confirme</b>O botão &gt;&gt;&gt; confirma e abre a correção. Antes disso, você pode mudar a seleção.";
+}
+if(MODO==="prova") document.getElementById("howto-grade").innerHTML="<b>3. Entregue</b>Responda tudo e clique em <b>Entregar prova</b>, no topo. Só então abrem a correção, as mini-aulas e os cartões; itens sem resposta contam como branco.";
+// S.a[id] = {r, c, done, prev:[{r,c}]}: tentativa atual + anteriores (refação). S.f = filtro, S.nucs = núcleos marcados,
+// S.snap = ids da lista filtrada, congelada até a pessoa trocar o filtro (senão o item some ao ser corrigido).
+let S={a:{},mode:"block",f:"all",nucs:[],snap:null,showCode:false};
+try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
+if(S.showCode===undefined) S.showCode=false;
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+// modo prova ainda não entregue (S.entregue fica salvo com as respostas)
+const provaAtiva=()=>MODO==="prova"&&!S.entregue;
+// número fixo de cada item na ordem "por núcleo", a partir de INICIO (usado no modo prova)
+const NUM={};
+(()=>{let k=INICIO-1; NUC.forEach(n=>ITENS.filter(i=>i.n===n.id).forEach(i=>{NUM[i.id]=++k;}));})();
+function applyCodeVisibility(){
+  const b=$("#m-code"); if(!b) return;
+  b.setAttribute("aria-pressed",String(!!S.showCode));
+  b.textContent=S.showCode?"Código: expandido":"Código: recolhido";
+  document.querySelectorAll("details.code-box").forEach(d=>{d.open=!!S.showCode;});
+}
+
+const $=s=>document.querySelector(s);
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const nucOf=id=>NUC.find(n=>n.id===id);
+const pts=ok=>ok?PESO:-PESO;
+
+// tentativas corrigidas, da primeira à última
+function att(id){const st=S.a[id]||{}; const a=(st.prev||[]).slice(); if(st.done) a.push({r:st.r,c:st.c}); return a;}
+function cat(it,t){ if(!t) return "n"; if(t.r==="B") return "b"; const ok=t.r===it.gab; return ok?(t.c==="s"?"ss":"ds"):(t.c==="s"?"se":"de"); }
+const lastCat=it=>{const a=att(it.id); return cat(it,a[a.length-1]);};
+const res=(it,t)=>t.r==="B"?"branco":(t.r===it.gab?"acerto":"erro");
+const FILTROS=[["all","Todos"],["rev","Para revisar"],["se","Errei com certeza"],["de","Errei na dúvida"],["ds","Acertei na dúvida"],["b","Em branco"],["n","Não respondidos"]];
+const PRI={se:0,de:1,ds:2,b:3,ss:4,n:5};
+const inNuc=it=>!S.nucs.length||S.nucs.includes(it.n);
+const naFiltro=(it,f)=>f==="all"||(f==="rev"?["se","de","ds","b"].includes(lastCat(it)):lastCat(it)===f);
+
+function rankTable(){
+  $("#rank").innerHTML=NUC.map(n=>`<tr><td><b>${n.id}</b> ${n.t}</td><td>${n.ed}</td><td class="n">${n.provas}</td><td class="n">${n.itens}</td></tr>`).join("");
+}
+
+function codeBox(code, lang){
+  if(!code) return "";
+  const open=S.showCode?" open":"";
+  const lab=lang?` <span class="lang">${esc(lang)}</span>`:"";
+  return `<details class="code-box"${open}><summary>Trecho de código${lab}</summary><pre class="code"><code>${esc(code)}</code></pre></details>`;
+}
+// Código sempre no item (próprio ou herdado do núcleo), para o toggle existir antes de marcar C/E.
+// No modo "por núcleo", o cmd compartilhado fica só no cabeçalho do núcleo (sharedCmd).
+function itemCtx(it, opts={}){
+  const n=nucOf(it.n)||{};
+  let h="";
+  if(it.cmd) h+=`<p class="cmd">${esc(it.cmd)}</p>`;
+  else if(!opts.sharedCmd && n.cmd) h+=`<p class="cmd">${esc(n.cmd)}</p>`;
+  h+=codeBox(it.code||n.code||"", it.lang||n.lang||"");
+  return h;
+}
+function nucCtx(n){
+  if(!n.cmd) return "";
+  return `<div class="nuc-ctx" style="display:grid;gap:10px;margin:4px 0 8px"><p class="cmd">${esc(n.cmd)}</p></div>`;
+}
+function itemHTML(it,idx,opts={}){
+  const st=S.a[it.id]||{};
+  const done=!!st.done;
+  const prev=st.prev||[];
+  const cls=done?(st.r==="B"?"c-blank":(st.r===it.gab?"c-ok":"c-bad")):"";
+  const pr=(v)=>st.r===v?"true":"false";
+  const cf=(v)=>st.c===v?"true":"false";
+  const canGrade=st.r&&(st.r==="B"||st.c);
+  const sharedCmd=!!opts.sharedCmd;
+  let verdict="",res_="";
+  if(done){
+    const t=st.r==="B"?`<span class="tag blank">Em branco · 0</span>`:(st.r===it.gab?`<span class="tag ok">Acertou · +${PESO}</span>`:`<span class="tag bad">Errou · −${PESO}</span>`);
+    // a tentativa anterior só aparece depois de corrigir a atual, para não entregar o gabarito
+    const antes=prev.length?`<span class="before">Antes: ${prev.map(p=>({acerto:"acertou",erro:"errou",branco:"em branco"})[res(it,p)]+(p.c?` (${p.c==="s"?"certeza":"dúvida"})`:"")).join(" → ")}</span>`:"";
+    verdict=`<div class="verdict">${t}<span>Gabarito: <b>${it.gab==="C"?"Certo":"Errado"}</b></span>${st.c?`<span class="chip">${st.c==="s"?"com certeza":"na dúvida"}</span>`:""}${antes}</div>`;
+    res_=`<div class="res">
+      <div class="row"><span>Decide o item</span><div><mark class="gat ${st.r==="B"?"blank":(st.r===it.gab?"ok":"bad")}">${it.gat}</mark></div></div>
+      ${it.termos?`<div class="row"><span>O que é</span><div>${termosHTML(it.termos)}</div></div>`:""}
+      <div class="row"><span>Conceito</span><div>${it.exp}</div></div>
+      ${it.viz?`<div class="row"><span>Vizinho</span><div class="viz">${it.viz}</div></div>`:""}
+      ${it.passo?`<div class="row"><span>Passo a passo</span><div><ol class="passos">${it.passo.split(" | ").map(x=>`<li>${x}</li>`).join("")}</ol></div></div>`:""}
+      ${it.ex?`<div class="row"><span>Exemplo</span><div class="ex">${it.ex}</div></div>`:""}
+      ${it.quote?`<div class="row"><span>Texto do provedor</span><div class="quote">${it.quote}</div></div>`:""}
+      <div class="row"><span>Pegadinha</span><div>${it.peg}</div></div>
+      <div class="row"><span>Como inverte</span><div>${it.inv}</div></div>
+      ${it.lembre?`<div class="row"><span>Para lembrar</span><div class="lembre">${it.lembre}</div></div>`:""}
+      ${parHTML(it)}
+      ${it.nota?`<div class="note"><b>Atenção ao gabarito.</b> ${it.nota}</div>`:""}
+      <div class="row"><span>Fonte</span><div style="font-size:14px">${it.fonte}</div></div>
+    </div>`;
+  }
+  const tent=prev.length?`<span class="chip try">${prev.length+1}ª tentativa</span>`:"";
+  const ctx=itemCtx(it,{sharedCmd});
+  return `<article class="item ${cls}" id="it-${it.id}" data-shared-cmd="${sharedCmd?"1":"0"}">
+    <div class="item-top"><span class="num">${idx}</span><span class="chip">${it.n}</span><span class="chip ${it.real?"real":"var"}">${it.real?"Real":"Variação"}</span>${tent}<span>${it.real?it.src:it.src.replace("Variação inédita","Inédita")}</span></div>
+    ${ctx}
+    <p class="stmt">${esc(it.txt)}</p>
+    ${done?verdict:`<div class="sheet">
+      ${INTERFACE==="numerica"?`<div class="bubbles" role="group" aria-label="Resposta e confiança">
+        <button class="bub" data-id="${it.id}" data-r="C" data-c="s" aria-pressed="${st.r==="C"&&st.c==="s"}" aria-label="Certo, com certeza" title="Certo, com certeza">${PESO}++</button>
+        <button class="bub" data-id="${it.id}" data-r="C" data-c="d" aria-pressed="${st.r==="C"&&st.c==="d"}" aria-label="Certo, com dúvida" title="Certo, com dúvida">${PESO}+</button>
+        <button class="bub" data-id="${it.id}" data-r="E" data-c="s" aria-pressed="${st.r==="E"&&st.c==="s"}" aria-label="Errado, com certeza" title="Errado, com certeza">${PESO}--</button>
+        <button class="bub" data-id="${it.id}" data-r="E" data-c="d" aria-pressed="${st.r==="E"&&st.c==="d"}" aria-label="Errado, com dúvida" title="Errado, com dúvida">${PESO}-</button>
+        <button class="bub" data-id="${it.id}" data-r="B" aria-pressed="${pr("B")}" aria-label="Deixaria em branco" title="Deixaria em branco">0</button>
+      </div>
+      ${provaAtiva()?"":`<button class="btn primary" data-grade="${it.id}" aria-label="Confirmar resposta e abrir correção" title="Confirmar resposta e abrir correção" ${canGrade?"":"disabled"}>&gt;&gt;&gt;</button>`}`:`
+      <div class="bubbles" role="group" aria-label="Resposta">
+        <button class="bub" data-id="${it.id}" data-r="C" aria-pressed="${pr("C")}" aria-label="Certo">C</button>
+        <button class="bub" data-id="${it.id}" data-r="E" aria-pressed="${pr("E")}" aria-label="Errado">E</button>
+        <button class="bub blank" data-id="${it.id}" data-r="B" aria-pressed="${pr("B")}">Em branco</button>
+      </div>
+      <div class="conf" role="group" aria-label="Confiança" aria-disabled="${st.r==="B"?"true":"false"}">
+        <button data-id="${it.id}" data-c="s" aria-pressed="${cf("s")}">Tenho certeza</button>
+        <button data-id="${it.id}" data-c="d" aria-pressed="${cf("d")}">Estou em dúvida</button>
+      </div>
+      ${provaAtiva()?"":`<button class="btn primary" data-grade="${it.id}" ${canGrade?"":"disabled"}>Corrigir</button>`}`}
+    </div>`}
+    ${res_}
+  </article>`;
+}
+
+// Par mínimo: só aparece quando os DOIS itens já foram corrigidos, para não entregar o gabarito do outro.
+const parOf=it=>it.par||(ITENS.find(x=>x.par===it.id)||{}).id;
+function parHTML(it){
+  const pid=parOf(it); if(!pid) return "";
+  const o=ITENS.find(x=>x.id===pid); const so=S.a[pid];
+  if(!o||!so||!so.done) return "";
+  return `<div class="row"><span>Par mínimo</span><div>Item ${o.id} (${o.gab==="C"?"Certo":"Errado"}): “${esc(o.txt)}” · muda <mark>${o.gat}</mark></div></div>`;
+}
+
+function aulaHTML(n,dica){
+  if(!n.aula||provaAtiva()) return "";
+  return `<details class="aula"><summary>Entenda o assunto · ${n.id}${dica?` <span class="hint">(se ainda não estudou o tema, leia antes; se já estudou, responda primeiro para medir)</span>`:""}</summary><div>${n.aula}</div></details>`;
+}
+function cardHTML(n,comAula=true){
+  if(provaAtiva()) return "";
+  return `${comAula?aulaHTML(n,false):""}<details class="card"><summary>Cartão de revisão · ${n.id}</summary><div>
+    <ul>${n.card.map(c=>`<li>${c}</li>`).join("")}</ul>
+    <p><b>Como a banca inverte:</b> ${n.inv}</p></div></details>`;
+}
+
+function shuffled(){
+  // intercala por núcleo com ordem fixa (semente), para que a ordem não mude a cada visita
+  let seed=7; const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;
+  const a=ITENS.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+
+// lista filtrada, em ordem de prioridade: errou com certeza, errou na dúvida, acertou na dúvida, branco
+function snapshot(){
+  if(S.f==="all"){S.snap=null;return;}
+  S.snap=ITENS.filter(it=>inNuc(it)&&naFiltro(it,S.f))
+    .sort((a,b)=>PRI[lastCat(a)]-PRI[lastCat(b)]||ITENS.indexOf(a)-ITENS.indexOf(b)).map(it=>it.id);
+}
+
+function render(){
+  if(provaAtiva()){S.mode="block";S.f="all";S.snap=null;S.nucs=[];}
+  const box=$("#items"); let h=""; let k=0;
+  if(S.f!=="all"&&S.snap){
+    const lista=S.snap.map(id=>ITENS.find(x=>x.id===id)).filter(Boolean);
+    const nome=FILTROS.find(f=>f[0]===S.f)[1];
+    h+=`<div class="flat-head"><div class="label">Revisão${S.nucs.length?" · "+S.nucs.join(", "):""}</div><h2>${nome}: ${lista.length} ${lista.length===1?"item":"itens"}</h2>
+      <p>${S.f==="rev"?"Ordem: primeiro os erros com certeza, depois os erros na dúvida, os acertos na dúvida e os brancos.":"Na ordem do material."} A lista fica fixa enquanto você revisa; clique de novo no filtro para atualizá-la.</p></div><section class="flat">`;
+    if(!lista.length) h+=`<p class="note">Nenhum item neste filtro.</p>`;
+    lista.forEach(it=>{k++;h+=itemHTML(it,k);});
+    const ns=NUC.filter(n=>lista.some(it=>it.n===n.id));
+    if(ns.length) h+=`<h3 style="margin-top:12px">Cartões de revisão</h3>`+ns.map(n=>cardHTML(n)).join("");
+    h+=`</section>`;
+  }else if(S.mode==="block"){
+    NUC.filter(n=>!S.nucs.length||S.nucs.includes(n.id)).forEach(n=>{
+      const sharedCmd=!!n.cmd;
+      h+=`<section class="nuc" id="${n.id}"><div class="nuc-head"><div class="label">${n.id} · edital ${n.ed}</div><h2>${n.t}</h2>
+        <div class="meta"><span>Aparece em <b>${n.provas}</b> provas</span><span><b>${n.itens}</b> itens no acervo</span></div></div>${aulaHTML(n,true)}${nucCtx(n)}`;
+      ITENS.filter(i=>i.n===n.id).forEach(it=>{k++;h+=itemHTML(it,MODO==="prova"?NUM[it.id]:k,{sharedCmd});});
+      h+=cardHTML(n,false)+`</section>`;
+    });
+  }else{
+    h+=`<section class="nuc"><div class="nuc-head"><div class="label">Modo intercalado</div><h2>Todos os núcleos misturados</h2>
+      <div class="meta"><span>Como na prova: o assunto muda a cada item. Use depois de passar uma vez por núcleo.</span></div></div>`;
+    shuffled().filter(inNuc).forEach(it=>{k++;h+=itemHTML(it,k);});
+    h+=`<h3 style="margin-top:12px">Cartões de revisão</h3>`+NUC.filter(n=>!S.nucs.length||S.nucs.includes(n.id)).map(n=>cardHTML(n)).join("")+`</section>`;
+  }
+  box.innerHTML=h;
+  const flat=S.f!=="all";
+  $("#m-block").setAttribute("aria-pressed",!flat&&S.mode==="block");
+  $("#m-mix").setAttribute("aria-pressed",!flat&&S.mode==="mix");
+  applyCodeVisibility();
+  stats();
+}
+
+function pills(){
+  const cnt={}; FILTROS.forEach(f=>cnt[f[0]]=ITENS.filter(it=>inNuc(it)&&naFiltro(it,f[0])).length);
+  $("#f-pills").innerHTML=FILTROS.map(([v,l])=>`<button class="pill${(v==="se"&&cnt.se)?" hot":""}" data-f="${v}" aria-pressed="${S.f===v}">${l} <b>${cnt[v]}</b></button>`).join("");
+  $("#n-pills").innerHTML=NUC.map(n=>{const e=ITENS.filter(it=>it.n===n.id&&["se","de"].includes(lastCat(it))).length;
+    return `<button class="pill" data-nuc="${n.id}" aria-pressed="${S.nucs.includes(n.id)}" title="${n.t.replace(/"/g,"&quot;")}">${n.id}${e?` <b>${e} erro${e>1?"s":""}</b>`:""}</button>`;}).join("");
+  const vis=S.snap||[]; const refaz=vis.filter(id=>S.a[id]&&S.a[id].done).length;
+  $("#redo-box").hidden=S.f==="all";
+  $("#redo").disabled=!refaz;
+  $("#redo").textContent=refaz?`Refazer ${refaz} ${refaz===1?"item":"itens"}`:"Nada para refazer";
+  const ind=$("#f-ind"); ind.textContent=S.f==="all"&&!S.nucs.length?"Revisar":`Filtro: ${FILTROS.find(f=>f[0]===S.f)[1]}${S.nucs.length?" · "+S.nucs.join(", "):""}`;
+}
+
+function termosHTML(t){
+  return `<dl class="termos">${String(t).split(" || ").map(x=>{const p=x.split(" :: ");return `<dt>${p[0]}</dt><dd>${p.slice(1).join(" :: ")}</dd>`;}).join("")}</dl>`;
+}
+function glossario(){
+  const box=document.getElementById("glossario"); if(!box) return;
+  const vistos=new Map();
+  ITENS.forEach(it=>{ if(!it.termos||!(S.a[it.id]&&S.a[it.id].done)) return;
+    String(it.termos).split(" || ").forEach(x=>{const p=x.split(" :: "); const k=p[0].replace(/<[^>]+>/g,"").trim().toLowerCase(); if(!vistos.has(k)) vistos.set(k,[p[0],p.slice(1).join(" :: ")]);});
+  });
+  const arr=[...vistos.values()].sort((a,b)=>a[0].replace(/<[^>]+>/g,"").localeCompare(b[0].replace(/<[^>]+>/g,""),"pt"));
+  box.hidden=!arr.length;
+  document.getElementById("glos-list").innerHTML=arr.map(([t,d])=>`<dt>${t}</dt><dd>${d}</dd>`).join("");
+}
+function stats(){glossario();
+  // desempenho e calibração: só a PRIMEIRA tentativa de cada item
+  let done=0,net=0; const per={}; const cal={ss:0,se:0,ds:0,de:0}; const rf={up:0,still:0,keep:0,down:0};
+  NUC.forEach(n=>per[n.id]={c:0,e:0,b:0});
+  ITENS.forEach(it=>{const a=att(it.id); if(!a.length) return; done++;
+    const f=a[0];
+    if(f.r==="B") per[it.n].b++;
+    else{const ok=f.r===it.gab; net+=pts(ok); per[it.n][ok?"c":"e"]++; cal[(f.c==="s"?"s":"d")+(ok?"s":"e")]++;}
+    if(a.length>1){const r0=res(it,a[0])==="acerto", r1=res(it,a[a.length-1])==="acerto";
+      rf[r0?(r1?"keep":"down"):(r1?"up":"still")]++;}
+  });
+  const max=ITENS.length*PESO;
+  $("#s-done").textContent=done; $("#s-total").textContent=ITENS.length; $("#s-net").textContent=(net>0?"+":"")+net;
+  $("#s-max").textContent=`/ ${max}`;
+  $("#s-prog").style.width=(done/ITENS.length*100)+"%";
+  $("#sum-body").innerHTML=NUC.map(n=>{const p=per[n.id];const l=(p.c-p.e)*PESO;return `<tr><td><b>${n.id}</b> ${n.t}</td><td class="n">${p.c}</td><td class="n">${p.e}</td><td class="n">${p.b}</td><td class="n"><b>${l>0?"+":""}${l}</b></td></tr>`}).join("");
+  $("#k-ss").textContent=cal.ss; $("#k-se").textContent=cal.se; $("#k-ds").textContent=cal.ds; $("#k-de").textContent=cal.de;
+  const nr=rf.up+rf.still+rf.keep+rf.down; $("#redo-sum").hidden=!nr;
+  $("#r-up").textContent=rf.up; $("#r-still").textContent=rf.still; $("#r-keep").textContent=rf.keep; $("#r-down").textContent=rf.down;
+  const dt=cal.ds+cal.de;
+  let adv;
+  if(done<8) adv="Corrija pelo menos 8 itens para a recomendação sobre chutar ou deixar em branco.";
+  else if(dt<4) adv=`Poucos itens respondidos na dúvida (${dt}) para medir. Continue registrando a confiança.`;
+  else{const p=cal.ds/dt; const pct=Math.round(p*100);
+    adv=p>0.5?`Na dúvida você acertou ${pct}% (${cal.ds} de ${dt}). Acima de 50%, responder ainda dá saldo positivo, porque cada erro anula um acerto. Mesmo assim, revise esses núcleos.`
+      :`Na dúvida você acertou ${pct}% (${cal.ds} de ${dt}). Com 50% ou menos, chutar dá saldo zero ou negativo: nesses núcleos, deixe em branco até revisar.`;}
+  if(cal.se>0) adv+=` Você errou ${cal.se} item(ns) com certeza: são conceitos fixados errado, o ponto mais caro na prova. Revise esses primeiro (filtro "Errei com certeza").`;
+  $("#advice").textContent=adv;
+  $("#yaml").value=yaml();
+  pills();
+  provaUI();
+}
+
+function yaml(){
+  const d=new Date().toISOString().slice(0,10);
+  const conf=t=>t.r==="B"?"na":(t.c==="s"?"certeza":"duvida");
+  let y=`material: pessoal/gaby/simulados/gerados/2026-12-23_eng-software_rlm/caderno.html\npessoa: gaby\ncargo: tic\ndata: "${d}"\neixo: esp.tic.engsw\nitens:\n`;
+  ITENS.forEach(it=>{const a=att(it.id); if(!a.length) return; const f=a[0];
+    y+=`  - id: ${it.id}\n    origem: "${it.real?it.src:"variacao_inedita"}"\n    resposta: ${f.r}\n    gabarito: ${it.gab}\n    confianca: ${conf(f)}\n    resultado: ${res(it,f)}\n    gatilho: "${it.gat.replace(/"/g,"'")}"\n`;
+    if(a.length>1){y+=`    refacao:\n`; a.slice(1).forEach(t=>{y+=`      - {resposta: ${t.r}, confianca: ${conf(t)}, resultado: ${res(it,t)}}\n`;});}
+  });
+  return y;
+}
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b) return;
+  if(b.id==="entregar"){provaConfirm(true);return;}
+  if(b.id==="entregar-sim"){entregar();return;}
+  if(b.id==="entregar-nao"){provaConfirm(false);return;}
+  if(b.dataset.r){const id=b.dataset.id; S.a[id]=S.a[id]||{}; S.a[id].r=b.dataset.r; if(b.dataset.r==="B") delete S.a[id].c; else if(INTERFACE==="numerica"&&b.dataset.c) S.a[id].c=b.dataset.c; save(); rerenderItem(id);}
+  else if(b.dataset.c){const id=b.dataset.id; S.a[id]=S.a[id]||{}; S.a[id].c=b.dataset.c; save(); rerenderItem(id);}
+  else if(b.dataset.grade){const id=b.dataset.grade; S.a[id].done=true; save(); rerenderItem(id);
+    const pid=parOf(ITENS.find(x=>x.id===id)); if(pid&&S.a[pid]&&S.a[pid].done) rerenderItem(pid);
+    stats();}
+  else if(b.dataset.f){S.f=b.dataset.f; snapshot(); save(); render(); $("#items").scrollIntoView({block:"start"});}
+  else if(b.dataset.nuc){const n=b.dataset.nuc; S.nucs=S.nucs.includes(n)?S.nucs.filter(x=>x!==n):S.nucs.concat(n); snapshot(); save(); render();}
+});
+function rerenderItem(id){
+  const el=document.getElementById("it-"+id); if(!el) return;
+  const it=ITENS.find(x=>x.id===id);
+  const idx=el.querySelector(".num").textContent;
+  const sharedCmd=el.dataset.sharedCmd==="1";
+  el.outerHTML=itemHTML(it,idx,{sharedCmd});
+  applyCodeVisibility();
+  provaUI();
+}
+$("#m-block").onclick=()=>{S.mode="block";S.f="all";S.snap=null;save();render();};
+$("#m-mix").onclick=()=>{S.mode="mix";S.f="all";S.snap=null;save();render();};
+$("#m-code").onclick=()=>{
+  S.showCode=!S.showCode; save();
+  applyCodeVisibility();
+};
+$("#redo").onclick=()=>{
+  let n=0;
+  (S.snap||[]).forEach(id=>{const st=S.a[id]; if(!st||!st.done) return;
+    S.a[id]={prev:(st.prev||[]).concat({r:st.r,c:st.c})}; n++;});
+  save(); render();
+  const t=$("#redo-toast"); t.textContent=`${n} ${n===1?"item pronto":"itens prontos"} para refazer.`; t.hidden=false; setTimeout(()=>t.hidden=true,3000);
+  $("#items").scrollIntoView({block:"start"});
+};
+$("#copy").onclick=()=>{
+  const t=$("#yaml").value; const toast=$("#toast");
+  navigator.clipboard.writeText(t).then(()=>{toast.textContent="Resultado copiado.";toast.hidden=false;setTimeout(()=>toast.hidden=true,2500);})
+  .catch(()=>{const ta=$("#yaml");ta.focus();ta.select();toast.textContent="Texto selecionado: use Ctrl+C.";toast.hidden=false;});
+};
+// Baixar arquivo: só no artifact publicado com capabilities {downloads:true}; aberto do disco, o botão fica oculto.
+(async()=>{
+  try{
+    if(!window.claude||!claude.use) return;
+    const dl=await claude.use("downloads"); if(!dl) return;
+    const arq="pessoal/gaby/respostas/2026-12-23_eng-software_rlm.yaml".split("/").pop()+".txt";
+    const b=$("#dl"); b.hidden=false;
+    b.onclick=async()=>{
+      const toast=$("#toast"); b.disabled=true;
+      try{ await dl.save({filename:arq,data:yaml()}); toast.textContent="Arquivo pronto: "+arq; }
+      catch(e){ const c=e&&e.code;
+        toast.textContent=c==="declined"?"Download cancelado.":c==="rate_limited"?"Já há uma confirmação aberta.":"Download indisponível aqui: use Copiar resultado.";
+        if(c!=="declined"&&c!=="rate_limited") b.hidden=true; }
+      b.disabled=false; toast.hidden=false; setTimeout(()=>toast.hidden=true,3500);
+    };
+  }catch(e){}
+})();
+$("#reset").onclick=()=>{$("#confirm").hidden=false;};
+$("#reset-no").onclick=()=>{$("#confirm").hidden=true;};
+$("#reset-yes").onclick=()=>{S.a={};S.f="all";S.snap=null;S.entregue=false;PROVA_CONF=false;save();$("#confirm").hidden=true;render();};
+
+// ===== Modo prova =====
+// Antes da entrega: sem botão de corrigir, sem mini-aula e sem cartão; filtros e modo intercalado fechados.
+// "Entregar prova" confirma tudo de uma vez: sem resposta = branco; C/E sem confiança (interface clássica) = dúvida.
+let PROVA_CONF=false;
+function provaUI(){
+  const note=$("#prova-note"), btn=$("#entregar"); if(!note||!btn) return;
+  const ativa=provaAtiva();
+  $("#revisar").hidden=ativa; $("#f-ind").hidden=ativa; $("#m-mix").disabled=ativa;
+  if(MODO!=="prova"){note.hidden=true; btn.hidden=true; return;}
+  const tot=ITENS.length, resp=ITENS.filter(it=>S.a[it.id]&&S.a[it.id].r).length;
+  btn.hidden=!ativa; btn.textContent=`Entregar prova (${resp}/${tot})`;
+  note.hidden=false;
+  if(!ativa){
+    note.innerHTML=`<p><b>Prova entregue.</b> A correção, as mini-aulas e os cartões estão abertos. Placar, calibração e export usam as respostas da entrega; refações aparecem à parte.</p>`;
+    return;
+  }
+  let h=`<p><b>Modo prova.</b> Itens ${INICIO} a ${INICIO+tot-1}. Respondidos: <b>${resp}</b> de ${tot}. A correção, as mini-aulas e os cartões só abrem depois da entrega; até lá, dá para mudar qualquer resposta.</p>`;
+  if(PROVA_CONF){
+    const vazio=tot-resp;
+    const semConf=ITENS.filter(it=>{const st=S.a[it.id]; return st&&st.r&&st.r!=="B"&&!st.c;}).length;
+    h+=`<p>Entregar agora? ${vazio?`<b>${vazio}</b> ${vazio===1?"item sem resposta conta":"itens sem resposta contam"} como branco. `:""}${semConf?`<b>${semConf}</b> ${semConf===1?"item sem confiança marcada fica registrado":"itens sem confiança marcada ficam registrados"} como dúvida. `:""}Depois da entrega, as respostas não mudam.</p>
+      <div class="act"><button class="btn primary" id="entregar-sim">Confirmar entrega</button><button class="btn" id="entregar-nao">Continuar respondendo</button></div>`;
+  }
+  note.innerHTML=h;
+}
+function provaConfirm(on){
+  PROVA_CONF=on; provaUI();
+  if(on) $("#prova-note").scrollIntoView({block:"center"});
+}
+function entregar(){
+  ITENS.forEach(it=>{
+    const st=S.a[it.id]=S.a[it.id]||{}; if(st.done) return;
+    if(!st.r){st.r="B"; delete st.c;}
+    else if(st.r!=="B"&&!st.c) st.c="d";
+    st.done=true;
+  });
+  S.entregue=true; PROVA_CONF=false; save(); render();
+  $("#prova-note").scrollIntoView({block:"start"});
+}
+
+// ===== Teclado =====
+// ↓/j ↑/k: item seguinte/anterior · 1 2 3 4: C certeza, C dúvida, E certeza, E dúvida · 0: branco
+// Enter: confirma e abre a correção, sem sair do item · n: próximo não respondido · ?: atalhos · Esc: fecha o quadro.
+// Não age em campos de texto, com Ctrl/Alt/Meta, nem em item já corrigido (respostas não mudam depois de confirmar).
+let KB=null;
+const kbItems=()=>[...document.querySelectorAll("article.item")];
+const kbId=el=>el.id.slice(3);
+function kbMark(scroll){
+  document.querySelectorAll("article.item.kb-active").forEach(el=>el.classList.remove("kb-active"));
+  if(!KB) return; const el=document.getElementById("it-"+KB); if(!el){KB=null;return;}
+  el.classList.add("kb-active");
+  if(scroll){const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    el.scrollIntoView({block:"center",behavior:rm?"auto":"smooth"});}
+}
+function kbGo(el){ if(!el) return; KB=kbId(el); kbMark(true); }
+function kbStep(d){
+  const l=kbItems(); if(!l.length) return;
+  const i=l.findIndex(el=>kbId(el)===KB);
+  kbGo(i<0?l[d>0?0:l.length-1]:l[Math.min(l.length-1,Math.max(0,i+d))]);
+}
+function kbNextOpen(){
+  const l=kbItems(); if(!l.length) return;
+  const i=Math.max(-1,l.findIndex(el=>kbId(el)===KB));
+  const ord=l.slice(i+1).concat(l.slice(0,i+1));
+  // no modo prova, "não respondido" = ainda sem marcação (nada fica corrigido antes da entrega)
+  const el=ord.find(el=>{const st=S.a[kbId(el)]; return provaAtiva()?!(st&&st.r):!(st&&st.done);});
+  if(el) kbGo(el);
+}
+function kbHelp(show){
+  let box=document.getElementById("kb-help");
+  if(!box){
+    box=document.createElement("div"); box.id="kb-help"; box.className="kb-help"; box.hidden=true;
+    box.setAttribute("role","dialog"); box.setAttribute("aria-label","Atalhos de teclado");
+    const r1=INTERFACE==="numerica"?[`${PESO}++`,`${PESO}+`,`${PESO}--`,`${PESO}-`]:["C com certeza","C com dúvida","E com certeza","E com dúvida"];
+    box.innerHTML=`<h3>Atalhos de teclado</h3><table>
+      <tr><td><kbd>↓</kbd> <kbd>j</kbd></td><td>próximo item</td></tr>
+      <tr><td><kbd>↑</kbd> <kbd>k</kbd></td><td>item anterior</td></tr>
+      <tr><td><kbd>1</kbd></td><td>${r1[0]}</td></tr><tr><td><kbd>2</kbd></td><td>${r1[1]}</td></tr>
+      <tr><td><kbd>3</kbd></td><td>${r1[2]}</td></tr><tr><td><kbd>4</kbd></td><td>${r1[3]}</td></tr>
+      <tr><td><kbd>0</kbd></td><td>em branco</td></tr>
+      <tr><td><kbd>Enter</kbd></td><td>confirmar e abrir a correção (o item continua ativo)</td></tr>
+      <tr><td><kbd>n</kbd></td><td>ir ao próximo não respondido</td></tr>
+      <tr><td><kbd>?</kbd> <kbd>Esc</kbd></td><td>mostrar/ocultar este quadro</td></tr></table>`;
+    document.body.appendChild(box);
+  }
+  box.hidden=show===undefined?!box.hidden:!show;
+}
+const KB_R={"1":["C","s"],"2":["C","d"],"3":["E","s"],"4":["E","d"],"0":["B",null]};
+document.addEventListener("keydown",e=>{
+  if(e.ctrlKey||e.altKey||e.metaKey||e.isComposing) return;
+  const t=e.target, tag=(t.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="textarea"||tag==="select"||t.isContentEditable) return;
+  const k=e.key;
+  if(k==="?"){e.preventDefault(); kbHelp(); return;}
+  if(k==="Escape"){const b=document.getElementById("kb-help"); if(b&&!b.hidden){e.preventDefault(); kbHelp(false);} return;}
+  if(k==="ArrowDown"||k==="j"){e.preventDefault(); kbStep(1); return;}
+  if(k==="ArrowUp"||k==="k"){e.preventDefault(); kbStep(-1); return;}
+  if(k==="n"){e.preventDefault(); kbNextOpen(); return;}
+  if(KB_R[k]){
+    if(!KB||!document.getElementById("it-"+KB)) return;
+    const st=S.a[KB]=S.a[KB]||{}; if(st.done) return;
+    e.preventDefault();
+    const [r,c]=KB_R[k]; st.r=r; if(c) st.c=c; else delete st.c;
+    save(); rerenderItem(KB); kbMark(false); return;
+  }
+  if(k==="Enter"){
+    // Enter num botão ou link focado mantém o comportamento nativo (clicar nele)
+    if(tag==="button"||tag==="a"||tag==="summary") return;
+    if(!KB) return; const el=document.getElementById("it-"+KB); if(!el) return;
+    const g=el.querySelector("button[data-grade]");
+    if(!g||g.disabled) return;
+    e.preventDefault(); g.click(); kbMark(false);
+    const rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const a=document.getElementById("it-"+KB); if(a) a.scrollIntoView({block:"start",behavior:rm?"auto":"smooth"});
+  }
+});
+// clique dentro de um item o torna ativo; depois de qualquer clique, refaz o destaque (o item pode ter sido redesenhado)
+document.addEventListener("click",e=>{
+  const el=e.target.closest&&e.target.closest("article.item"); if(el) KB=kbId(el);
+  setTimeout(()=>kbMark(false),0);
+});
+
+if(S.f!=="all"&&!S.snap) snapshot();
+rankTable(); render();
+</script>

@@ -1,0 +1,16 @@
+#separator:tab
+#html:false
+#tags column:3
+1:N × N:N	1:N: chave estrangeira no lado N. N:N: entidade associativa.	COFEN_tic bd 2026-12-22
+Entidade fraca	Depende da forte; chave parcial + chave da forte.	COFEN_tic bd 2026-12-22
+1FN, 2FN, 3FN	Atômico; sem dependência parcial da chave; sem dependência transitiva.	COFEN_tic bd 2026-12-22
+Comandos DML	INSERT INTO … VALUES · UPDATE … SET … WHERE · DELETE FROM … WHERE.	COFEN_tic bd 2026-12-22
+DELETE × TRUNCATE × DROP	Esvazia; esvazia rápido; remove a tabela.	COFEN_tic bd 2026-12-22
+TOP × LIMIT	TOP: SQL Server. LIMIT: PostgreSQL e MySQL.	COFEN_tic bd 2026-12-22
+View × materializada	View: virtual. Materializada: guarda o resultado e precisa de refresh.	COFEN_tic bd 2026-12-22
+InnoDB × MyISAM	InnoDB: ACID e FK. MyISAM: nenhum dos dois.	COFEN_tic bd 2026-12-22
+Partida do Oracle	NOMOUNT → MOUNT (control file, banco associado) → OPEN.	COFEN_tic bd 2026-12-22
+NoSQL	Escala horizontal, esquema flexível, consistência eventual (não abolida).	COFEN_tic bd 2026-12-22
+Replica set × sharding	Cópias (disponibilidade) × pedaços (volume).	COFEN_tic bd 2026-12-22
+ETL	Extração (staging) → Transformação → Carga.	COFEN_tic bd 2026-12-22
+DW × data lake	DW: tratado, por assunto. Data lake: bruto, qualquer formato, nuvem ou local.	COFEN_tic bd 2026-12-22

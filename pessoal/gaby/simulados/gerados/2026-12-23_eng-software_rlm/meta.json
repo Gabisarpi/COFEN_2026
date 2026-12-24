@@ -1,0 +1,16 @@
+{
+ "title": "23/12 · Engenharia de software + RLM",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 23/12",
+ "h1": "Engenharia de software (processos, requisitos e UML, testes, SOA/REST, Git e POO) + Raciocínio lógico (lógica, estatística, probabilidade, PA)",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos: engenharia de software. Básicos: raciocínio lógico-matemático. Scrum fica para a P3 de 24/12.</p>\n<p><b>Fontes oficiais.</b> SWEBOK v4 (IEEE), programa oficial ISTQB CTFL 4.0, especificação UML 2.5.1 da OMG, Official Kanban Guide, dissertação de Fielding (REST, cap. 5) e documentação do Git e do GitLab.</p>\n<p><b>Calibração (perfil).</b> 41 reais Quadrix (CREFITO-17, CREF-11, CRMV-GO, CRP-SP, CRF-PR, COREN-PR, COFFITO) e 3 inéditos. Em RLM, blocos completos de enunciado próprio.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-23-engsw-rlm-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-23_eng-software_rlm/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.engsw",
+ "peso": 1,
+ "ancoragem_acervo": "crefito17_2026 #17-19 #23-25 #96-102; cref11_2026 #97; crmv_go_2025 #21-30 #96-99; crp_sp_2025 #116-119; crf_pr_2025 #104 #105; coren_pr_2024 #81 #82 #86 #87; coffito_2023 #28-30",
+ "respostas": "pessoal/gaby/respostas/2026-12-23_eng-software_rlm.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

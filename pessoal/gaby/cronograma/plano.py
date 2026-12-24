@@ -133,6 +133,12 @@ MATERIAIS = {
  "15/12": [("Simulado 1 · P1 Básicos", "https://claude.ai/artifact/WDtu4t57LwNbYnUFbDjaEq"), ("Simulado 1 · P2 Complementares", "https://claude.ai/artifact/LDX5LZDbUcrJL4AbuPSrmw"), ("Simulado 1 · P3 Específicos", "https://claude.ai/artifact/13J5c6BmTkZ2as5EjXnAQW"), ("Simulado 1 · Discursiva", "https://claude.ai/artifact/TVZBAiCKvxZzL93mXqDcq1")],
  "16/12": [("Caderno: Língua Portuguesa + SQL", "https://claude.ai/artifact/SxhyxjjKf8twV6uKhPGwvR")],
  "17/12": [("Caderno: servidores e gestão de ativos", "https://claude.ai/artifact/L61phSQY1TXxKnBAi8iVY6")],
+ "18/12": [("Caderno: backup, continuidade e migração", "https://claude.ai/artifact/GobaWEDdirgd8a1WqZkhba")],
+ "19/12": [("Caderno: redes + Língua Portuguesa", "https://claude.ai/artifact/6BVeZQ8NwGm4GCmsJNc47N")],
+ "20/12": [("Caderno: segurança da informação", "https://claude.ai/artifact/ThH7MYpcMtJnapF5xc66Yx")],
+ "21/12": [("Discursiva: backup e recovery (CRQ-RS)", "https://claude.ai/artifact/2jj6UNUg2MUqVPFjoLmL7B"), ("Bloco técnico (modo prova)", "https://claude.ai/artifact/Pz4TqQCh4ModKhoyhuqUq1")],
+ "22/12": [("Caderno: banco de dados", "https://claude.ai/artifact/L6TZffcZsAncCt78qLJCdZ")],
+ "23/12": [("Caderno: eng. de software + RLM", "https://claude.ai/artifact/3GtWWEHp9UcRysgyr1bq5B")],
 }
 
 FERIADOS = {

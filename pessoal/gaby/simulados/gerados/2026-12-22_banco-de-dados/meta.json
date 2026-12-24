@@ -1,0 +1,16 @@
+{
+ "title": "22/12 · Banco de dados",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 22/12",
+ "h1": "Banco de dados: modelagem ER e normalização, SQL, objetos do SGBD, NoSQL e data warehouse/ETL",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos: banco de dados (modelagem, SQL, SGBDs, NoSQL, BI).</p>\n<p><b>Fontes oficiais.</b> Documentação oficial do PostgreSQL, MySQL 8.4 Reference Manual (tabela de recursos do MyISAM citada literalmente), Oracle Database Concepts, Microsoft Learn (T-SQL e data lake), manual do MongoDB e documentação do Redis. Modelagem e normalização por Elmasri e Navathe; ETL por Kimball.</p>\n<p><b>Calibração (perfil).</b> 27 reais Quadrix (COREN-PR, CREF-11, CRP-SP, CRO-SP, IBICT, CRF-PR) e 4 inéditos.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-22-banco-de-dados-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-22_banco-de-dados/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.bd",
+ "peso": 1,
+ "ancoragem_acervo": "coren_pr_2024 #88-90 #93-98; cref11_2026 #90-92; crp_sp_2025 #91-95; cro_sp_2025 #82-84; ibict_2024 #101 #102 #104-107; crf_pr_2025 #109",
+ "respostas": "pessoal/gaby/respostas/2026-12-22_banco-de-dados.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

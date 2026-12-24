@@ -1,0 +1,23 @@
+{
+ "title": "Discursiva · backup e recovery (CRQ-RS 2026) · 21/12/2026",
+ "h1": "Discursiva · Backup e recovery — estudo de caso (CRQ-RS 2026)",
+ "subtitle": "COFEN 2026 · Cargo 407 · 20 a 30 linhas · Enter = nova linha",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "questao": "Discursiva",
+ "min": 20,
+ "max": 30,
+ "width": 60,
+ "key": "cofen-gaby-disc-backup-2026-12-21",
+ "out_path": "pessoal/gaby/respostas/2026-12-21_discursiva_backup/resposta.md",
+ "md_title": "# Resposta da candidata — Discursiva 407 · 21/12/2026 (backup e recovery, CRQ-RS 2026)",
+ "caderno": "pessoal/gaby/simulados/gerados/2026-12-21_discursiva_backup/discursiva.md",
+ "pedidos": [
+  "a) Importância do backup para o CRQ-V",
+  "a) PELO MENOS TRÊS práticas recomendadas",
+  "b) Etapas de recovery",
+  "b) Como garantir integridade e consistência",
+  "c) Medidas técnicas",
+  "c) Medidas administrativas"
+ ]
+}

@@ -1,0 +1,18 @@
+#separator:tab
+#html:false
+#tags column:3
+Backup incremental	Copia o que mudou desde o último backup de qualquer tipo; restaura com completo + todos os incrementais.	COFEN_tic backup 2026-12-18
+Backup diferencial	Copia o que mudou desde o último completo; restaura com completo + último diferencial.	COFEN_tic backup 2026-12-18
+Regra 3-2-1	3 cópias, 2 mídias diferentes, 1 fora do local.	COFEN_tic backup 2026-12-18
+RAID e replicação × backup	Replicam também exclusões e corrupção: não substituem backup.	COFEN_tic backup 2026-12-18
+RPO	Quanto dado se pode perder; define a frequência do backup.	COFEN_tic continuidade 2026-12-18
+RTO	Em quanto tempo o serviço tem de voltar; define a estratégia de recuperação.	COFEN_tic continuidade 2026-12-18
+BIA	Análise de impacto no negócio: processos críticos, impactos e RTO/RPO. Vem antes da estratégia.	COFEN_tic continuidade 2026-12-18
+PCN × PRD	PCN mantém o negócio; PRD (DRP) recupera a TI.	COFEN_tic continuidade 2026-12-18
+Alta disponibilidade	Redundância + failover automático + sem ponto único de falha.	COFEN_tic infra 2026-12-18
+Hipervisor tipo 1 × tipo 2	Tipo 1 roda direto no hardware (ESXi, Hyper-V); tipo 2 sobre um SO (VirtualBox).	COFEN_tic infra 2026-12-18
+Snapshot × backup	Snapshot fica no mesmo storage: não é backup.	COFEN_tic infra 2026-12-18
+NAS × SAN	NAS: arquivos (NFS, SMB). SAN: blocos em rede dedicada (FC, iSCSI).	COFEN_tic infra 2026-12-18
+Implantação big bang × fases × paralela	Tudo de uma vez; por módulo; antigo e novo juntos por um tempo.	COFEN_tic infra 2026-12-18
+Cutover	Momento da virada: janela, backup antes, rollback, validação e comunicação.	COFEN_tic infra 2026-12-18
+CERT.br: backup	Duas cópias em locais diferentes, mídia desconectada, testar de tempos em tempos e criptografar.	COFEN_tic backup 2026-12-18

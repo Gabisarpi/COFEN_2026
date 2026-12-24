@@ -1,0 +1,9 @@
+#separator:tab
+#html:false
+#tags column:3
+Estudo de caso (discursiva Quadrix)	Aplicar ao órgão e ao incidente do enunciado, não só definir.	COFEN_tic discursiva 2026-12-21
+Etapas de recovery	Conter → avaliar → ponto íntegro → restaurar em ambiente controlado → logs → verificar → testar → produção.	COFEN_tic backup 2026-12-21
+Integridade após restauração	Verificar consistência referencial, conciliar registros, testes funcionais.	COFEN_tic backup 2026-12-21
+Medidas administrativas de backup	Política formal com RPO/RTO e responsáveis, gestão de mudanças, capacitação, exercícios.	COFEN_tic backup 2026-12-21
+Medidas técnicas de backup	Monitoramento e alertas, cópia offline/imutável, criptografia, credenciais segregadas, MFA.	COFEN_tic backup 2026-12-21
+Redundância × backup	Redundância dá disponibilidade; não substitui backup porque replica a corrupção.	COFEN_tic backup 2026-12-21

@@ -1,0 +1,16 @@
+{
+ "title": "19/12 · Redes + Língua Portuguesa",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 19/12 (dia de 5 h)",
+ "h1": "Redes (OSI, TCP/IP, IPv6, DNS, VLAN, NAT, VPN, Wi-Fi) e Língua Portuguesa (texto da prova do COREN-PR)",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos: redes de computadores. Básicos: Língua Portuguesa.</p>\n<p><b>Fontes oficiais.</b> Os itens de redes trazem a RFC ou norma de referência (RFC 9293 TCP, RFC 8200 IPv6, RFC 1035 DNS, RFC 2131 DHCP, RFC 3022 NAT, RFC 4301 IPsec, IEEE 802.1Q/802.1X, ISO/IEC 7498-1) no campo \"Fonte\" de cada resolução.</p>\n<p><b>Calibração (perfil).</b> Todos os 39 itens são reais Quadrix. A parte de LP usa o texto da prova do COREN-PR 2024, a mais próxima do contexto do Cofen.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-19-redes-lp-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-19_redes_lingua-portuguesa/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.redes",
+ "peso": 1,
+ "ancoragem_acervo": "cfn_2024 #77-81; coren_pr_2024 #1-15 #76-78; crefito17_2026 #75-80; cref11_2026 #78 #81-83; crf_pr_2025 #86-90; crmv_go_2025 #74",
+ "respostas": "pessoal/gaby/respostas/2026-12-19_redes_lingua-portuguesa.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}
