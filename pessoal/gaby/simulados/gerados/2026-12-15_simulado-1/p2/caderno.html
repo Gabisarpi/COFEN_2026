@@ -711,7 +711,8 @@ const inNuc=it=>!S.nucs.length||S.nucs.includes(it.n);
 const naFiltro=(it,f)=>f==="all"||(f==="rev"?["se","de","ds","b"].includes(lastCat(it)):lastCat(it)===f);
 
 function rankTable(){
-  $("#rank").innerHTML=NUC.map(n=>`<tr><td><b>${n.id}</b> ${n.t}</td><td>${n.ed}</td><td class="n">${n.provas}</td><td class="n">${n.itens}</td></tr>`).join("");
+  const rk=$("#rank"); if(!rk) return;
+  rk.innerHTML=NUC.map(n=>`<tr><td><b>${n.id}</b> ${n.t}</td><td>${n.ed}</td><td class="n">${n.provas}</td><td class="n">${n.itens}</td></tr>`).join("");
 }
 
 function codeBox(code, lang){
