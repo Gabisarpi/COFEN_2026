@@ -1,0 +1,16 @@
+{
+ "title": "26/12 · Fundamentos de TI + RLM",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 26/12 (dia de 5 h)",
+ "h1": "Fundamentos de TI (arquitetura, hardware, sistemas operacionais, Linux, nuvem e virtualização) + Raciocínio lógico (conjuntos, problemas, probabilidade e contagem)",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Específicos, bloco 1: fundamentos (arquitetura, hardware e software, SO Windows/Linux, internet, nuvem). Básicos: raciocínio lógico-matemático.</p>\n<p><b>Fontes.</b> Gabarito definitivo da Quadrix; Tanenbaum e Stallings (arquitetura e SO); Linux man-pages; NIST SP 800-145; ITU-T Y.2060.</p>\n<p><b>Calibração.</b> 46 itens reais da Quadrix e 2 inéditos. RLM em blocos completos, com o passo a passo de cada conta conferido.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-26-fundamentos-rlm-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-26_fundamentos-de-ti_rlm/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.fundamentos",
+ "peso": 1,
+ "ancoragem_acervo": "coffito_2023 #71-80; cfn_2024 #71-75; coren_pr_2024 #79 #80; cref11_2026 #17-23 #26-28 #71-76; crp_sp_2025 #73-75; crefito17_2026 #26-28; crf_pr_2025 #21-24; cro_sp_2025 #21-23",
+ "respostas": "pessoal/gaby/respostas/2026-12-26_fundamentos-de-ti_rlm.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

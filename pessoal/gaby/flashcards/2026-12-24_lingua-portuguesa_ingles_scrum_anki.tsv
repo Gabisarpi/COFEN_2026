@@ -1,0 +1,19 @@
+#separator:tab
+#html:false
+#tags column:3
+Sujeito posposto	Correto; colocar antes é opção de estilo, não correção obrigatória.	cofen lp
+Vírgula com conectivo intercalado	'A norma, portanto, resguarda': vírgulas obrigatórias.	cofen lp
+Vírgula de elipse (zeugma)	Marca o verbo omitido: 'a publicidade como regra e o sigilo, como exceção'.	cofen lp
+'Sem nós,' é oração?	Não: sem verbo, é adjunto adverbial; vírgula facultativa.	cofen lp
+Anáfora × catáfora	Anáfora retoma o que veio antes; catáfora anuncia o que vem depois.	cofen lp
+Predicativo do objeto	Tornar/considerar + objeto + qualidade: 'torna o papel indispensável'.	cofen lp
+'Para que' + modo verbal	Oração final: subjuntivo ('para que seja').	cofen lp
+Gerúndio 'reafirmando'	Ação simultânea ou modo, não posterior.	cofen lp
+Out of the blue	De repente, sem aviso.	cofen ingles
+Moreover × however	Moreover = furthermore (adição); however = contraste.	cofen ingles
+Adjetivo × advérbio em inglês	Verbo de ação pede advérbio: works quickly.	cofen ingles
+Past perfect	had + particípio: ação anterior a outra no passado.	cofen ingles
+Product Owner	Maximiza o valor e gerencia/ordena o Product Backlog; é uma pessoa.	cofen scrum
+Daily Scrum	15 min, dos Developers, para inspecionar o progresso rumo à Meta da Sprint.	cofen scrum
+Artefatos e compromissos do Scrum	Product Backlog → Meta do Produto; Sprint Backlog → Meta da Sprint; Incremento → Definição de Pronto.	cofen scrum
+PMBOK 7	12 princípios e 8 domínios de desempenho, para qualquer abordagem.	cofen projetos

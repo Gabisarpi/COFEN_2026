@@ -1,0 +1,12 @@
+#separator:tab
+#html:false
+#tags column:3
+Índice em banco de dados	Acelera busca e ordenação; custa espaço e deixa as escritas mais lentas.	cofen bd
+LIKE e índice	'%silva' (coringa inicial) impede o índice; 'silva%' permite.	cofen bd
+EXPLAIN	Mostra o plano de execução (varredura × índice, junções, custo).	cofen bd
+Consulta sargável	Filtro que permite usar o índice: sem função sobre a coluna, sem coringa inicial.	cofen bd
+Otimizador baseado em custo	Escolhe o plano pelas estatísticas; estatísticas desatualizadas → plano ruim.	cofen bd
+Visão materializada na otimização	Guarda o resultado de consultas pesadas (relatórios); precisa de refresh.	cofen bd
+Discursiva de otimização: aspecto b	Índices, evitar coringa inicial, EXPLAIN, evitar SELECT *, estatísticas, particionamento.	cofen discursiva
+JSON × XML	JSON: chave-valor, objetos e listas, sem comentários. XML: tags e atributos, mais verboso.	cofen fund
+GLPI · Zabbix · DokuWiki	Central de serviços e ativos · monitoramento · wiki em arquivos de texto.	cofen fund

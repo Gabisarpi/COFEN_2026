@@ -1,0 +1,16 @@
+{
+ "title": "25/12 · Revisão leve + níveis de teste",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 25/12 (Natal: dia leve)",
+ "h1": "Revisão das suas lacunas (LGPD e Lei 9.784) com questões reais inéditas + P3 do dia: níveis e tipos de teste",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Dia leve de Natal.</b> Sem tema novo: 13 itens reais da Quadrix, ainda não vistos, sobre as matérias em que você teve dúvida (LGPD em 02/12; Lei 9.784, reforço pedido em 01/12), e 6 itens sobre níveis de teste.</p>\n<p><b>Fontes.</b> Lei 13.709/2018 e Lei 9.784/1999 (Planalto); ISTQB CTFL 4.0.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-25-revisao-testes-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-25_revisao-leve_niveis-de-teste/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.engsw",
+ "peso": 1,
+ "ancoragem_acervo": "coren_pr_2024 #48 #102 #103; cref11_2026 #107 #118 #120; crmv_go_2025 #80; crp_sp_2025 #54; crefito17_2026 #51 #55 #112; cfo_2024 #48 #49",
+ "respostas": "pessoal/gaby/respostas/2026-12-25_revisao-leve_niveis-de-teste.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

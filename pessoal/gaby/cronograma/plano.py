@@ -139,6 +139,11 @@ MATERIAIS = {
  "21/12": [("Discursiva: backup e recovery (CRQ-RS)", "https://claude.ai/artifact/2jj6UNUg2MUqVPFjoLmL7B"), ("Bloco técnico (modo prova)", "https://claude.ai/artifact/Pz4TqQCh4ModKhoyhuqUq1")],
  "22/12": [("Caderno: banco de dados", "https://claude.ai/artifact/L6TZffcZsAncCt78qLJCdZ")],
  "23/12": [("Caderno: eng. de software + RLM", "https://claude.ai/artifact/3GtWWEHp9UcRysgyr1bq5B")],
+ "24/12": [("Caderno: LP + Inglês + Scrum", "https://claude.ai/artifact/H1mC9gCTbHsUbR7vNnZxCp")],
+ "25/12": [("Caderno: revisão leve + níveis de teste", "https://claude.ai/artifact/GnXuva2V3VM7wtetCQrHFm")],
+ "26/12": [("Caderno: fundamentos de TI + RLM", "https://claude.ai/artifact/S4XukDEQiLKuwyM3UmR3za")],
+ "27/12": [("Discursiva: otimização de consultas", "https://claude.ai/artifact/XmrRCB5mTWd785AaGvTRhW"), ("Bloco técnico (modo prova)", "https://claude.ai/artifact/1PWz3pn1BojkScfrvQP8z6")],
+ "28/12": [("Caderno: ética, LAI e anticorrupção", "https://claude.ai/artifact/3VBTb86a2tFjstqqi5C7sd")],
 }
 
 FERIADOS = {

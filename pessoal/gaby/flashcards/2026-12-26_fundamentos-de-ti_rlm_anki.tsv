@@ -1,0 +1,18 @@
+#separator:tab
+#html:false
+#tags column:3
+Hierarquia de memória	Registradores → L1 → L2 → L3 → RAM → disco (mais perto = menor e mais rápida).	cofen fund
+RISC × CISC	RISC: simples, tamanho fixo, muitos registradores. CISC: complexa, várias operações por instrução. Ambos usam pipeline.	cofen fund
+Barramento síncrono × assíncrono	Clock comum × handshaking.	cofen fund
+Thread × processo	Threads compartilham memória do processo; cada uma tem pilha e registradores.	cofen fund
+Tabela de páginas e TLB	Tabela na RAM; TLB é a cache das traduções.	cofen fund
+Chamada de sistema	Interface do kernel para o processo pedir serviços privilegiados.	cofen fund
+Linux: head, tail, tac, touch	Primeiras linhas · últimas · ao contrário · atualiza a data.	cofen linux
+cron às 21 h todos os dias	0 21 * * * (crontab -e).	cofen linux
+chown no Linux	Só o root muda o dono; o dono muda as permissões (chmod).	cofen linux
+IaaS × PaaS × SaaS	SO é do cliente · aplicação é do cliente · só o uso é do cliente.	cofen nuvem
+Hipervisor tipo 1 × 2	No hardware (ESXi, Hyper-V, KVM) × sobre um SO (VirtualBox).	cofen nuvem
+União de três conjuntos	Soma − interseções duplas + tripla.	cofen rlm
+Princípio multiplicativo	Resultados independentes se multiplicam: 6 × 6 × 6 = 216.	cofen rlm
+Pelo menos um (2 estados por item)	2ⁿ − 1.	cofen rlm
+Probabilidade da união	P(A) + P(B) − P(A ∩ B).	cofen rlm

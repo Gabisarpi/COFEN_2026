@@ -1,0 +1,14 @@
+#separator:tab
+#html:false
+#tags column:3
+LGPD: alcance (art. 3º)	Pessoa natural ou jurídica, de direito público ou privado.	cofen lgpd
+Finalidade × adequação × necessidade	Para quê · combina com o para quê · só o mínimo.	cofen lgpd
+LGPD art. 16: conservar dados	Obrigação legal ou regulatória, pesquisa, transferência autorizada, uso exclusivo anonimizado.	cofen lgpd
+Transferência internacional	Permitida para país ou organismo com grau de proteção adequado (art. 33, I).	cofen lgpd
+Lei 9.784: forma dos atos (art. 22)	Não dependem de forma determinada, salvo exigência legal.	cofen 9784
+Intimação de desconhecidos	Publicação oficial (art. 26, § 4º).	cofen 9784
+Cônjuge testemunha	Impedimento (art. 18), não suspeição.	cofen 9784
+Níveis de teste (ISTQB)	Componente → integração → sistema → aceitação.	cofen testes
+Teste de integração	Interfaces e interações entre componentes ou sistemas.	cofen testes
+Aceitação alfa × beta	Alfa no ambiente do fornecedor; beta no ambiente do usuário.	cofen testes
+Confirmação × regressão	Reteste do defeito corrigido × verificar se a mudança quebrou outra coisa.	cofen testes

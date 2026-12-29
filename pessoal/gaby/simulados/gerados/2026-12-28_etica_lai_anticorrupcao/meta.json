@@ -1,0 +1,16 @@
+{
+ "title": "28/12 · Ética, LAI e Lei Anticorrupção",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 28/12 (dia de 5 h)",
+ "h1": "Ética no serviço público, Lei de Acesso à Informação (Lei 12.527/2011 e Decreto 7.724/2012) e Lei Anticorrupção (Lei 12.846/2013 e Decreto 11.129/2022)",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Bloco 7 (ética, LAI) e legislação complementar (Lei 12.846/2013).</p>\n<p><b>Fontes oficiais.</b> Textos da Lei 12.527/2011, do Decreto 7.724/2012, da Lei 12.846/2013, do Decreto 11.129/2022, do Decreto 1.171/1994 e da Lei 12.813/2013, conferidos no Planalto em 28/12/2026.</p>\n<p><b>Calibração.</b> 34 itens reais da Quadrix (CREFITO-17 2026, CRO-SP 2025, CRP-SP 2025, COFFITO 2023, COREN-PR 2024) e 2 inéditos.</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-28-etica-lai-anticorrupcao-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-28_etica_lai_anticorrupcao/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "esp.tic.etica",
+ "peso": 1,
+ "ancoragem_acervo": "crefito17_2026 #56-60 #66-70; coffito_2023 #50-53; crp_sp_2025 #50 #51 #55-60; cro_sp_2025 #56-65; coren_pr_2024 #41 #42",
+ "respostas": "pessoal/gaby/respostas/2026-12-28_etica_lai_anticorrupcao.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

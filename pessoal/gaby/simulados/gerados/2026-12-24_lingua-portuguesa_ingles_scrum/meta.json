@@ -1,0 +1,16 @@
+{
+ "title": "24/12 · LP + Inglês + Scrum",
+ "eyebrow": "COFEN 2026 · Cargo 407 Analista de TIC · Material do dia 24/12 (dia de 5 h)",
+ "h1": "Língua Portuguesa e Inglês técnico com provas reais da Quadrix de 2026 + P3 do dia: Scrum e PMBOK 7",
+ "lede": "{N} itens em {NUC} núcleos: {REAIS} reais do acervo e {VAR} variações inéditas. A resolução de cada item só abre depois que você marca a resposta e a confiança.",
+ "method_html": "<p><b>Edital.</b> Básicos: Língua Portuguesa e Língua Inglesa. P3 do dia: Scrum (engenharia de software).</p>\n<p><b>Seu pedido de 16/12.</b> Mais questões <b>originais</b> da Quadrix de português: os 24 itens de LP são as provas de 2026 do CREFITO-17 e do CREF-11 (cargos de TI), com os textos completos.</p>\n<p><b>Fontes.</b> Gabarito definitivo da Quadrix; norma-padrão (Bechara; Cunha e Cintra); Cambridge Dictionary; The Scrum Guide (2020); PMI, PMBOK Guide.</p>\n<p><b>Calibração.</b> 43 itens reais da Quadrix e 3 inéditos (Scrum e PMBOK 7).</p>\n<div class=\"tbl\"><table><thead><tr><th>Núcleo</th><th>Edital</th><th class=\"n\">Provas</th><th class=\"n\">Itens no acervo</th></tr></thead><tbody id=\"rank\"></tbody></table></div>",
+ "key": "cofen-gaby-2026-12-24-lp-ingles-scrum-v1",
+ "material": "pessoal/gaby/simulados/gerados/2026-12-24_lingua-portuguesa_ingles_scrum/caderno.html",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "eixo": "basicos.lp",
+ "peso": 1,
+ "ancoragem_acervo": "crefito17_2026 #1-16 #29-40 #95; cref11_2026 #1-8 #36-38 #95 #96; crf_pr_2025 #119",
+ "respostas": "pessoal/gaby/respostas/2026-12-24_lingua-portuguesa_ingles_scrum.yaml",
+ "resp_dir": "pessoal/gaby/respostas/"
+}

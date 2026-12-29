@@ -1,0 +1,21 @@
+{
+ "title": "Discursiva · otimização de consultas (CRP-SP 2025) · 27/12/2026",
+ "h1": "Discursiva · Técnicas de otimização de consultas em bancos de dados relacionais (CRP-SP 2025)",
+ "subtitle": "COFEN 2026 · Cargo 407 · 20 a 30 linhas · Enter = nova linha",
+ "pessoa": "gaby",
+ "cargo": "tic",
+ "questao": "Discursiva",
+ "min": 20,
+ "max": 30,
+ "width": 60,
+ "key": "cofen-gaby-disc-consultas-2026-12-27",
+ "out_path": "pessoal/gaby/respostas/2026-12-27_discursiva_otimizacao-consultas/resposta.md",
+ "md_title": "# Resposta da candidata — Discursiva 407 · 27/12/2026 (otimização de consultas, CRP-SP 2025)",
+ "caderno": "pessoal/gaby/simulados/gerados/2026-12-27_discursiva_otimizacao-consultas/discursiva.md",
+ "pedidos": [
+  "a) Importância da otimização com grande volume de dados",
+  "b) Técnicas para otimizar consultas SQL (nomeie pelo menos três)",
+  "c) Exemplo prático (real ou hipotético) do impacto negativo",
+  "c) …e a solução para o exemplo"
+ ]
+}
