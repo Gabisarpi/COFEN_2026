@@ -1,13 +1,13 @@
-"""Junta os resumos de pessoal/gaby/resumos/ numa apostila única (HTML para wkhtmltopdf). Uso: python3 tools/apostila_resumos.py e depois wkhtmltopdf."""
+"""Junta os resumos aprofundados (pessoal/gaby/revisao/<dia>/resumo-aprofundado_*.md) numa apostila única (HTML para wkhtmltopdf). Uso: python3 tools/apostila_resumos.py e depois wkhtmltopdf."""
 import sys,re,html,glob
 sys.path.insert(0,"tools")
 from correcao_html import CSS, inline, md
-fs=sorted(glob.glob("pessoal/gaby/resumos/2026-*_resumo_*.md"))
+fs=sorted(glob.glob("pessoal/gaby/revisao/2026-*/resumo-aprofundado_*.md"))
 parts=[];toc=[]
 for i,f in enumerate(fs):
     t=open(f,encoding="utf-8").read()
     m=re.search(r"^# (.+)$",t,re.M); title=m.group(1).strip(); body=t.replace(m.group(0),"",1)
-    title=title.replace("Resumo de estudo — ","")
+    title=title.replace("Resumo de estudo — ","").replace("Resumo aprofundado — ","")
     toc.append(f'<li><a href="#d{i}">{inline(title)}</a></li>')
     parts.append(f'<section class="dia" id="d{i}"><h1>{inline(title)}</h1><div class="card">{md(body)}</div></section>')
 extra="""
