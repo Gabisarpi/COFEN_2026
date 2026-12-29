@@ -100,7 +100,8 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 11 · OLA com o cliente | C | **E** | SLA com o cliente · OLA com a casa · UC com o fornecedor. |
+| Teste-se 5, 7, 13 (acertei na dúvida) | — | — | Fiscal administrativo apoia glosa; fiscal registra, não decide sanção; SLA é acordado com o cliente. |
 
 ## Amanhã
 

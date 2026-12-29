@@ -1,4 +1,4 @@
-atualizado: "2026-12-17"
+atualizado: "2026-12-28"
 prova: "2027-02-28"
 notas: |
   Ledger da Gaby (COFEN 407 TIC). Preencher após correções.
@@ -16,6 +16,11 @@ notas: |
   02/12 · Caderno (LGPD + criptografia): 20/27 (líquido +13), o mais baixo até agora. LGPD 14/21, criptografia 6/6. 1 erro com certeza (perfil comportamental). 13 dos 21 itens de LGPD marcados na dúvida. Teste-se 12/14 (errou 7 e 14).
   09/12 · Caderno (Lei 14.133): 12/17 (líquido +7). Modalidades e forma 1/4. 1 erro com certeza (ETP, 'ciclo de vida do projeto'). 7 itens na dúvida. Teste-se 13/14 (errou 8).
   10/12 · Teste-se (IN SGD 94 + SLA): 13/14; errou 11 (OLA com cliente externo); na dúvida, acertou 5 (fiscal administrativo e glosa), 7 (fiscais não decidem sanções) e 13 (SLA compartilhado com o cliente). Caderno ainda sem resultado. Ela pediu reforço de SLA × OLA × UC.
+  10/12 · Teste-se 13/14 (errou 11: OLA × SLA). Dúvidas que acertou: 5 (fiscal administrativo e glosa), 7 (fiscais não decidem sanção), 13 (SLA compartilhado com o cliente). Gaby pediu reforço em SLA/OLA/UC. Caderno marcado como feito no painel, sem arquivo de resultado.
+  11/12 · Teste-se ITIL 4: 13/14 (errou 2: a cadeia de valor tem 6 atividades). Caderno feito, sem arquivo de resultado.
+  12/12 · Teste-se COBIT + riscos: 14/14. Caderno feito, sem arquivo de resultado.
+  14/12 · Caderno feito (sem arquivo de resultado). Palavras da Gaby: 'preciso estudar melhor Scrum e PMBOK 7'.
+  16/12 · Teste-se LP + SQL: 11/14 (errou 3 'enquanto' = 'ao passo que', 9 qualidade básica do texto oficial é a clareza, 13 NULL com IS NULL). Pediu mais questões ORIGINAIS da Quadrix de português e de SQL. Dia parcial no painel.
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -452,7 +457,88 @@ entradas:
     detalhes:
       - "Teste-se 10/12, item 11: errou 'O OLA é firmado com o cliente externo' (gabarito E); dúvida no item 13 (SLA compartilhado com o cliente)"
       - "Âncora: SLA com o cliente · OLA com a casa · UC com o fornecedor."
+      - "28/12: Gaby pediu reforço explícito em SLA, OLA e UC; dúvidas (acertadas) nos itens 5, 7 e 13 do Teste-se de 10/12 (fiscal administrativo e glosa; fiscais não decidem sanção; SLA compartilhado com o cliente)."
     fontes:
       - tipo: revisao
         path: pessoal/gaby/revisao/2026-12-10_in-sgd-94_sla-ola/folha-de-estudo_in-sgd-94_sla-ola.md
         data: "2026-12-10"
+  - id: itil4-cadeia-valor-6-atividades
+    tag: esp.tic.govti
+    tema: "ITIL 4: a cadeia de valor de serviço tem 6 atividades (planejar, melhorar, engajar, desenho e transição, obter/construir, entregar e suportar)"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-11"
+    ultima_data: "2026-12-11"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Teste-se 11/12, item 2: errou 'A cadeia de valor de serviço tem seis atividades' (gabarito C)"
+      - "Âncora: P-M-E-D-O-E — planejar, melhorar, engajar, desenho e transição, obter/construir, entregar e suportar; ordem flexível."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-11_itil-4/folha-de-estudo_itil-4.md
+        data: "2026-12-11"
+  - id: scrum-pmbok7
+    tag: esp.tic.govti
+    tema: "Scrum (Guia 2020: papéis, eventos, artefatos e compromissos) e PMBOK 7 (12 princípios, 8 domínios)"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-14"
+    ultima_data: "2026-12-14"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "14/12: a própria Gaby registrou 'preciso estudar melhor Scrum e PMBOK 7' (caderno de planejamento e controle de TIC)."
+      - "Âncora: PMBOK 7 = 12 princípios + 8 domínios; Scrum = 3 responsabilidades, 5 eventos, 3 artefatos com 3 compromissos."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-14_planejamento-controle-tic/folha-de-estudo_planejamento-controle-tic.md
+        data: "2026-12-14"
+  - id: lp-conectivos-contraste
+    tag: basicos.lp
+    tema: "Conectivos: 'enquanto' de contraste = 'ao passo que' (mesma relação)"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-16"
+    ultima_data: "2026-12-16"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Teste-se 16/12, item 3: errou ''Enquanto' de contraste pode ser substituído por 'ao passo que'' (gabarito C)"
+      - "Âncora: 'enquanto' (contraste simultâneo) = 'ao passo que'; reescrita certa = mesma relação de sentido."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-16_lingua-portuguesa_sql/folha-de-estudo_lingua-portuguesa_sql.md
+        data: "2026-12-16"
+  - id: redacao-oficial-clareza
+    tag: basicos.lp
+    tema: "Redação oficial (MRPR, 3ª ed.): a qualidade básica é a clareza"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-16"
+    ultima_data: "2026-12-16"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Teste-se 16/12, item 9: errou 'A qualidade básica do texto oficial é a impessoalidade' (gabarito E: é a clareza)"
+      - "Âncora: clareza primeiro; impessoalidade é um dos atributos, não o básico."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-16_lingua-portuguesa_sql/folha-de-estudo_lingua-portuguesa_sql.md
+        data: "2026-12-16"
+  - id: sql-null-is-null
+    tag: esp.tic.bd
+    tema: "SQL: NULL só se testa com IS NULL / IS NOT NULL"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-16"
+    ultima_data: "2026-12-16"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Teste-se 16/12, item 13: errou ''WHERE coluna = NULL' encontra os registros nulos' (gabarito E)"
+      - "Âncora: NULL é 'desconhecido'; '= NULL' nunca é verdadeiro → IS NULL."
+    fontes:
+      - tipo: revisao
+        path: pessoal/gaby/revisao/2026-12-16_lingua-portuguesa_sql/folha-de-estudo_lingua-portuguesa_sql.md
+        data: "2026-12-16"

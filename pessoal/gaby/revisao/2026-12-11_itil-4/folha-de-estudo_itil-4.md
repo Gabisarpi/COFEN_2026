@@ -104,7 +104,7 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 2 · cadeia de valor tem 6 atividades | E | **C** | Planejar, melhorar, engajar, desenho e transição, obter/construir, entregar e suportar. |
 
 ## Amanhã
 

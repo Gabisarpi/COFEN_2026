@@ -107,7 +107,7 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Scrum e PMBOK 7 (autoavaliação) | — | — | PMBOK 7 = 12 princípios + 8 domínios; Scrum = 3 responsabilidades, 5 eventos, 3 artefatos. |
 
 ## Amanhã
 

@@ -102,7 +102,7 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 14/14 | — | — | Sem erros. |
 
 ## Amanhã
 

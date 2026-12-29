@@ -114,7 +114,9 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 3 · 'enquanto' = 'ao passo que' | E | **C** | Mesma relação de contraste: troca mantém o sentido. |
+| Teste-se 9 · qualidade básica do texto oficial | C (impessoalidade) | **E** | A básica é a clareza. |
+| Teste-se 13 · WHERE coluna = NULL | C | **E** | NULL só com IS NULL. |
 
 ## Amanhã
 
