@@ -117,6 +117,13 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 | Teste-se 3 · 'enquanto' = 'ao passo que' | E | **C** | Mesma relação de contraste: troca mantém o sentido. |
 | Teste-se 9 · qualidade básica do texto oficial | C (impessoalidade) | **E** | A básica é a clareza. |
 | Teste-se 13 · WHERE coluna = NULL | C | **E** | NULL só com IS NULL. |
+| Caderno LP2-3 · 'desde então' (certeza) | C | **E** | 'Então' retoma a entrada da mulher no mercado, não a queda da fecundidade. |
+| Caderno LP2-5 · 'se fosse o caso de haverem' | C | **E** | Haver = existir é impessoal: 'haver', nunca 'haverem'. |
+| Caderno LP1-9 · 'criando' → 'e cria' | E | **C** | Mesma soma de ações, concordância com 'Isso' mantida. |
+| Caderno LP2-2 · 'não previsto pela teoria' = 'não provável' | E | **C** | Paráfrase, não extrapolação. |
+| Caderno SQ1-2, SQ1-3, SQ2-3 · tabela associativa, índice no WHERE, COUNT + GROUP BY | E | **C** | Os três eram C: FK dupla = tabela associativa; filtro frequente = índice; GROUP BY + COUNT(*) = contagem por grupo. |
+
+**Caderno:** 20/27 (líquido +13) · LP 16/4 · SQL 4/3 · 1 erro com certeza.
 
 ## Amanhã
 

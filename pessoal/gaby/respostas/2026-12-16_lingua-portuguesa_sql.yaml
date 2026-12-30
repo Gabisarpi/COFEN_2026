@@ -1,0 +1,195 @@
+material: pessoal/gaby/simulados/gerados/2026-12-16_lingua-portuguesa_sql/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-29"
+eixo: basicos.lp
+itens:
+  - id: LP1-1
+    origem: "COFFITO 2023 · Analista de TI (403) · item 1"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "igualmente afetados"
+  - id: LP1-2
+    origem: "COFFITO 2023 · Analista de TI (403) · item 2"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "violência ... tem crescido entre os homens"
+  - id: LP1-3
+    origem: "COFFITO 2023 · Analista de TI (403) · item 3"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "representa um grande avanço"
+  - id: LP1-4
+    origem: "COFFITO 2023 · Analista de TI (403) · item 4"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "por serem mais vulneráveis ao aliciamento"
+  - id: LP1-5
+    origem: "COFFITO 2023 · Analista de TI (403) · item 5"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "restrição de circulação ... mulheres"
+  - id: LP1-6
+    origem: "COFFITO 2023 · Analista de TI (403) · item 6"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "ao passo que ... da mesma maneira"
+  - id: LP1-7
+    origem: "COFFITO 2023 · Analista de TI (403) · item 7"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "usufruindo ... desfrutando"
+  - id: LP1-8
+    origem: "COFFITO 2023 · Analista de TI (403) · item 8"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "faz referência à expressão “violência sexual”"
+  - id: LP1-9
+    origem: "COFFITO 2023 · Analista de TI (403) · item 9"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "criando ... e cria"
+  - id: LP1-10
+    origem: "COFFITO 2023 · Analista de TI (403) · item 10"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "facultativo ... “a violência”"
+  - id: LP2-1
+    origem: "COFFITO 2023 · Analista de TI (403) · item 11"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "queda nas taxas de fecundidade e ao aumento das taxas de escolaridade"
+  - id: LP2-2
+    origem: "COFFITO 2023 · Analista de TI (403) · item 12"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "não era um acontecimento provável"
+  - id: LP2-3
+    origem: "COFFITO 2023 · Analista de TI (403) · item 13"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "remete ao momento em que teve início “a queda nas taxas”"
+  - id: LP2-4
+    origem: "COFFITO 2023 · Analista de TI (403) · item 14"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "sujeito da forma verbal “começaram”"
+  - id: LP2-5
+    origem: "COFFITO 2023 · Analista de TI (403) · item 15"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "haverem"
+  - id: LP2-6
+    origem: "COFFITO 2023 · Analista de TI (403) · item 16"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "decerto ... possivelmente ... não o sentido"
+  - id: LP2-7
+    origem: "COFFITO 2023 · Analista de TI (403) · item 17"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "omissão da vírgula ... “Sendo assim”"
+  - id: LP2-8
+    origem: "COFFITO 2023 · Analista de TI (403) · item 18"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "facultativo ... “por exemplo”"
+  - id: LP3-1
+    origem: "COFFITO 2023 · Analista de TI (403) · item 19"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "qualidade básica ... impessoalidade"
+  - id: LP3-2
+    origem: "COFFITO 2023 · Analista de TI (403) · item 20"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "diagramação única"
+  - id: SQ1-1
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 91"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "HAVING atua antes de WHERE"
+  - id: SQ1-2
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 92"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "tabela de relacionamento ... chaves estrangeiras"
+  - id: SQ1-3
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 93"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "índice sobre a coluna especialidade"
+  - id: SQ1-4
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 94"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "SELECT integra a DDL"
+  - id: SQ2-1
+    origem: "CRO-SP 2025 · Analista de Suporte de TI (407) · item 81"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "GROUP BY ... COUNT() ou SUM()"
+  - id: SQ2-2
+    origem: "CRMV-GO 2025 · Analista Adm. – TI (400) · item 87"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "= NULL"
+  - id: SQ2-3
+    origem: "IBICT 2024 · Tecnologista TI · item 98"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "COUNT(*) ... GROUP BY Autores.Nome"

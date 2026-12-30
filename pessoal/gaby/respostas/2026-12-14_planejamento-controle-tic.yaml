@@ -1,0 +1,111 @@
+material: pessoal/gaby/simulados/gerados/2026-12-14_planejamento-controle-tic/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-28"
+eixo: esp.tic.gestao
+itens:
+  - id: Q1-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "diagnóstico, planejamento e gestão ... determinado período"
+  - id: Q1-2
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "independe do planejamento estratégico ... dispensa aprovação"
+  - id: Q1-3
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "devem estar previstas no PDTIC"
+  - id: Q2-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 118"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "medir o desempenho de KPIs"
+  - id: Q2-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "KGIs ... objetivo foi alcançado · KPIs ... andamento"
+  - id: Q2-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "dispensa a definição de meta e de periodicidade"
+  - id: Q3-1
+    origem: "CRO-SP 2025 · Analista de Suporte de TI (407) · item 88"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "universais e aplicáveis, independentemente da abordagem"
+  - id: Q3-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 111"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "domínios de desempenho são opcionais"
+  - id: Q3-3
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 90"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "Definição e desdobramento ... 5Ds"
+  - id: Q4-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 114"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "CPI ... razão entre o valor agregado (EV) e o custo real (AC)"
+  - id: Q4-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 115"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "custo estimado do trabalho já realizado"
+  - id: Q4-3
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "SPI é de 0,8 ... indica atraso"
+  - id: Q5-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 112"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "Product Owner é o responsável por garantir o valor"
+  - id: Q5-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 113"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "atribuir tarefas ... aprovar as entregas"
+  - id: Q5-3
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 120"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "Scrum Master ... definir o escopo ... autorizar mudanças no Product Backlog"

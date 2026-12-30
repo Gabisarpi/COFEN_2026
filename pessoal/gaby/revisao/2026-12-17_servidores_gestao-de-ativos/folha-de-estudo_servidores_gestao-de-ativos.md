@@ -110,7 +110,11 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 4 · AD funciona sem DNS | C | **E** | O AD depende do DNS para localizar os controladores de domínio. |
+| Teste-se 7 · ext4 tem journaling | E | **C** | ext3 e ext4 têm journaling; o ext2 não. |
+| Teste-se 8 · chgrp muda o grupo | E | **C** | chown = dono · chgrp = grupo · chmod = permissões. |
+
+**Teste-se:** 11/14 (anotado no painel). Caderno marcado como feito, sem arquivo de resultado.
 
 ## Amanhã
 

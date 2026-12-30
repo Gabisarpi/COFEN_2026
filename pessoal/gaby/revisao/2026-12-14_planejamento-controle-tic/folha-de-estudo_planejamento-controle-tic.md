@@ -108,6 +108,11 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
 | Scrum e PMBOK 7 (autoavaliação) | — | — | PMBOK 7 = 12 princípios + 8 domínios; Scrum = 3 responsabilidades, 5 eventos, 3 artefatos. |
+| Caderno Q4-2 · PV (certeza) | C | **E** | "Custo do trabalho já realizado" é o EV; PV é o orçamento do que estava previsto até a data. |
+| Caderno Q5-1 · PO responde pelo valor | E | **C** | O Product Owner maximiza o valor do produto (ordena o backlog). |
+| Caderno Q5-2 · Scrum Master atribui tarefas | C | **E** | Scrum Master facilita e remove impedimentos; os Developers se auto-organizam. |
+
+**Caderno:** 12/15 (líquido +9) · 1 erro com certeza.
 
 ## Amanhã
 

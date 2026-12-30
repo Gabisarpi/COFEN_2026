@@ -1,0 +1,286 @@
+material: pessoal/gaby/simulados/gerados/2026-12-15_simulado-1/p1/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-30"
+eixo: simulado
+itens:
+  - id: LP1-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 1"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 2"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-3
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 3"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: LP1-4
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 4"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: LP1-5
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 5"
+    resposta: E
+    gabarito: C
+    confianca: certeza
+    resultado: erro
+    gatilho: "—"
+  - id: LP1-6
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 6"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-7
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 7"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-8
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 8"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-9
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 9"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "—"
+  - id: LP1-10
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 10"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-11
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 11"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-12
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 12"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-13
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 13"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-14
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 14"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: LP1-15
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 15"
+    resposta: E
+    gabarito: C
+    confianca: certeza
+    resultado: erro
+    gatilho: "—"
+  - id: LP1-16
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 16"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-17
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 17"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP1-18
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 18"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LP2-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 19"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: LP2-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 20"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "—"
+  - id: RL1-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 21"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: RL1-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 22"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: RL1-3
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 23"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: RL1-4
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 24"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: RL2-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 25"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: RL2-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 26"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: RL2-3
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 27"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: RL3-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 28"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: RL3-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 29"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: RL3-3
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 30"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "—"
+  - id: ING-1
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 31"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-2
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 32"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-3
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 33"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-4
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 34"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-5
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 35"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-6
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 36"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-7
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 37"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-8
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 38"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ING-9
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 39"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: ING-10
+    origem: "CRP-SP 2025 · Especialista em Gestão de TIC (408) · item 40"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"

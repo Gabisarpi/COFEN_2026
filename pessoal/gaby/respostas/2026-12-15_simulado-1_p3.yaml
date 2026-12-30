@@ -1,0 +1,356 @@
+material: pessoal/gaby/simulados/gerados/2026-12-15_simulado-1/p3/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-30"
+eixo: simulado
+itens:
+  - id: T1-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 71"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 72"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 73"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-4
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 74"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-5
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 75"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-6
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 76"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-7
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 77"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-8
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 78"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-9
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 79"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T1-10
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 80"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 81"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 82"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 83"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-4
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 84"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-5
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 85"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-6
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 86"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-7
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 87"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-8
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 88"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-9
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 89"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T2-10
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 90"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 91"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 92"
+    resposta: E
+    gabarito: C
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: T3-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 93"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-4
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 94"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-5
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 95"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-6
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 96"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-7
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 97"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-8
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 98"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-9
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 99"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T3-10
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 100"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 101"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 102"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 103"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-4
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 104"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-5
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 105"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-6
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 106"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-7
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 107"
+    resposta: C
+    gabarito: E
+    confianca: certeza
+    resultado: erro
+    gatilho: "—"
+  - id: T4-8
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 108"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-9
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 109"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T4-10
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 110"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 111"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 112"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 113"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-4
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 114"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-5
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 115"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-6
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 116"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-7
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 117"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-8
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 118"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-9
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 119"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: T5-10
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 120"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"

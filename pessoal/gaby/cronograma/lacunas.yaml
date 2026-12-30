@@ -1,4 +1,4 @@
-atualizado: "2026-12-28"
+atualizado: "2026-12-30"
 prova: "2027-02-28"
 notas: |
   Ledger da Gaby (COFEN 407 TIC). Preencher após correções.
@@ -21,6 +21,10 @@ notas: |
   12/12 · Teste-se COBIT + riscos: 14/14. Caderno feito, sem arquivo de resultado.
   14/12 · Caderno feito (sem arquivo de resultado). Palavras da Gaby: 'preciso estudar melhor Scrum e PMBOK 7'.
   16/12 · Teste-se LP + SQL: 11/14 (errou 3 'enquanto' = 'ao passo que', 9 qualidade básica do texto oficial é a clareza, 13 NULL com IS NULL). Pediu mais questões ORIGINAIS da Quadrix de português e de SQL. Dia parcial no painel.
+  14/12 · Caderno (planejamento e controle de TIC): 12/15 (líquido +9). 1 erro com certeza (PV × EV, Q4-2); errou na dúvida os 2 de Scrum (PO responde pelo valor; Scrum Master não atribui tarefas). 5 acertos na dúvida.
+  15/12 · SIMULADO 1 (feito em 30/12, objetivas em 2h30 de 4h): P1 30/10 (+20), P2 27/3 (+24), P3 48/2 (+46); total +90/120 (75%), acima de todos os cortes. 6 erros com certeza (LP 5, 9, 15; padrão ofício 20; lógica 30; RAM 107), 9 na dúvida, 36 acertos na dúvida. Ponto fraco: LP de reescrita e interpretação (6 dos 15 erros). Discursiva (nuvem) ainda por fazer. Correção em respostas/2026-12-15_simulado-1/correcao.md.
+  17/12 · Teste-se (servidores e gestão de ativos): 11/14; errou 4 (AD depende de DNS), 7 (ext4 tem journaling) e 8 (chgrp muda o grupo). Caderno feito, sem arquivo de resultado.
+  16/12 · Caderno LP + SQL: 20/27 (líquido +13). LP 16/4, SQL 4/3. 1 erro com certeza ('então' retoma a entrada da mulher no mercado, LP2-3). Erros na dúvida: 'criando' → 'e cria' (C), 'haverem' (E), Atendimento como tabela associativa, índice no WHERE, COUNT com GROUP BY.
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -482,7 +486,7 @@ entradas:
     tag: esp.tic.govti
     tema: "Scrum (Guia 2020: papéis, eventos, artefatos e compromissos) e PMBOK 7 (12 princípios, 8 domínios)"
     severidade: media
-    ocorrencias: 1
+    ocorrencias: 2
     primeira_data: "2026-12-14"
     ultima_data: "2026-12-14"
     status: aberto
@@ -490,9 +494,13 @@ entradas:
     detalhes:
       - "14/12: a própria Gaby registrou 'preciso estudar melhor Scrum e PMBOK 7' (caderno de planejamento e controle de TIC)."
       - "Âncora: PMBOK 7 = 12 princípios + 8 domínios; Scrum = 3 responsabilidades, 5 eventos, 3 artefatos com 3 compromissos."
+      - "Caderno de 14/12: errou na dúvida Q5-1 (PO é quem responde por maximizar o valor → C) e Q5-2 (Scrum Master NÃO atribui tarefas nem aprova entregas → E). No Simulado 1 (P2) acertou os itens do Sistema Cofen; Scrum reforçado em 24/12."
     fontes:
       - tipo: revisao
         path: pessoal/gaby/revisao/2026-12-14_planejamento-controle-tic/folha-de-estudo_planejamento-controle-tic.md
+        data: "2026-12-14"
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-14_planejamento-controle-tic.yaml
         data: "2026-12-14"
   - id: lp-conectivos-contraste
     tag: basicos.lp
@@ -541,4 +549,212 @@ entradas:
     fontes:
       - tipo: revisao
         path: pessoal/gaby/revisao/2026-12-16_lingua-portuguesa_sql/folha-de-estudo_lingua-portuguesa_sql.md
+        data: "2026-12-16"
+  - id: lp-interpretacao-parafrase-extrapolacao
+    tag: basicos.lp
+    tema: "Interpretação: separar paráfrase (o texto sustenta) de extrapolação (o item acrescenta)"
+    severidade: alta
+    ocorrencias: 5
+    primeira_data: "2026-12-16"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 2
+    detalhes:
+      - "Simulado 1, P1: item 3 (E na dúvida; 'necessariamente' era paráfrase de 'relação intrínseca' → C), item 4 (C na dúvida; desigualdade social no mundo é extrapolação → E), item 5 (E com certeza; texto expositivo, sem posição explícita → C)."
+      - "16/12: LP2-3 com certeza ('desde então' retoma a entrada da mulher no mercado, não a queda da fecundidade → E); LP2-2 na dúvida ('não previsto pela teoria' = 'não provável' → C)."
+      - "Âncora: ache no texto a palavra que sustenta o item; se não achar, é extrapolação. Advérbio forte não é erro quando o texto diz o mesmo."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p1.yaml
+        data: "2026-12-30"
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml
+        data: "2026-12-16"
+  - id: lp-reescrita-grafia-crase-pronome
+    tag: basicos.lp
+    tema: "Reescrita: conferir o trecho novo letra por letra (grafia, crase, concordância, colocação pronominal)"
+    severidade: alta
+    ocorrencias: 4
+    primeira_data: "2026-12-16"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 2
+    detalhes:
+      - "Simulado 1, P1: item 9 com certeza ('apartir' não existe → E); item 15 com certeza ('à uma': não há crase antes de artigo indefinido; o item dizia que prejudicava a correção → C). Acertou na dúvida o 18 ('quando' atrai o pronome: próclise obrigatória)."
+      - "16/12: LP2-5 na dúvida ('haverem' = haver impessoal no plural → E); LP1-9 na dúvida ('criando' → 'e cria' mantém → C)."
+      - "Âncora: 1) o sentido se mantém? 2) o trecho novo está certo, letra por letra? 3) responda exatamente o que o item afirma (às vezes ele diz que PREJUDICA)."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p1.yaml
+        data: "2026-12-30"
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml
+        data: "2026-12-16"
+  - id: lp-denotativo-conotativo
+    tag: basicos.lp
+    tema: "Sentido denotativo × conotativo ('no imaginário do racista' = conotativo para a Quadrix)"
+    severidade: baixa
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Simulado 1, P1, item 14: marcou C na dúvida (denotativo); gabarito definitivo E. Item discutível, mas vale o oficial."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p1.yaml
+        data: "2026-12-30"
+  - id: redacao-oficial-padrao-oficio
+    tag: basicos.lp
+    tema: "Padrão ofício = nomenclatura e diagramação únicas (formato); o documento é o ofício (MRPR 3ª ed.)"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "Simulado 1, P1, item 20: marcou C com certeza em 'documento chamado padrão ofício' (gabarito E)."
+      - "Âncora: padrão ofício = formato; ofício = documento (substituiu aviso e memorando)."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p1.yaml
+        data: "2026-12-30"
+  - id: rlm-condicional-falsa-probabilidade
+    tag: basicos.rlm
+    tema: "Lógica: condicional falsa só V→F (começar por ela); probabilidade com espaço amostral reduzido"
+    severidade: media
+    ocorrencias: 2
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "Simulado 1, P1: item 30 com certeza (com M→C falsa, M=V e C=F; A↔M falsa → A=F; 'C e A' é F); item 21 na dúvida ('se for par' → 4 pares, 1 acima de 50 → 25%, C)."
+      - "Acertou na dúvida: 22 (C(10,2)=45), 27 (nunca forma PG), 28 (negação da bicondicional = ou… ou)."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p1.yaml
+        data: "2026-12-30"
+  - id: ingles-for-instance
+    tag: basicos.ingles
+    tema: "Sinônimos de conectivos: for instance = for example; however = nevertheless"
+    severidade: baixa
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Simulado 1, P1, item 39: E na dúvida (gabarito C)."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p1.yaml
+        data: "2026-12-30"
+  - id: adm-eficiencia-nao-afasta-legalidade
+    tag: comp.adm
+    tema: "Eficiência se exerce dentro da legalidade; ato só por interesse pessoal é desvio de finalidade"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Simulado 1, P2, item 58: C na dúvida em 'eficiência pode relativizar a estrita legalidade' (gabarito E). Acertou na dúvida o 59 (moralidade e desvio de finalidade)."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p2.yaml
+        data: "2026-12-30"
+  - id: const-brasileiro-nato
+    tag: comp.const
+    tema: "Cargos privativos de brasileiro nato (CF art. 12, § 3º): governador NÃO está no rol"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Simulado 1, P2, item 64: C na dúvida (gabarito E)."
+      - "Âncora: Presidente e Vice; presidentes da Câmara e do Senado; Ministro do STF; carreira diplomática; oficial das Forças Armadas; Ministro da Defesa."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p2.yaml
+        data: "2026-12-30"
+  - id: lindb-erro-grosseiro-decisor
+    tag: comp.adm
+    tema: "LINDB art. 28 + Decreto 9.830 art. 12: a responsabilidade pela opinião técnica não se estende automaticamente ao decisor"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Simulado 1, P2, item 69: C na dúvida em 'será automaticamente responsabilizado' (gabarito E)."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p2.yaml
+        data: "2026-12-30"
+  - id: hardware-compatibilidade-ram
+    tag: esp.tic.fundamentos
+    tema: "Compatibilidade de RAM depende do tipo (DDR4 × DDR5) e da velocidade suportada"
+    severidade: baixa
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "Simulado 1, P3, item 107: C com certeza em 'todos os tipos de RAM são compatíveis com qualquer placa-mãe' (gabarito E). Provável erro de leitura do absoluto."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p3.yaml
+        data: "2026-12-30"
+  - id: automacao-ansible-agentless
+    tag: esp.tic.infra
+    tema: "Ansible = sem agente (SSH, push); Puppet = agente (pull)"
+    severidade: baixa
+    ocorrencias: 1
+    primeira_data: "2026-12-30"
+    ultima_data: "2026-12-30"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Simulado 1, P3, item 92: E na dúvida (gabarito C). Acertou os itens do Puppet com agente."
+    fontes:
+      - tipo: simulado
+        path: pessoal/gaby/respostas/2026-12-15_simulado-1_p3.yaml
+        data: "2026-12-30"
+  - id: evm-pv-ev
+    tag: esp.tic.gestao
+    tema: "EVM: PV = orçamento do trabalho planejado até a data; EV = valor do trabalho realizado"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-14"
+    ultima_data: "2026-12-14"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "Caderno de 14/12, Q4-2: C com certeza em 'PV é o custo estimado do trabalho já realizado' (definição do EV; gabarito E)."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-14_planejamento-controle-tic.yaml
+        data: "2026-12-14"
+  - id: sql-modelagem-indice-agregacao
+    tag: esp.tic.bd
+    tema: "SQL: tabela associativa, índice na coluna do WHERE, COUNT com GROUP BY"
+    severidade: media
+    ocorrencias: 3
+    primeira_data: "2026-12-16"
+    ultima_data: "2026-12-16"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Caderno de 16/12: SQ1-2, SQ1-3 e SQ2-3 marcados E na dúvida; os três eram C."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml
         data: "2026-12-16"

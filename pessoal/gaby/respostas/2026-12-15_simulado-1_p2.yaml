@@ -1,0 +1,216 @@
+material: pessoal/gaby/simulados/gerados/2026-12-15_simulado-1/p2/caderno.html
+pessoa: gaby
+cargo: tic
+data: "2026-12-30"
+eixo: simulado
+itens:
+  - id: SC-1
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "em seu conjunto, uma autarquia"
+  - id: SC-2
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "honorífico ... três anos ... uma reeleição"
+  - id: SC-3
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "voto direto ... de todos os profissionais"
+  - id: SC-4
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "cassação ... alçada dos Conselhos Regionais"
+  - id: SC-5
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "fé pública em todo o território nacional ... documento de identidade"
+  - id: SC-6
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "apenas para ... enfermeiro"
+  - id: SC-7
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "privativamente ... consulta ... prescrição da assistência"
+  - id: SC-8
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "sem supervisão de enfermeiro"
+  - id: SC-9
+    origem: "variacao_inedita"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "subordina-se diretamente ao Plenário"
+  - id: SC-10
+    origem: "variacao_inedita"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "convertida em multa de 50% ... permanecendo ... em serviço"
+  - id: IMP-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 41"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: IMP-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 42"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: IMP-3
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 43"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: IMP-4
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 44"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: IMP-5
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 45"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ADM-1
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 41"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ADM-2
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 42"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: ADM-3
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 43"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: ADM-4
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 44"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: ADM-5
+    origem: "CREFITO-17 2026 · Analista de TI (402) · item 45"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: CON-1
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 41"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: CON-2
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 42"
+    resposta: E
+    gabarito: E
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: CON-3
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 43"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: CON-4
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 44"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: CON-5
+    origem: "CRF-PR 2025 · Analista de Sistemas (400) · item 45"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: PRO-1
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 51"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: PRO-2
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 54"
+    resposta: E
+    gabarito: E
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
+  - id: PRO-3
+    origem: "CFN 2024 · PAE TI Suporte Técnico (407) · item 55"
+    resposta: C
+    gabarito: C
+    confianca: duvida
+    resultado: acerto
+    gatilho: "—"
+  - id: LIN-1
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 52"
+    resposta: C
+    gabarito: E
+    confianca: duvida
+    resultado: erro
+    gatilho: "—"
+  - id: LIN-2
+    origem: "CFO 2024 · Analista de Infraestrutura (407) · item 53"
+    resposta: C
+    gabarito: C
+    confianca: certeza
+    resultado: acerto
+    gatilho: "—"
