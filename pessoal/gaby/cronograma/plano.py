@@ -165,6 +165,22 @@ for _novo, _orig in REMARCADO.items():
     for _o in _orig:
         MATERIAIS.setdefault(_novo, []).extend((f"{_n} (de {_o})", _u) for _n, _u in MATERIAIS.get(_o, []))
 
+# Notebooks do NotebookLM (conta Google da Gaby), renomeados em 31/12 com a data em que ela estuda
+# cada um: "DD/MM · tema (material de DD/MM)". Um link por dia no painel; dia novo: acrescentar aqui.
+NB = "https://notebook.google.com/notebook/"
+NOTEBOOKS = {
+ "01/01": NB + "33839173-5619-450d-a247-aece530ecec3",  # Redes + LP (material de 19/12)
+ "02/01": NB + "11dfa978-63b0-418f-9050-73463b21f4fa",  # Segurança da informação (20/12)
+ "03/01": NB + "ff396d86-5687-4674-b8fa-e3271dd58c22",  # Banco de dados (22/12)
+ "04/01": NB + "56d8baf0-e07d-4ba9-a8f5-dce0d2122ec7",  # Eng. software + RLM (23/12)
+ "05/01": NB + "56d8baf0-e07d-4ba9-a8f5-dce0d2122ec7",
+ "06/01": NB + "5ccee8b1-2122-4bdc-823d-ca113ddaf7e3",  # Discursiva backup + modo prova (21/12)
+ "07/01": NB + "b780a170-7e3c-4bfa-a55c-7a2e7a995386",  # LP + Inglês + Scrum (24/12)
+ "08/01": NB + "b780a170-7e3c-4bfa-a55c-7a2e7a995386",
+}
+for _k, _u in NOTEBOOKS.items():
+    MATERIAIS.setdefault(_k, []).insert(0, ("Notebook do NotebookLM (áudios e cartões)", _u))
+
 FERIADOS = {
  "25/12": "Natal",
  "01/01": "Confraternização Universal",
@@ -231,6 +247,7 @@ MD_RODAPE = [
  "- **27/11:** corrigida a descrição de 28/11 e 29/11: a Res. COFEN 507/2016 é o Código de Ética dos Empregados Públicos do Sistema Cofen/Corens (não fiscalização); a 726/2023 é o Regimento Interno do Cofen e a 751/2024, o organograma.",
  "- **27/11 (pedido):** leituras dirigidas na véspera de 5 discursivas (12/12, 20/12, 05/01, 26/01, 16/02), dentro do horário do dia.",
  "- **31/12 (pedido):** plano de recuperação. A Gaby estava no material de 19/12. O conteúdo de 19/12 a 31/12 foi remarcado para 01/01–16/01 (01–03/01 ainda com 5 h; depois, os dias de 5 h viram dois dias de 2 h). Saíram para caber: revisões leves de 25/12 e 01/01, o dia 30/12 (LP e RLM em itens reais; LP e RLM entram em 05/01, 07/01 e 10/01), os blocos técnicos de 40 itens de 21/12 e 27/12 (ficam para dias de revisão), as discursivas CFO 2024, CRF-PR 2025 e CRMV-GO 2025 (reserva) e a rotação da fase 3 de 04/01 a 19/01. O simulado 2 foi para 17–18/01 (em dois dias); os seguintes viraram 3, 4 e 5. A partir de 20/01, a rotação da fase 3 segue igual.",
+ "- **31/12 (pedido):** notebooks do NotebookLM organizados pelo plano novo: os de 19, 20, 21, 22, 23 e 24/12 foram renomeados para \"DD/MM · tema (material de DD/MM)\" com a data em que serão estudados (01/01 a 08/01), e cada dia do painel ganhou o link \"Notebook do NotebookLM\". Ainda não existem os notebooks de 26/12 (09–10/01), 28/12 (12/01) e 27/12 (16/01): pedir \"crie o notebook do dia X\" com o app aberto no computador dela.",
  "- **27/11 (pedido):** P3 todo dia. Os 59 dias sem tema do P3 ganharam um “P3 do dia” curto (20 min dentro do horário; 10 min nos simulados e na véspera), em rodízio de 34 tópicos pelos 12 blocos.",
 ]
 
