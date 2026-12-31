@@ -1,0 +1,13 @@
+{
+  "_sobre": "Cadernos que gravam o resultado sozinhos no banco do próprio artifact (coleção 'resultado', documento 'atual', campo 'yaml'). Ler com db_list(slug, 'resultado'). Cada caderno novo entra aqui ao ser criado, com capabilities {downloads:{}, db:{rules:[{path:'resultado',read:'view',write:'owner'}]}}.",
+  "2026-12-19_redes_lingua-portuguesa": "29f4c922-ce3e-43ad-b730-e88c0b7531c5",
+  "2026-12-20_seguranca-da-informacao": "d82d48a8-debf-4477-a934-2c417451fb49",
+  "2026-12-21_bloco-tecnico_modo-prova": "ba209450-68eb-4df6-b81a-4e7a29677a6c",
+  "2026-12-22_banco-de-dados": "9aa0b93a-dfd6-4e8b-b9a3-167876c83b6c",
+  "2026-12-23_eng-software_rlm": "126a2d5e-c4eb-427b-8f8a-b19cf48fb622",
+  "2026-12-24_lingua-portuguesa_ingles_scrum": "81ad73f7-455d-49d2-bdb8-4ff4ace27e99",
+  "2026-12-25_revisao-leve_niveis-de-teste": "7fd4999c-39d2-4a2b-a9c5-a506f09e1bd0",
+  "2026-12-26_fundamentos-de-ti_rlm": "caf2bf14-390a-42da-9dfb-0ca98fcfc433",
+  "2026-12-27_bloco-tecnico_modo-prova": "0324d74b-0aeb-4a3b-85d9-8b2a3e87d92b",
+  "2026-12-28_etica_lai_anticorrupcao": "14218c50-ed21-4b2d-a957-8c0634e117e8"
+}

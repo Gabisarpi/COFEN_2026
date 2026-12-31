@@ -289,6 +289,7 @@ kbd{font:600 12px/1 var(--f-mono);border:1px solid var(--line);border-bottom-wid
     <div style="display:grid;gap:8px">
       <h3>Exportar resultado</h3>
       <p style="font-size:14px;color:var(--muted)">Salve em <span class="mono">pessoal/gaby/respostas/2026-12-27_bloco-tecnico_modo-prova.yaml</span>. O download sai com <span class="mono">.txt</span> no fim (o navegador não aceita <span class="mono">.yaml</span>): tire na janela de salvar ou deixe que o Claude renomeia. A skill de diagnóstico de gaps usa esse arquivo para preencher <span class="mono">lacunas.yaml</span>.</p>
+      <p id="autosave" class="note" hidden></p>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <button class="btn primary" id="dl" hidden>Baixar arquivo</button>
         <button class="btn primary" id="copy">Copiar resultado</button>
@@ -827,7 +828,22 @@ if(MODO==="prova") document.getElementById("howto-grade").innerHTML="<b>3. Entre
 let S={a:{},mode:"block",f:"all",nucs:[],snap:null,showCode:false};
 try{const raw=localStorage.getItem(KEY); if(raw) S=Object.assign(S,JSON.parse(raw));}catch(e){}
 if(S.showCode===undefined) S.showCode=false;
-function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+// Resultado salvo sozinho no banco do próprio artifact (capability db, coleção "resultado"), para o Claude ler sem download.
+let DB=null,syncT=null,lastY="";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){} sync();}
+function sync(){
+  if(!DB) return; clearTimeout(syncT);
+  syncT=setTimeout(async()=>{
+    try{
+      const y=yaml(); const n=(y.match(/\n  - id:/g)||[]).length;
+      if(!n||y===lastY) return;
+      await DB.doc("resultado/atual").set({yaml:y,respondidos:n,atualizado:new Date().toISOString(),key:KEY});
+      lastY=y;
+      const el=document.getElementById("autosave");
+      if(el){const t=new Date();el.textContent=`Resultado salvo automaticamente para o Claude às ${String(t.getHours()).padStart(2,"0")}:${String(t.getMinutes()).padStart(2,"0")} (${n} ${n===1?"item":"itens"}). Não precisa baixar arquivo.`;el.hidden=false;}
+    }catch(e){}
+  },2500);
+}
 // modo prova ainda não entregue (S.entregue fica salvo com as respostas)
 const provaAtiva=()=>MODO==="prova"&&!S.entregue;
 // número fixo de cada item na ordem "por núcleo", a partir de INICIO (usado no modo prova)
@@ -1120,6 +1136,7 @@ $("#copy").onclick=()=>{
   navigator.clipboard.writeText(t).then(()=>{toast.textContent="Resultado copiado.";toast.hidden=false;setTimeout(()=>toast.hidden=true,2500);})
   .catch(()=>{const ta=$("#yaml");ta.focus();ta.select();toast.textContent="Texto selecionado: use Ctrl+C.";toast.hidden=false;});
 };
+(async()=>{try{ if(!window.claude||!claude.use) return; DB=await claude.use("db"); if(DB) sync(); }catch(e){DB=null}})();
 // Baixar arquivo: só no artifact publicado com capabilities {downloads:true}; aberto do disco, o botão fica oculto.
 (async()=>{
   try{
