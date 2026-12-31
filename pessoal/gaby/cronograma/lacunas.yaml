@@ -25,7 +25,7 @@ notas: |
   15/12 · SIMULADO 1 (feito em 30/12, objetivas em 2h30 de 4h): P1 30/10 (+20), P2 27/3 (+24), P3 48/2 (+46); total +90/120 (75%), acima de todos os cortes. 6 erros com certeza (LP 5, 9, 15; padrão ofício 20; lógica 30; RAM 107), 9 na dúvida, 36 acertos na dúvida. Ponto fraco: LP de reescrita e interpretação (6 dos 15 erros). Discursiva (nuvem) ainda por fazer. Correção em respostas/2026-12-15_simulado-1/correcao.md.
   17/12 · Teste-se (servidores e gestão de ativos): 11/14; errou 4 (AD depende de DNS), 7 (ext4 tem journaling) e 8 (chgrp muda o grupo). Caderno feito, sem arquivo de resultado.
   16/12 · Caderno LP + SQL: 20/27 (líquido +13). LP 16/4, SQL 4/3. 1 erro com certeza ('então' retoma a entrada da mulher no mercado, LP2-3). Erros na dúvida: 'criando' → 'e cria' (C), 'haverem' (E), Atendimento como tabela associativa, índice no WHERE, COUNT com GROUP BY.
-  18/12 · Caderno (backup, continuidade e migração): 24/28 (líquido +20). Backup 7/1, RPO/RTO 5/0, réplicas 3/1, virtualização 4/2. 1 erro com certeza (CERT.br: 2 cópias e mídia desconectada, B1-3). Teste-se anotado no painel: 10/12, errou 1 e 12 (o Teste-se tem 11 itens; confirmar qual é o '12'). Palavras da Gaby: conhecimento frágil em RTO e RPO; precisa aprofundar NAS e SAN.
+  18/12 · Caderno (backup, continuidade e migração): 24/28 (líquido +20). Backup 7/1, RPO/RTO 5/0, réplicas 3/1, virtualização 4/2. 1 erro com certeza (CERT.br: 2 cópias e mídia desconectada, B1-3). Quiz gerado no NotebookLM (12 itens, não é o Teste-se da folha): 10/12, errou 1 e 12; Gaby vai refazer o Teste-se da folha (11 itens). Palavras da Gaby: conhecimento frágil em RTO e RPO; precisa aprofundar NAS e SAN.
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
