@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Material de estudo · COFEN 2026</title>
+<meta name="claude:search" content="Biblioteca do material de estudo diário para concurso: escolha um dia na lista e leia o resumo aprofundado, a folha do dia e o gabarito em abas, com botões para baixar os PDFs, os flashcards e a fonte do áudio. Visual de leitura com faixa verde-escura no topo, parecido com uma apostila digital.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#16211d,#e8efe9);--mut:light-dark(#55645e,#a3b2ab);--line:light-dark(#dfe6e2,#26332e);--soft:light-dark(#f3f7f4,#16211d);--band:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--acc:light-dark(#00594c,#9ee0b5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.62 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;line-height:1.15}
+button{font:inherit;cursor:pointer}
+a{color:var(--acc)}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+pre,.scroll,.tbl{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--band);color:#fff}
+.hwrap{max-width:1240px;margin:0 auto;padding:28px 20px 22px;display:grid;gap:14px}
+header h1{margin:0;font-size:clamp(30px,5vw,46px);color:#fff}
+header p{margin:0;color:var(--lime);max-width:70ch}
+.pick{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick select{font:inherit;font-size:16px;min-height:44px;padding:8px 12px;border-radius:10px;border:0;background:#fff;color:#16211d;max-width:100%}
+.pick button{min-height:44px;padding:8px 16px;border-radius:10px;border:1px solid rgba(255,255,255,.35);background:transparent;color:#fff}
+.pick button:hover{background:rgba(255,255,255,.12)}
+</style>
+<header>
+  <div class="hwrap">
+    <h1 id="titulo">Material de estudo</h1>
+    <p id="sub">COFEN 2026 · Cargo 407 · escolha o dia e leia aqui mesmo; os arquivos para baixar ficam ao lado.</p>
+    <div class="pick">
+      <label for="dia" style="position:absolute;left:-9999px">Dia</label>
+      <select id="dia"></select>
+      <button type="button" id="ant">← Dia anterior</button>
+      <button type="button" id="prox">Próximo dia →</button>
+    </div>
+  </div>
+</header>
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:28px;align-items:start}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:6px}
+.tabs button{min-height:44px;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink)}
+.tabs button[aria-selected=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.doc h2{font-size:26px;margin:34px 0 10px;padding-top:6px;border-top:1px solid var(--line)}
+.doc h3{font-size:20px;margin:24px 0 8px}
+.doc>h2:first-child{border-top:0}
+.doc .dt{font-size:clamp(24px,3.4vw,32px);margin:18px 0 6px;border:0}
+.doc p,.doc li{max-width:72ch}
+.doc table{border-collapse:collapse;width:100%;font-size:15px;margin:12px 0}
+.doc th,.doc td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.doc th{background:var(--soft)}
+.doc blockquote{margin:14px 0;padding:10px 16px;border-left:4px solid var(--band);background:var(--soft);border-radius:0 10px 10px 0}
+.doc code{background:var(--soft);padding:1px 5px;border-radius:5px;font-size:.92em}
+.doc pre{background:var(--soft);padding:12px;border-radius:10px}
+.doc pre code{background:none;padding:0}
+.doc b,.doc strong{color:light-dark(#0c3b33,#ffffff)}
+.msg{color:var(--mut);padding:30px 0}
+aside{position:sticky;top:16px;display:grid;gap:14px}
+@media(max-width:900px){aside{position:static}}
+.box{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--soft)}
+.box h2{font-size:18px;margin:0 0 8px}
+.box ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.box li button{width:100%;text-align:left;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);display:grid;gap:1px}
+.box li button:hover{border-color:var(--band)}
+.box small{color:var(--mut);font-size:13px}
+.note{font-size:14px;color:var(--mut);margin:8px 0 0}
+.err{color:var(--coral)}
+</style>
+<div class="wrap">
+  <main>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <article class="doc" id="doc"><p class="msg">Carregando o material…</p></article>
+  </main>
+  <aside>
+    <div class="box">
+      <h2>Baixar arquivos do dia</h2>
+      <ul id="arq"></ul>
+      <p class="note" id="arqnote">Os PDFs são os mesmos textos, para imprimir ou ler offline. O .tsv vai para o Anki; o .md do áudio vai para o NotebookLM.</p>
+    </div>
+    <div class="box">
+      <h2>Como usar</h2>
+      <p class="note" style="margin:0">Leia primeiro o <b>Resumo aprofundado</b> (o texto completo, com a letra da lei e as fontes). A <b>Folha do dia</b> traz o roteiro, o passo a passo e o Teste-se; o gabarito fica na aba própria. O caderno de questões abre pelo painel.</p>
+    </div>
+  </aside>
+</div>
+<script>
+{
+const $=i=>document.getElementById(i);
+let IDX=[],cur=null,dl=null;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=d=>{const [y,m,dd]=d.split("-");const w=["dom","seg","ter","qua","qui","sex","sáb"][new Date(+y,+m-1,+dd).getDay()];return `${dd}/${m} (${w})`};
+const today=()=>{const t=new Date();return `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`};
+let tabPref="Resumo aprofundado";
+try{tabPref=localStorage.getItem("mat-aba")||tabPref}catch(e){}
+function pickFromHash(){
+  const h=location.hash.replace(/^#d-/,"");
+  if(IDX.some(x=>x.d===h)) return h;
+  let last=null;try{last=localStorage.getItem("mat-dia")}catch(e){}
+  if(last&&IDX.some(x=>x.d===last)) return last;
+  const t=today();const past=IDX.filter(x=>x.d<=t);return (past.length?past[past.length-1]:IDX[0]).d;
+}
+async function load(d){
+  cur=d;$("dia").value=d;
+  try{localStorage.setItem("mat-dia",d)}catch(e){}
+  if(location.hash!=="#d-"+d) history.replaceState(null,"","#d-"+d);
+  const i=IDX.findIndex(x=>x.d===d);$("ant").disabled=i<=0;$("prox").disabled=i>=IDX.length-1;
+  $("doc").innerHTML='<p class="msg">Carregando…</p>';$("tabs").innerHTML="";$("arq").innerHTML="";
+  let dia;
+  try{const r=await fetch("dias/"+d+".json");if(!r.ok)throw 0;dia=await r.json()}catch(e){$("doc").innerHTML='<p class="msg err">Não consegui abrir o material deste dia. Recarregue a página.</p>';return}
+  if(cur!==d) return;
+  $("titulo").textContent=dia.titulo;
+  $("sub").textContent="Material de estudo · "+fmt(d)+" · COFEN 2026 · Cargo 407";
+  const ab=dia.partes.find(p=>p.rotulo===tabPref)||dia.partes[0];
+  $("tabs").innerHTML=dia.partes.map(p=>`<button type="button" role="tab" data-id="${esc(p.id)}" aria-selected="${p===ab}">${esc(p.rotulo)}</button>`).join("");
+  show(dia,ab);
+  $("tabs").onclick=e=>{const b=e.target.closest("button");if(!b)return;const p=dia.partes.find(x=>x.id===b.dataset.id);tabPref=p.rotulo;try{localStorage.setItem("mat-aba",tabPref)}catch(e){}
+    [...$("tabs").children].forEach(x=>x.setAttribute("aria-selected",x===b));show(dia,p);};
+  $("arq").innerHTML=dia.arquivos.length?dia.arquivos.map((a,k)=>`<li><button type="button" data-k="${k}"><span>${esc(a.rotulo)}</span><small>${esc(a.nome)} · ${a.kb} KB</small></button></li>`).join(""):'<li class="note">Sem arquivos neste dia.</li>';
+  $("arq").onclick=async e=>{const b=e.target.closest("button");if(!b)return;const a=dia.arquivos[+b.dataset.k];
+    if(!dl){$("arqnote").textContent="Baixar arquivos não está disponível nesta visualização. Abra a página no claude.ai.";return}
+    try{const r=await fetch("f/"+d+"/"+encodeURIComponent(a.nome));const blob=await r.blob();await dl.save({filename:a.nome,data:blob});$("arqnote").textContent="Arquivo enviado para o download: "+a.nome}
+    catch(err){$("arqnote").textContent=err&&err.code==="declined"?"Download cancelado.":"Não consegui baixar agora. Tente de novo."}};
+}
+function show(dia,p){$("doc").innerHTML=`<h2 class="dt">${p.titulo}</h2>`+p.html;window.scrollTo({top:0})}
+$("dia").onchange=e=>load(e.target.value);
+$("ant").onclick=()=>{const i=IDX.findIndex(x=>x.d===cur);if(i>0)load(IDX[i-1].d)};
+$("prox").onclick=()=>{const i=IDX.findIndex(x=>x.d===cur);if(i<IDX.length-1)load(IDX[i+1].d)};
+addEventListener("hashchange",()=>{const d=pickFromHash();if(d!==cur)load(d)});
+fetch("dias.json").then(r=>r.json()).then(j=>{IDX=j;$("dia").innerHTML=IDX.map(x=>`<option value="${x.d}">${fmt(x.d)} · ${esc(x.titulo)}</option>`).join("");load(pickFromHash())})
+ .catch(()=>{$("doc").innerHTML='<p class="msg err">Não consegui carregar a lista de dias.</p>'});
+(async()=>{try{dl=await window.claude?.use?.("downloads")}catch(e){dl=null}})();
+}
+</script>
+</body>
+</html>

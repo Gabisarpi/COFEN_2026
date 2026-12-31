@@ -146,6 +146,14 @@ MATERIAIS = {
  "28/12": [("Caderno: ética, LAI e anticorrupção", "https://claude.ai/artifact/3VBTb86a2tFjstqqi5C7sd")],
 }
 
+# Material de estudo (resumo aprofundado, folha, gabarito, PDFs, flashcards, áudio): um link por dia
+# para a página "Material de estudo · COFEN 2026" (tools/material_site.py), na âncora do dia.
+MATERIAL_URL = "https://claude.ai/artifact/VQnJoLeXJwZRdu7R8ZXYqf"
+for _p in sorted((pathlib.Path(__file__).resolve().parent.parent / "revisao").glob("20??-??-??_*")):
+    _d = _p.name[:10]
+    _k = f"{_d[8:10]}/{_d[5:7]}"
+    MATERIAIS.setdefault(_k, []).insert(0, ("Material de estudo (leitura + PDFs)", f"{MATERIAL_URL}#d-{_d}"))
+
 FERIADOS = {
  "25/12": "Natal",
  "01/01": "Confraternização Universal",
