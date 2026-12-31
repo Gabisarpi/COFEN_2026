@@ -1,4 +1,4 @@
-atualizado: "2026-12-30"
+atualizado: "2026-12-31"
 prova: "2027-02-28"
 notas: |
   Ledger da Gaby (COFEN 407 TIC). Preencher após correções.
@@ -25,6 +25,7 @@ notas: |
   15/12 · SIMULADO 1 (feito em 30/12, objetivas em 2h30 de 4h): P1 30/10 (+20), P2 27/3 (+24), P3 48/2 (+46); total +90/120 (75%), acima de todos os cortes. 6 erros com certeza (LP 5, 9, 15; padrão ofício 20; lógica 30; RAM 107), 9 na dúvida, 36 acertos na dúvida. Ponto fraco: LP de reescrita e interpretação (6 dos 15 erros). Discursiva (nuvem) ainda por fazer. Correção em respostas/2026-12-15_simulado-1/correcao.md.
   17/12 · Teste-se (servidores e gestão de ativos): 11/14; errou 4 (AD depende de DNS), 7 (ext4 tem journaling) e 8 (chgrp muda o grupo). Caderno feito, sem arquivo de resultado.
   16/12 · Caderno LP + SQL: 20/27 (líquido +13). LP 16/4, SQL 4/3. 1 erro com certeza ('então' retoma a entrada da mulher no mercado, LP2-3). Erros na dúvida: 'criando' → 'e cria' (C), 'haverem' (E), Atendimento como tabela associativa, índice no WHERE, COUNT com GROUP BY.
+  18/12 · Caderno (backup, continuidade e migração): 24/28 (líquido +20). Backup 7/1, RPO/RTO 5/0, réplicas 3/1, virtualização 4/2. 1 erro com certeza (CERT.br: 2 cópias e mídia desconectada, B1-3). Teste-se anotado no painel: 10/12, errou 1 e 12 (o Teste-se tem 11 itens; confirmar qual é o '12'). Palavras da Gaby: conhecimento frágil em RTO e RPO; precisa aprofundar NAS e SAN.
 entradas:
   - id: cofen-corens-autarquia-unica
     tag: comp.leg.enfermagem
@@ -758,3 +759,78 @@ entradas:
       - tipo: objetiva
         path: pessoal/gaby/respostas/2026-12-16_lingua-portuguesa_sql.yaml
         data: "2026-12-16"
+  - id: backup-rpo-rto
+    tag: esp.tic.infra
+    tema: "RPO (olha para trás: dado perdido → frequência do backup) × RTO (olha para frente: tempo parado → arquitetura de recuperação)"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-18"
+    ultima_data: "2026-12-18"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "18/12: a própria Gaby registrou conhecimento frágil em RPO e RTO e propôs o gancho: RPO olha para trás, RTO olha para frente. Acertou os itens de RPO/RTO no caderno (5/5), mas com dúvida."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-18_backup_continuidade.yaml
+        data: "2026-12-18"
+  - id: backup-tipos-e-cert-br
+    tag: esp.tic.infra
+    tema: "Incremental (desde o último backup de qualquer tipo) × diferencial (desde o último completo); CERT.br: 2 cópias, locais diferentes, mídia desconectada"
+    severidade: media
+    ocorrencias: 2
+    primeira_data: "2026-12-18"
+    ultima_data: "2026-12-18"
+    status: aberto
+    erros_com_certeza: 1
+    detalhes:
+      - "Caderno B1-3: E com certeza na orientação do CERT.br (gabarito C). Teste-se 1: errou incremental × diferencial."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-18_backup_continuidade.yaml
+        data: "2026-12-18"
+  - id: storage-nas-san
+    tag: esp.tic.infra
+    tema: "NAS = arquivos (NFS/SMB), compartilhado na LAN; SAN = blocos em rede dedicada (FC/iSCSI), visto como disco local"
+    severidade: media
+    ocorrencias: 1
+    primeira_data: "2026-12-18"
+    ultima_data: "2026-12-18"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "18/12: a Gaby pediu aprofundamento em NAS e SAN. No Simulado 1, acertou na dúvida 'NAS e SAN centralizam dados' (item 74)."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-18_backup_continuidade.yaml
+        data: "2026-12-18"
+  - id: virtualizacao-passthrough-kvm
+    tag: esp.tic.infra
+    tema: "PCI passthrough = dispositivo exclusivo de uma VM (compartilhar exige SR-IOV); KVM = SO convidado completo, mais pesado que LXC"
+    severidade: media
+    ocorrencias: 2
+    primeira_data: "2026-12-18"
+    ultima_data: "2026-12-18"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Caderno B4-3 (C na dúvida, gab. E) e B4-5 (E na dúvida, gab. C)."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-18_backup_continuidade.yaml
+        data: "2026-12-18"
+  - id: pg-synchronous-commit
+    tag: esp.tic.bd
+    tema: "PostgreSQL synchronous_commit = off: confirma antes de gravar o WAL (rápido, pode perder as últimas transações)"
+    severidade: baixa
+    ocorrencias: 1
+    primeira_data: "2026-12-18"
+    ultima_data: "2026-12-18"
+    status: aberto
+    erros_com_certeza: 0
+    detalhes:
+      - "Caderno B3-2: C na dúvida em 'off garante gravação em todas as réplicas' (gabarito E)."
+    fontes:
+      - tipo: objetiva
+        path: pessoal/gaby/respostas/2026-12-18_backup_continuidade.yaml
+        data: "2026-12-18"

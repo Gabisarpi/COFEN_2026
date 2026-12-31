@@ -108,7 +108,15 @@ Na dúvida real, deixe em branco: na Quadrix, cada erro anula um acerto.
 
 | Item/tema | Eu marquei | Certo | Âncora (1 frase) |
 |-----------|------------|-------|------------------|
-| | | | |
+| Teste-se 1 · incremental "desde o último completo" | C | **E** | Incremental = desde o último backup de **qualquer** tipo; "desde o último completo" é o diferencial. |
+| Caderno B1-3 · CERT.br: 2 cópias, locais diferentes, mídia desconectada (certeza) | E | **C** | Backup desconectado é o que o ransomware não alcança. |
+| Caderno B3-2 · synchronous_commit = off | C | **E** | "off" confirma **antes** de gravar o WAL: mais rápido, pode perder as últimas transações. |
+| Caderno B4-3 · PCI passthrough compartilhado entre VMs | C | **E** | Passthrough entrega a placa a **uma** VM; compartilhar exige SR-IOV. |
+| Caderno B4-5 · KVM com SO convidado completo, mais pesado que LXC | E | **C** | VM tem kernel próprio; contêiner usa o kernel do host. |
+| RPO × RTO (frágil) | — | — | **RPO olha para trás** (quanto dado perco → frequência do backup); **RTO olha para frente** (quanto tempo fico fora → arquitetura de recuperação). |
+| NAS × SAN (pediu aprofundamento) | — | — | NAS = **arquivos** pela rede (NFS/SMB), compartilhado; SAN = **blocos** em rede dedicada (FC/iSCSI), o servidor vê como disco local. |
+
+**Caderno:** 24/28 (líquido +20) · 1 erro com certeza · 9 acertos na dúvida. **Teste-se:** 10/12 anotado no painel (errou 1 e 12).
 
 ## Amanhã
 
